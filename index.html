@@ -222,7 +222,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=(v,d=1)=>v.toFixed(d).replace('.',',');
 
 /* ---------- dati salvati ---------- */
-const S=(()=>{const d={hist:[],range:null,base:null,voice:null,custom:[],warm:[],vow:null,plan:null,gob:true,gsp:1,msp:1,mguide:false,shp:0,rmt:'19:00',theme:'dark',big:false,genk:'',ecosrc:'',style:'',styled:[],badges:[],goalDays:[],diary:[]};try{return Object.assign(d,JSON.parse(localStorage.getItem('voceInOnda')||'{}'))}catch(e){return d}})();
+const S=(()=>{const d={hist:[],range:null,base:null,voice:null,custom:[],warm:[],vow:null,plan:null,gob:true,gsp:1,msp:1,mguide:false,shp:0,rmt:'19:00',theme:'dark',big:false,wr:'completo',wvoice:true,wmic:true,isec:60,reg:'',dchime:true,demos:0,genk:'',ecosrc:'',style:'',styled:[],badges:[],goalDays:[],diary:[]};try{return Object.assign(d,JSON.parse(localStorage.getItem('voceInOnda')||'{}'))}catch(e){return d}})();
 const save=()=>{try{localStorage.setItem('voceInOnda',JSON.stringify(S))}catch(e){}};
 const range=()=>S.range||(S.voice==='f'?{lo:55,hi:72}:{lo:45,hi:62});
 
@@ -244,6 +244,7 @@ dizione:[
  {id:'d-r',t:'La R vibrante',k:'read',info:'La punta della lingua batte rapida dietro i denti superiori. Se la tua r è "moscia" (in gola), con questi esercizi la alleni, ma per correggerla davvero serve un logopedista.',text:'Il ramarro rosso corre rapido tra rami e rovi. Rita ride ricordando il rombo del treno che arriva in ritardo, e il rumore riempie la strada.',rate:[4.5,6]},
  {id:'d-gru',t:'Gruppi di consonanti',k:'read',info:'Str, spr, scr, sbr: ogni consonante del gruppo deve sentirsi. Parti lento, poi accelera senza perderne nessuna.',text:'Lo struzzo sprezzante scrive una strofa strampalata, mentre lo scrupoloso sbandieratore sbriciola uno sbaglio strepitoso.',rate:[4.5,6.5]},
  {id:'d-rad',t:'Raddoppiamento',k:'read',info:'Nella pronuncia standard, dopo parole come a, da, tre, è, già, più, così la consonante che segue si raddoppia: si dice "a ccasa", "da Rroma", "tre ggatti", "è vvero". Al Nord spesso si perde: allenalo.',text:'Torno a casa da Roma con tre gatti. È vero, sono già partito: vado più piano, così vedo tutto.',rate:[4.5,6]},
+ {id:'d-reg',k:'read',reg:true,rate:[4.4,5.8],get t(){return'Il tuo accento: '+(REG[S.reg]||REG.no).n.replace(/ \(.*/,'')},get text(){return(REG[S.reg]||REG.no).text},info:'Scegli la tua zona: trovi gli errori più comuni di chi viene da lì e un testo pieno delle parole a rischio. Leggilo lentamente, pensando a ogni suono, poi sempre più fluido.'},
  {id:'d-sc1',t:'Trentatré trentini',k:'read',info:'Scioglilingua: prima lento e perfetto, poi sempre più veloce senza perdere le t.',text:'Trentatré trentini entrarono a Trento tutti e trentatré trotterellando.',rate:[5,7.5]},
  {id:'d-sc2',t:'La capra',k:'read',info:'Scioglilingua sulle p e le c: labbra attive, consonanti nette.',text:'Sopra la panca la capra campa, sotto la panca la capra crepa.',rate:[5,7.5]},
  {id:'d-sc3',t:'Apelle',k:'read',info:'Scioglilingua sulle doppie l e p. Tieni il ritmo costante fino alla fine.',text:'Apelle figlio di Apollo fece una palla di pelle di pollo; tutti i pesci vennero a galla per vedere la palla di pelle di pollo fatta da Apelle figlio di Apollo.',rate:[5,7.5]},
@@ -256,6 +257,7 @@ radio:[
  {id:'r-gen',t:'Testi sempre nuovi',k:'read',radio:true,gen:true,rate:[5.3,6.6],text:'',info:'Ogni volta un testo diverso, creato al momento: notiziario, meteo, spot o viabilità. Allena la lettura a prima vista, come quando in diretta ti passano un foglio appena scritto.'},
  {id:'r-eco',t:'Ripeti frase per frase',k:'echo',info:'Il metodo dell\'eco: la voce del telefono dice una frase, tu la ripeti subito copiando ritmo e melodia, poi la successiva. Usa le cuffie, così il microfono sente solo te.'},
  {id:'r-file',t:'Analizza un tuo audio',k:'file',info:'Carica una registrazione dal telefono (un vocale, una puntata, un podcast): ti dico velocità, pause, espressività, volume e calore. Analizzo i primi 3 minuti; il file non esce dal telefono.'},
+ {id:'r-braccio',t:'Parla a braccio',k:'impro',info:'Niente copione: ti do un argomento, hai 3 secondi per pensare e poi parli fino alla fine del tempo. Conto gli "ehm", i silenzi lunghi e le parole di riempimento come "cioè" e "tipo".'},
  {id:'r-show',t:'Simulazione in onda',k:'show',info:'Una trasmissione vera, dall\'inizio alla fine: sigla, cinque segmenti da leggere uno dopo l\'altro con il gobbo, musica e sigla di chiusura. Quando smetti di parlare per 2 secondi si passa al segmento successivo. Alla fine hai il voto di ogni segmento e il file della puntata.'},
  {id:'r-nat',t:'La tua voce naturale',k:'read',base:true,asr:false,info:'Conta lentamente da uno a dieci, rilassato, come se parlassi a un amico. Misuro la tua nota naturale: è la base della voce radiofonica, che non va spinta verso il basso.',text:'Uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci.',rate:[3,6]},
  {id:'r-fiato',t:'Fiato lungo',k:'breath',goal:20,info:'Inspira dal naso gonfiando la pancia, spalle ferme. Poi fai uscire l\'aria su una "sss" sottile e costante, il più a lungo possibile. Si ferma da solo quando smetti.'},
@@ -337,7 +339,7 @@ const LEVELS=[
  {n:'Le consonanti',ids:['d-dop','d-s','d-z','d-gn','d-r','c-int','c-mel-scala']},
  {n:'Ritmo e accenti',ids:['d-acc','d-rad','d-gru','d-tap','r-sir','c-terze','c-mel-brilla','r-eco']},
  {n:'In onda',ids:['r-ape','r-news','r-meteo','r-traffico','c-arp','c-sust','c-mel-fra','r-gen']},
- {n:'Il conduttore',ids:['r-ospite','r-tel','r-lancio','r-spot','d-sc1','c-ott','c-messa','c-mel-gioia']},
+ {n:'Il conduttore',ids:['r-ospite','r-tel','r-lancio','r-spot','r-braccio','d-sc1','c-ott','c-messa','c-mel-gioia']},
  {n:'Speaker professionista',ids:['r-cronaca','r-racconto','r-podcast','r-notte','r-chiusura','d-sc7','c-crom','c-eco','c-mel-auguri','r-show']},
  {n:'Narratore di audiolibri',ids:['a-narr','a-voci1','a-capitolo','a-voci2','a-tenuta']},
  {n:'Doppiatore',ids:['b-calma','b-sorpresa','b-rabbia','b-cartone','b-trailer','b-veloce','b-spot','b-duo-ritorno','b-duo-giallo','b-duo-pirati']}];
@@ -443,6 +445,7 @@ function loop(){
   if(rec)rec.frames.push({t:now,db,f0:live.f0,low:live.low,act});
   trace.push(live.f0>0?midiOf(live.f0):null);if(trace.length>300)trace.shift();
   if(tick)tick(now);
+  if(WM&&WM.mic)warmFrame(now);
   draw();reads();
 }
 
@@ -652,7 +655,7 @@ const setNeedle=(card,c)=>{const n=$('.needle',card);if(n)n.style.left=c==null?'
 const gauge='<div class="gauge"><div class="needle"></div></div><div class="gl"><span>calante −50</span><span>0</span><span>+50 crescente</span></div>';
 
 /* ---------- schede esercizio ---------- */
-function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});roll=null}if(showRun){showRun=null;cleanMix()}if(dub){if(!dub.done)stopMR();dub=null}if(duet||eco){duet=null;eco=null;muteUntil=0}voc=null;diaryRec=null;ttsStop();if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
+function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});roll=null}if(showRun){showRun=null;cleanMix()}if(dub){if(!dub.done)stopMR();dub=null}if(duet||eco){duet=null;eco=null;muteUntil=0}voc=null;impro=null;diaryRec=null;ttsStop();if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
 
 function renderCard(p){
   const list=exList(p),card=$(`#p-${p} .card`);
@@ -664,6 +667,7 @@ function renderCard(p){
   let h=`<h2>${esc(ex.t)}</h2><p class="info">${esc(ex.info)}</p>`;
   if(ex.k==='read'){
     const sx=styled(ex);
+    if(ex.reg)h=h.replace(/<h2>.*?<\/h2>/,'<h2>Il tuo accento</h2>')+regHTML();
     if(ex.gen)h+=`<div class="row" style="margin-bottom:8px"><label class="chk">Tipo <select id="genk"><option value="">a sorpresa</option>${Object.entries(GEN).map(([k,v])=>`<option value="${k}"${S.genk===k?' selected':''}>${v.n}</option>`).join('')}</select></label><button class="sec" id="gennew">Nuovo testo</button></div>`;
     if(ex.radio&&!ex.base&&!ex.gen)h+=`<div class="row" style="margin-bottom:8px"><label class="chk">Stile <select id="sty"><option value="">come indicato</option>${Object.entries(STYLES).map(([k,v])=>`<option value="${k}"${S.style===k?' selected':''}>${v.n}</option>`).join('')}</select></label></div>${sx.style?`<p class="goal" style="margin-top:-4px"><b>${esc(sx.style)}</b>: ${esc(STYLES[S.style].d)}</p>`:''}`;
     h+=`<p class="text">${esc(ex.text)}</p><p class="goal">Obiettivo ritmo: ${fmt(sx.rate[0])}–${fmt(sx.rate[1])} sillabe al secondo.</p><div class="row" style="margin:-6px 0 8px"><label class="chk"><input type="checkbox" id="gob"${S.gob!==false?' checked':''}> Gobbo che scorre</label><label class="chk">Velocità <select id="gsp">${[[0.85,'lenta'],[1,'giusta'],[1.15,'veloce']].map(([v,n])=>`<option value="${v}"${(+S.gsp||1)===v?' selected':''}>${n}</option>`).join('')}</select></label></div><div class="row"><button class="go" id="act">Registra</button>${TTS&&!ex.base?'<button class="sec" id="model">Ascolta il modello</button>':''}<span class="timer"></span>${SR&&ex.asr!==false?'<label class="chk"><input type="checkbox" id="asr" checked> Controllo parole</label>':''}</div>`;
@@ -672,6 +676,8 @@ function renderCard(p){
     h+=`<div class="big" id="ml" style="font-size:clamp(40px,11vw,64px)">–</div>${gauge}<div class="row"><button class="go" id="act">Canta</button><button class="sec" id="listen">Ascolta</button><label class="chk">Tempo <select id="msp"><option value="0.75"${+S.msp===0.75?' selected':''}>lento</option><option value="1"${+S.msp!==0.75?' selected':''}>normale</option></select></label><span class="timer"></span></div><label class="chk"><input type="checkbox" id="mguide"${S.mguide?' checked':''}> Suona la melodia mentre canto (solo con le cuffie: senza, il microfono sente il telefono)</label>`;
   }else if(ex.k==='show'){
     h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Puntata <select id="shp">${SHOWS.map((x,i)=>`<option value="${i}"${(+S.shp||0)===i?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label></div><div class="steps" id="shst"></div><h3 id="shname" style="margin:6px 0 8px">Pronto per andare in onda?</h3><p class="text">Premi "Vai in onda": parte la sigla, poi leggi un segmento alla volta seguendo il gobbo. Meglio con le cuffie.</p><div class="row"><button class="go" id="act">Vai in onda</button><span class="timer"></span></div>`;
+  }else if(ex.k==='impro'){
+    h+=`<p class="goal" style="margin-bottom:4px">Il tuo argomento:</p><p class="text"></p><div class="row" style="margin-bottom:8px"><label class="chk">Durata <select id="isec">${[[30,'30 secondi'],[60,'1 minuto'],[120,'2 minuti']].map(([v,n])=>`<option value="${v}"${(+S.isec||60)===v?' selected':''}>${n}</option>`).join('')}</select></label>${SR?'<label class="chk"><input type="checkbox" id="iasr" checked> Cerca le parole di riempimento</label>':''}</div><div class="row"><button class="go" id="act">Inizia</button><button class="sec" id="newt">Altro argomento</button><span class="timer"></span></div>`;
   }else if(ex.k==='voices'){
     h+=`<p class="text"></p><div class="row"><button class="go" id="act">Inizia a leggere</button><span class="timer"></span></div>`;
   }else if(ex.k==='echo'){
@@ -715,6 +721,7 @@ function renderCard(p){
   if(ex.k==='show')showSteps(card);
   if(ex.k==='duet')duetScript(card,ex);
   if(ex.k==='voices')vocScript(card,ex);
+  if(ex.k==='impro')newTopic(card);
   if(ex.k==='echo')ecoScript(card);
   if(ex.gen)genNew(card,ex);
 }
@@ -1511,6 +1518,9 @@ const BADGES=[
  ['doppiatore','Doppiatore','Supera tutte le battute singole del doppiaggio',()=>allPass(EX.doppiaggio.filter(e=>e.k==='dub').map(e=>e.id))],
  ['duetto','Spalla perfetta','Almeno 80 in un duetto',()=>EX.doppiaggio.some(e=>e.k==='duet'&&(best(e.id)??0)>=80)],
  ['stili','Mille voci','Leggi un testo radio in tutti e tre gli stili',()=>['Notiziario','Podcast','Spot'].every(n=>(S.styled||[]).includes(n))],
+ ['braccio','Senza copione','Almeno 80 in Parla a braccio',()=>(best('r-braccio')??0)>=80],
+ ['accento','Accento neutro','Almeno 80 in Il tuo accento',()=>(best('d-reg')??0)>=80],
+ ['provino','Provino pronto','Crea il tuo primo provino',()=>S.demos>0],
  ['riscaldato','Sempre caldo','Fai il riscaldamento guidato 5 volte',()=>(S.warm||[]).length>=5],
  ['audiolibro','Voce narrante','Supera tutti gli esercizi di audiolibro',()=>allPass(EX.audiolibri.map(e=>e.id))],
  ['primavista','Prima vista','Almeno 70 in 5 testi sempre nuovi',()=>S.hist.filter(h=>h.id==='r-gen'&&h.s>=70).length>=5],
@@ -1657,12 +1667,12 @@ async function fileAnalyze(card,inp){
   fr.forEach(x=>{if(x.f0m)x.f0=x.f0m});
   const st=speech(fr);
   if(!st){out.innerHTML='<p class="err">Nel file non ho trovato abbastanza voce parlata.</p>';return}
-  const env=fr.map((x,k)=>mean(fr.slice(Math.max(0,k-1),k+2).map(y=>y.db)));let syl=0,lastPk=-99;
-  for(let k=3;k<env.length-3;k++){if(!fr[k].act)continue;if(env[k]>=env[k-1]&&env[k]>env[k+1]&&env[k]-Math.min(...env.slice(k-6,k))>3&&k-lastPk>=4){syl++;lastPk=k}}
-  const rate=syl/st.speak,ppm=st.pauses/(st.total/60);
+  const syl=sylEst(fr);
+  const rate=syl/st.speak,ppm=st.pauses/(st.total/60),em=ehms(fr),epm=em.length/(st.total/60);
   const mets=[
     M('Velocità (stima)',`circa ${fmt(rate)} sillabe al secondo`,band(rate,4.3,6.5,30),rate>6.5?'Parli molto veloce: rallenta, chi ascolta deve stare al passo.':'Parli lento: lega di più le parole.','Velocità adatta all\'ascolto.'),
     M('Pause',`${st.pauses} pause, ${fmt(ppm)} al minuto`,band(ppm,8,22,6),ppm<8?'Poche pause: dividi il discorso in frasi più brevi e respira tra una e l\'altra.':'Molte pause: lega di più le frasi, non spezzarle.','Pause ben distribuite.'),
+    M('Esitazioni',`${em.length} "ehm" (${fmt(epm)} al minuto)`,band(epm,0,2,18),'Molti "ehm": quando cerchi la parola, fai una pausa in silenzio.','Quasi nessuna esitazione.'),
     st.voiced>15?M('Espressività',`${fmt(st.pv)} semitoni di variazione`,band(st.pv,2,4.8,35),st.pv<2?'Voce un po\' piatta: sottolinea le parole importanti.':'Melodia molto ampia: attenzione alla cantilena.','Voce viva ma naturale.'):null,
     M('Volume costante',`${fmt(st.dbStd)} dB di oscillazione`,band(st.dbStd,0,3.5,15),'Il volume va su e giù: tieni la stessa distanza dal microfono e sostieni il fiato.','Volume stabile.'),
     M('Fine delle frasi',st.drop>0?`cala di ${fmt(st.drop)} dB`:'nessun calo',band(st.drop,-99,4,10),'Le frasi si spengono alla fine: arriva fino all\'ultima parola con il fiato.','Chiudi bene le frasi.'),
@@ -1680,6 +1690,164 @@ function applyLook(){
   document.querySelector('meta[name=theme-color]').setAttribute('content',t==='light'?'#fbf7f4':'#1b1420');
 }
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(S.theme==='auto')applyLook()});
+
+/* sillabe ed esitazioni stimate dal suono */
+function sylEst(fr){
+  let n=0,lastPk=-1e9;const e=fr.map(f=>f.db);
+  for(let k=1;k<fr.length-1;k++){if(!fr[k].act||!(e[k]>=e[k-1]&&e[k]>e[k+1]))continue;
+    let a=e[k],b=e[k];for(let j=k-1;j>=0&&fr[k].t-fr[j].t<=160;j--)a=Math.min(a,e[j]);for(let j=k+1;j<fr.length&&fr[j].t-fr[k].t<=160;j++)b=Math.min(b,e[j]);
+    if(e[k]-Math.max(a,b)>1&&fr[k].t-lastPk>=70){n++;lastPk=fr[k].t}}
+  return n;
+}
+function ehms(fr){
+  const out=[];let s=0;
+  const flush=e=>{const run=fr.slice(s,e);if(run.length<4)return;const d=run[run.length-1].t-run[0].t;if(d<400||d>2500)return;
+    const core=run.slice(Math.floor(run.length*0.15),Math.ceil(run.length*0.85)),m=core.map(f=>midiOf(f.f0)),db=core.map(f=>f.db);
+    if(m.length>=3&&std(m)<0.4&&Math.max(...db)-Math.min(...db)<6)out.push({t:run[0].t,d})};
+  for(let k=0;k<=fr.length;k++){const v=k<fr.length&&fr[k].f0>0;if(!v){if(k>s)flush(k);s=k+1}}
+  return out;
+}
+
+/* riscaldamento guidato, con voce e microfono */
+const WROUT={
+ completo:{n:'Completo',steps:WARM},
+ diretta:{n:'Prima della diretta',steps:[
+  {t:'Respiro',d:30,i:'Inspira dal naso in 4 tempi gonfiando la pancia, espira dalla bocca in 8. Spalle ferme.'},
+  {t:'Labbra: brrr',d:30,v:'brrr',i:'Fai vibrare le labbra come un motorino, salendo e scendendo con la voce.'},
+  {t:'Mmm in maschera',d:30,v:'mmm',i:'A labbra chiuse, mmm su una nota comoda: senti vibrare naso e labbra.'},
+  {t:'Sirene',d:30,v:'sir',i:'Su uuu scivola dal grave all\'acuto e ritorno, leggero, senza spingere.'},
+  {t:'Scioglilingua',d:40,v:'parla',i:'Trentatré trentini entrarono a Trento tutti e trentatré trotterellando. Ripetilo tre volte, sempre più veloce.'}]},
+ canto:{n:'Per cantare',steps:[
+  {t:'Respiro',d:40,i:'Inspira in basso gonfiando pancia e fianchi, poi espira su una sss sottile e costante.'},
+  {t:'Labbra: brrr',d:40,v:'brrr',i:'Vibra le labbra salendo e scendendo come una sirena, senza spingere.'},
+  {t:'Mmm in maschera',d:40,v:'mmm',i:'Mmm su una nota comoda, poi sali di qualche nota alla volta.'},
+  {t:'Sirene',d:40,v:'sir',i:'Su uuu dal grave all\'acuto e ritorno: passa il cambio di registro con leggerezza.'},
+  {t:'Note lunghe',d:45,v:'note',i:'Tieni una aaa ferma su una nota comoda, poi una più alta. Suono pieno, gola libera.'},
+  {t:'Staccato',d:30,v:'parla',i:'Ha, ha, ha, ha, ha: piccoli colpi di pancia su una nota, come una risata leggera.'}]}};
+const wSteps=()=>(WROUT[S.wr]||WROUT.completo).steps;
+function wSay(txt,done){
+  if(!TTS||S.wvoice===false){done();return}
+  let fin=false;const end=()=>{if(fin)return;fin=true;muteUntil=0;done()};
+  const u=new SpeechSynthesisUtterance(txt);u.lang='it-IT';if(itVoice)u.voice=itVoice;u.rate=1.02;u.onend=end;u.onerror=end;
+  muteUntil=performance.now()+60000;TTS.cancel();TTS.speak(u);setTimeout(end,sylls(txt)/4*1000+5000);
+}
+function warmStepGo(){if(!WM)return;const w=wSteps()[WM.i];WM.left=w.d;WM.last=Date.now();WM.talk=true;WM.mon={vs:0,f:[]};renderWarm();
+  const me=WM;wSay(`${w.t}. ${w.i}`,()=>{if(WM===me){WM.talk=false;WM.last=Date.now();renderWarm()}})}
+function warmFrame(now){
+  if(!WM||WM.talk||WM.paused)return;const m=WM.mon,dt=Math.min(0.1,(now-(m.lt||now))/1000);m.lt=now;if(!live.act)return;m.vs+=dt;if(live.f0>0&&m.f.length<6000)m.f.push(midiOf(live.f0));
+  const e=$('#wv');if(e)e.textContent=`Ti sento: ${Math.round(m.vs)} s di voce`+(live.f0>0?` · ${noteName(midiOf(live.f0))}`:'');
+}
+function warmSum(){
+  const sum=[];wSteps().forEach((w,i)=>{const m=WM.res[i];if(!w.v||!m)return;const f=m.f;
+    if(m.vs<2){sum.push(`${w.t}: non ti ho sentito`);return}
+    if(w.v==='sir'&&f.length>20)sum.push(`Sirene: da ${noteName(pct(f,0.03))} a ${noteName(pct(f,0.97))} (${Math.round(pct(f,0.97)-pct(f,0.03))} semitoni)`);
+    else if((w.v==='mmm'||w.v==='note')&&f.length>20)sum.push(`${w.t}: nota media ${noteName(pct(f,0.5))}`);
+    else sum.push(`${w.t}: ${Math.round(m.vs)} s di voce`)});
+  return sum;
+}
+
+/* parla a braccio */
+const TOPICS=['Presenta la tua città a un turista che arriva domani','Racconta la tua colazione ideale','Il film che rivedresti mille volte, e perché','Racconta il tuo ultimo viaggio','Convinci gli ascoltatori a fare una passeggiata oggi','Piove da tre giorni: commentalo in diretta','Presenta una canzone che ami, prima di farla partire','Cosa porteresti su un\'isola deserta','Racconta il tuo primo giorno di scuola','Il lavoro dei tuoi sogni','Descrivi la vista dalla tua finestra','Una ricetta di famiglia, passo per passo','Il miglior consiglio che hai ricevuto','Perché tutti dovrebbero imparare a cucinare','Il tuo posto preferito per stare tranquillo','Presenta l\'ospite di oggi: un cuoco famoso','Racconta una cosa che ti ha fatto ridere questa settimana','Lo sport che ti piace di più','Come sarà la città tra cinquant\'anni','Un oggetto di casa a cui sei affezionato','Annuncia un concerto in piazza questa sera','L\'estate di quando eri bambino','Tre cose che ti mettono di buon umore','Se potessi cenare con un personaggio storico','Il libro che regaleresti a un amico','Commenta in diretta l\'arrivo della neve','Consiglia agli ascoltatori come dormire meglio','Racconta il mestiere di tuo nonno o di tua nonna','Il tuo animale preferito','Saluta gli ascoltatori che sono in macchina nel traffico'];
+const FILLERS=['ehm','eh','cioè','tipo','praticamente','allora','diciamo','insomma','niente','comunque','ok','okay','boh','vabbè','ecco'];
+let impro=null;
+function newTopic(card){let t;do{t=rnd(TOPICS)}while(t===card._topic&&TOPICS.length>1);card._topic=t;$('.text',card).textContent=t;$('.res',card).innerHTML=''}
+async function improRun(card,ex){
+  if(impro){improEnd(card,ex);return}
+  if(!await initMic())return;
+  stopAll();$('.res',card).innerHTML='';const R=impro={t0:performance.now()+3000};rec={frames:[],t0:R.t0};rec.frames=[];
+  const btn=$('#act',card);btn.textContent='Ferma';btn.classList.add('stop');$('#newt',card).disabled=true;
+  const sec=+S.isec||60;
+  tick=now=>{if(impro!==R)return;if(now<R.t0){rec.frames.length=0;$('.timer',card).textContent='Pensa… '+Math.ceil((R.t0-now)/1000);return}
+    if(!R.started){R.started=true;startMR(ex.id);if(SR&&$('#iasr',card)?.checked)startReco();try{tone(81,0.12,0,false,0.15)}catch(e){}}
+    const left=sec-(now-R.t0)/1000;$('.timer',card).textContent='Parla! '+Math.max(0,Math.ceil(left))+' s';if(left<=0)improEnd(card,ex)};
+}
+async function improEnd(card,ex){
+  const R=impro;if(!R)return;impro=null;const fr=rec?rec.frames:[];rec=null;tick=null;stopMR();
+  const btn=$('#act',card);btn.textContent='Ancora';btn.classList.remove('stop');$('#newt',card).disabled=false;$('.timer',card).textContent='';
+  $('.res',card).innerHTML='<p class="note">Analizzo…</p>';
+  const txt=recoOn||reco?await stopReco():null;reco=null;
+  const st=speech(fr);
+  if(!st||st.total<8){$('.res',card).innerHTML='<p class="err">Hai parlato troppo poco. Prova a riempire tutto il minuto: se non sai cosa dire, descrivi quello che vedi.</p>';return}
+  const sec=(fr.length?(fr[fr.length-1].t-fr[0].t):0)/1000,flu=st.speak/Math.max(1,sec),ems=ehms(fr),epm=ems.length/(sec/60),rate=sylEst(fr)/st.speak;
+  const sil=st.longP;let fill=null,words=0;
+  if(txt){const w=txt.toLowerCase().replace(/[^a-zàèéìòù' ]/g,' ').split(/\s+/).filter(Boolean);words=w.length;const c={};w.forEach(x=>{if(FILLERS.includes(x))c[x]=(c[x]||0)+1});fill=Object.entries(c).sort((a,b)=>b[1]-a[1])}
+  const fn=fill?fill.reduce((s,x)=>s+x[1],0):0;
+  renderRes(card,ex,[
+    M('Esitazioni',`${ems.length} "ehm" (${fmt(epm)} al minuto)`,band(epm,0,2,18),'Quando non sai cosa dire, invece di "ehm" fai una pausa in silenzio: in radio una pausa breve suona sicura, un "ehm" no.','Quasi nessun "ehm": parli con sicurezza.'),
+    M('Fluidità',`parli per il ${Math.round(flu*100)}% del tempo${sil?`, ${sil} silenzi lunghi`:''}`,Math.max(0,band(flu*100,62,100,4)-sil*8),'Troppi silenzi lunghi: prima di partire scegli tre cose da dire, così sai sempre dove andare.','Discorso continuo e ben legato.'),
+    fill?M('Parole riempitive',fn?fill.map(([w,n])=>`${w} ×${n}`).join(', '):'nessuna',band(fn/(sec/60),0,2,15),'Troppe parole di riempimento: accorgiti di quella che ripeti di più e sostituiscila con una pausa.','Linguaggio pulito, senza intercalari.'):null,
+    M('Ritmo (stima)',`circa ${fmt(rate)} sillabe al secondo`,band(rate,4.3,6.3,30),rate>6.3?'Corri: a braccio si tende ad accelerare. Rallenta e lascia respirare le frasi.':'Un po\' lento: dai più energia al discorso.','Ritmo naturale e comprensibile.'),
+    st.voiced>15?M('Espressività',`${fmt(st.pv)} semitoni di variazione`,band(st.pv,2,5,35),'Voce un po\' piatta: racconta come se fosse una storia, sottolineando le parole importanti.','Voce viva e coinvolgente.'):null],
+    `<p class="note">Argomento: ${esc(card._topic||'')}. ${fmt(sec,0)} secondi${words?`, ${words} parole capite`:''}. Gli "ehm" li riconosco dal suono: una vocale tenuta, piatta e senza parole.</p>`);
+}
+
+/* il tuo accento */
+const REG={
+ no:{n:'Nord-ovest (Piemonte, Lombardia, Liguria)',e:[['E e O a rovescio','Al Nord spesso si apre la e dove va chiusa (perchè invece di perché) e si chiude dove va aperta (béne invece di bène). Controlla le parole nel Dizionario.'],['S sempre sonora','La s tra due vocali spesso è sorda: casa, così, cosa, mese, naso si dicono con la s di sasso.'],['Doppie leggere','Le consonanti doppie si allungano davvero: tutto, fatto, bello, mamma.']],
+  go:['d-eo','d-s','d-dop'],text:'Perché ti preoccupi? Va tutto bene: la casa è pronta e il mese prossimo andiamo al mare. Così, con calma, mettiamo tutto in macchina. Il bello del viaggio è il vento, il sole e un buon caffè.'},
+ ne:{n:'Nord-est (Veneto, Friuli, Trentino)',e:[['Doppie che spariscono','La tendenza più forte: tuto, bela, mama. Le doppie vanno tenute un istante in più: tutto, bella, mamma.'],['S tra le vocali','Casa, cosa, così, mese vogliono la s sorda, non quella vibrante della zanzara.'],['Cadenza cantilenante','La voce sale e scende con un\'onda fissa. In radio la melodia segue il senso della frase, non l\'abitudine.']],
+  go:['d-dop','d-s','r-news'],text:'Tutto il gruppo è pronto: Anna, Marco e la piccola Rebecca. Il pullman parte alle otto in punto da piazza della Vittoria. Mettete nello zaino una bottiglia d\'acqua, un cappello e una mappa della città.'},
+ em:{n:'Emilia-Romagna',e:[['La s "schiacciata"','In Emilia la s esce a metà tra s e sc. Tieni la punta della lingua dietro i denti di sotto e sorridi: la s diventa netta.'],['Z che diventa S','Grazie, non grassie; zio, non sio. La z sorda è un suono doppio, ts.'],['Doppie e vocali','Tieni le doppie e apri le vocali lunghe: non "cafè", ma caffè.']],
+  go:['d-s','d-z','d-dop'],text:'Grazie a tutti per la pazienza. Lo zio Silvio ha preparato una sorpresa: sette sacchi di zucchero e sei tazze di caffè. Senza scherzi, stasera si festeggia in piazza.'},
+ to:{n:'Toscana',e:[['La gorgia','La c tra due vocali diventa un soffio: la hasa. In dizione la c è piena: la casa, poco, amico.'],['C e G morbide','La cena, non la scena; la ragione, non la rascione. La c e la g davanti a e, i sono chiuse e nette.'],['Il resto è un vantaggio','La dizione standard nasce dal fiorentino: vocali aperte e chiuse sono quasi sempre giuste.']],
+  go:['d-gn','d-tap','d-sc2'],text:'La casa del mio amico è vicina al bosco. A cena mangiamo poco: un pezzo di pecorino, due fichi e un bicchiere di vino. Poi, con calma, raccontiamo storie fino a tardi, davanti al camino acceso.'},
+ rm:{n:'Roma e Centro',e:[['R doppia che diventa singola','Guera, tera: no. La r doppia vibra più a lungo: guerra, terra, ferro.'],['L che diventa R','Er sole, i sordi: no. Il sole, i soldi: la l resta l anche davanti a consonante.'],['ND che diventa NN','Quanno, monno: no. Quando, mondo: la d si sente. E niente doppie inventate: abile, non abbile; agire, non aggire.']],
+  go:['d-r','d-dop','d-rad'],text:'Quando il sole tramonta sulla terra rossa, il mondo sembra fermarsi. Il soldato alto torna a casa e porta al figlio un abito nuovo. Subito il ragazzo corre in giardino a giocare.'},
+ na:{n:'Napoli e Campania',e:[['Vocali finali che spariscono','Mamm\', cas\': no. Ogni parola finisce con la sua vocale piena: mamma, casa, sempre.'],['S che diventa SC','Scpesa, scteso: no. Spesa, steso: la s davanti a consonante resta s.'],['Consonanti che si ammorbidiscono','Tando, cambo, quanno: no. Tanto, campo, quando. E niente doppie in più: subito, non subbito.']],
+  go:['d-voc','d-s','d-dop'],text:'Stamattina la mamma è andata a fare la spesa. Ha comprato tanto pane, tanta frutta e un mazzo di fiori per il campo. Quando torna, mangiamo subito tutti insieme, sempre con allegria.'},
+ su:{n:'Sud (Puglia, Basilicata, Calabria)',e:[['Consonanti dopo N e M','Tando, cambo, angora: no. Tanto, campo, ancora: dopo n e m la consonante resta sorda.'],['Doppie inventate','Subbito, abbile, aggire: no. Subito, abile, agire.'],['E e O','Spesso le vocali si aprono o si chiudono secondo la sillaba. Controlla le parole nel Dizionario e allenati con il Controllo vocali.']],
+  go:['d-vow','d-dop','d-eo'],text:'Ancora una volta il campo è pieno di gente. Tanto entusiasmo, canti e bandiere: la squadra entra subito in campo. L\'arbitro fischia, e la partita comincia con un tiro abile e preciso.'},
+ si:{n:'Sicilia',e:[['Solo vocali aperte','In siciliano e ed o sono sempre aperte. In dizione molte sono chiuse: sole, voce, sera, pesce. Usa il Controllo vocali.'],['TR e STR','La t davanti a r non va schiacciata all\'indietro: treno, strada, quattro, con la lingua dietro i denti.'],['R iniziale e doppie in più','Rroma: no, Roma. Abbitare: no, abitare.']],
+  go:['d-vow','d-gru','d-r'],text:'Il treno per Roma parte alle quattro dalla stazione centrale. Sulla strada verso il mare, la sera, si sente la voce del pescatore che rientra. Abito qui da tre anni e ogni sera guardo il sole.'},
+ sa:{n:'Sardegna',e:[['Doppie dappertutto','Si tende ad allungare anche le consonanti singole: ccasa, ttavolo. Tieni lunghe solo le doppie vere.'],['E e O secondo la vocale dopo','La e e la o si chiudono davanti a i e u e si aprono davanti alle altre. La dizione segue regole diverse: controllale nel Dizionario.'],['Ritmo','La cadenza sarda è decisa: in radio rendila più morbida e legata.']],
+  go:['d-dop','d-eo','d-dict'],text:'La casa sul colle ha un tavolo di legno e una finestra sul mare. Ogni mattina il pane arriva caldo, e il vicino passa a salutare. Sopra la porta c\'è una vecchia campana, che suona solo la domenica.'}};
+function regEx(ex){const k=REG[S.reg]?S.reg:'no',R=REG[k];return Object.assign(ex,{text:R.text,t:'Il tuo accento',info:'Scegli la tua zona: trovi gli errori più comuni e un testo pieno delle parole a rischio. Leggilo lentamente, pensando a ogni suono.',rate:[4.4,5.8]})}
+function regHTML(){const k=REG[S.reg]?S.reg:'no',R=REG[k],all=allEx();
+  return`<div class="row" style="margin-bottom:8px"><label class="chk">Zona <select id="reg">${Object.entries(REG).map(([kk,v])=>`<option value="${kk}"${k===kk?' selected':''}>${esc(v.n)}</option>`).join('')}</select></label></div>`+
+  R.e.map(([t,d])=>`<div class="met"><div class="h">${esc(t)}</div><p>${esc(d)}</p></div>`).join('')+
+  `<p class="goal" style="margin:8px 0 4px">Esercizi consigliati per la tua zona:</p><div class="row" style="margin-bottom:12px">${R.go.map(id=>{const e=all.find(x=>x.id===id);return e?`<button class="sec" data-go="${e.p}:${id}">${esc(e.t)}</button>`:''}).join('')}</div>`;
+}
+
+/* il tuo provino */
+let demoSel=null,demoUrl=null;
+async function demoList(){
+  const all=allEx(),l=(await recAll()).filter(r=>r.ex!=='diary'&&r.blob),best={};
+  for(const r of l){const e=all.find(x=>x.id===r.ex);if(!e)continue;const k=r.ex;if(!best[k]||r.s>best[k].s||(r.s===best[k].s&&r.d>best[k].d))best[k]=Object.assign({p:e.p},r)}
+  return Object.values(best).sort((a,b)=>b.s-a.s);
+}
+async function renderDemo(){
+  const el=$('#demo');if(!el)return;const l=await demoList();
+  if(!l.length){el.innerHTML='<p class="info">Quando avrai registrato qualche esercizio, qui potrai mettere in fila i migliori in un unico file da mandare.</p>';return}
+  if(!demoSel){demoSel=new Set();const seen=new Set();for(const r of l){if(!seen.has(r.p)&&demoSel.size<5){seen.add(r.p);demoSel.add(r.ex)}}}
+  el.innerHTML=`<div class="plan">${l.slice(0,14).map(r=>`<label class="chk" style="display:flex;padding:6px 0"><input type="checkbox" data-demo="${esc(r.ex)}"${demoSel.has(r.ex)?' checked':''}> ${esc(r.n)} <small style="color:var(--mute);margin-left:auto">${AREA_N[r.p]||''} · ${r.s}</small></label>`).join('')}</div>
+  <div class="row" style="margin-top:8px"><label class="chk"><input type="checkbox" id="dchime"${S.dchime!==false?' checked':''}> Stacco musicale tra i pezzi</label></div>
+  <div class="row" style="margin-top:8px"><button class="go" id="dmake">Crea il provino</button></div><div id="dout"></div>`;
+}
+function wavEnc(x,sr){const n=x.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true);return new Blob([b],{type:'audio/wav'})}
+async function demoMake(){
+  const out=$('#dout');if(!out)return;const l=(await demoList()).filter(r=>demoSel&&demoSel.has(r.ex));
+  if(!l.length){out.innerHTML='<p class="err">Scegli almeno una registrazione.</p>';return}
+  out.innerHTML='<p class="note">Preparo il provino…</p>';
+  const ac=outCtx(),SRt=24000,parts=[],chime=S.dchime!==false;
+  for(const r of l){try{const ab=await r.blob.arrayBuffer(),bf=await ac.decodeAudioData(ab),x=bf.getChannelData(0),sr=bf.sampleRate,hop=Math.round(sr*0.02);
+    let mx=0;for(let i=0;i<x.length;i+=8)mx=Math.max(mx,Math.abs(x[i]));const th=Math.max(0.01,mx*0.08);
+    let a=0,z=x.length;while(a<x.length&&Math.abs(x[a])<th)a+=hop;while(z>a&&Math.abs(x[z-1])<th)z-=hop;
+    a=Math.max(0,a-Math.round(sr*0.25));z=Math.min(x.length,z+Math.round(sr*0.4),a+sr*40);
+    const len=Math.floor((z-a)*SRt/sr),y=new Float32Array(len),g=0.85/Math.max(0.05,mx);
+    for(let i=0;i<len;i++){const p=a+i*sr/SRt,i0=Math.floor(p),f=p-i0;y[i]=((x[i0]||0)*(1-f)+(x[i0+1]||0)*f)*g}
+    const fd=Math.min(len,Math.round(SRt*0.05));for(let i=0;i<fd;i++){y[i]*=i/fd;y[len-1-i]*=i/fd}
+    parts.push(y)}catch(e){}}
+  if(!parts.length){out.innerHTML='<p class="err">Non riesco a leggere queste registrazioni su questo browser.</p>';return}
+  const gap=new Float32Array(Math.round(SRt*0.7)),ch=()=>{const n=Math.round(SRt*0.9),y=new Float32Array(n);[[72,0],[79,0.12]].forEach(([m,t0])=>{const f=freqOf(m),s=Math.round(t0*SRt);for(let i=s;i<n;i++){const t=(i-s)/SRt;y[i]+=0.18*Math.sin(2*Math.PI*f*t)*Math.exp(-t*5)}});return y};
+  const seq=[];parts.forEach((p,i)=>{if(i){seq.push(gap);if(chime)seq.push(ch(),gap)}seq.push(p)});
+  const tot=seq.reduce((s,p)=>s+p.length,0),all=new Float32Array(tot);let o=0;for(const p of seq){all.set(p,o);o+=p.length}
+  const blob=wavEnc(all,SRt);if(demoUrl)URL.revokeObjectURL(demoUrl);demoUrl=URL.createObjectURL(blob);
+  const file=new File([blob],'provino-voce-in-onda.wav',{type:'audio/wav'});out._file=file;
+  out.innerHTML=`<p class="note">Provino pronto: ${parts.length} pezzi, ${fmt(tot/SRt,0)} secondi.</p><audio controls src="${demoUrl}" style="width:100%"></audio><div class="row" style="margin-top:8px"><button class="sec" id="ddl">Scarica</button>${navigator.canShare&&navigator.canShare({files:[file]})?'<button class="sec" id="dshare">Condividi</button>':''}</div>`;
+  if(!(S.demos>0)){S.demos=1;save()}
+}
 
 /* corso */
 let WM=null,instEvt=null;
@@ -1705,17 +1873,20 @@ function renderCorso(){
 }
 function renderWarm(){
   const el=$('#warm');if(!el)return;
+  if(wDone){el.innerHTML=`<div class="warm on"><b>Riscaldamento finito: la voce è pronta.</b>${wDone.length?`<ul style="margin:8px 0;padding-left:20px">${wDone.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<button class="sec" id="wdone">Chiudi</button></div>`;return}
+  const ST=wSteps();
   if(!WM){const today=(S.warm||[]).includes(dayKey(Date.now()));
-    el.innerHTML=`<div class="warm"><div><b>Riscaldamento guidato</b><br><small>${WARM.length} passaggi · circa ${Math.round(WARM.reduce((s,w)=>s+w.d,0)/60)} minuti${today?' · fatto oggi':''}</small></div><button class="go" id="wgo">${today?'Rifai':'Inizia'}</button></div>`;return}
-  const w=WARM[WM.i];
-  el.innerHTML=`<div class="warm on"><small>Riscaldamento · passaggio ${WM.i+1} di ${WARM.length}</small><h3 style="margin:4px 0 6px">${esc(w.t)}</h3><p style="margin:0 0 6px">${esc(w.i)}</p><div class="big" id="wt">${Math.ceil(WM.left)}</div><div class="bar"><div id="wb" style="width:${(1-WM.left/w.d)*100}%"></div></div><div class="row" style="margin-top:10px"><button class="sec" id="wpause">${WM.paused?'Riprendi':'Pausa'}</button><button class="sec" id="wnext">Avanti</button><button class="sec" id="wstop">Esci</button></div></div>`;
+    el.innerHTML=`<div class="warm on"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><b>Riscaldamento guidato</b><br><small>${ST.length} passaggi · circa ${Math.max(1,Math.round(ST.reduce((s,w)=>s+w.d,0)/60))} minuti${today?' · fatto oggi':''}</small></div><button class="go" id="wgo">${today?'Rifai':'Inizia'}</button></div><div class="row" style="margin-top:10px"><label class="chk">Tipo <select id="wr">${Object.entries(WROUT).map(([k,v])=>`<option value="${k}"${(S.wr||'completo')===k?' selected':''}>${v.n}</option>`).join('')}</select></label>${TTS?`<label class="chk"><input type="checkbox" id="wvoice"${S.wvoice!==false?' checked':''}> Voce guida</label>`:''}<label class="chk"><input type="checkbox" id="wmic"${S.wmic!==false?' checked':''}> Ascoltami</label></div></div>`;return}
+  const w=ST[WM.i];
+  el.innerHTML=`<div class="warm on"><small>Riscaldamento · passaggio ${WM.i+1} di ${ST.length}</small><h3 style="margin:4px 0 6px">${esc(w.t)}</h3><p style="margin:0 0 6px">${esc(w.i)}</p><div class="big" id="wt">${WM.talk?'…':Math.ceil(WM.left)}</div>${w.v&&WM.mic?`<p class="note" id="wv" style="text-align:center;margin:0 0 6px">${WM.talk?'Ascolta la spiegazione…':'Tocca a te'}</p>`:''}<div class="bar"><div id="wb" style="width:${(1-WM.left/w.d)*100}%"></div></div><div class="row" style="margin-top:10px"><button class="sec" id="wpause">${WM.paused?'Riprendi':'Pausa'}</button><button class="sec" id="wnext">Avanti</button><button class="sec" id="wstop">Esci</button></div></div>`;
 }
-function warmStop(){if(WM){clearInterval(WM.iv);WM=null}}
-function warmStart(){warmStop();WM={i:0,left:WARM[0].d,paused:false,last:Date.now()};WM.iv=setInterval(warmTick,250);renderWarm()}
-function warmTick(){if(!WM)return;const now=Date.now();if(!WM.paused)WM.left-=(now-WM.last)/1000;WM.last=now;if(WM.left<=0){warmNext();return}const t=$('#wt');if(t){t.textContent=Math.ceil(WM.left);$('#wb').style.width=(1-WM.left/WARM[WM.i].d)*100+'%'}}
-function warmNext(){if(!WM)return;WM.i++;try{tone(81,0.18)}catch(e){}
-  if(WM.i>=WARM.length){warmStop();const k=dayKey(Date.now());S.warm=(S.warm||[]).filter(x=>x!==k).concat(k).slice(-400);save();renderCorso();return}
-  WM.left=WARM[WM.i].d;WM.last=Date.now();renderWarm()}
+function warmStop(){if(WM){clearInterval(WM.iv);WM=null;if(TTS&&(TTS.speaking||TTS.pending))TTS.cancel();muteUntil=0}}
+let wDone=null;
+async function warmStart(){warmStop();wDone=null;const mic=S.wmic!==false&&wSteps().some(w=>w.v)?await initMic():false;if(pane!=='corso')return;WM={i:0,left:0,paused:false,last:Date.now(),mic,res:[]};WM.iv=setInterval(warmTick,250);warmStepGo()}
+function warmTick(){if(!WM)return;const now=Date.now();if(!WM.paused&&!WM.talk)WM.left-=(now-WM.last)/1000;WM.last=now;if(WM.left<=0&&!WM.talk){warmNext();return}const t=$('#wt');if(t&&!WM.talk){t.textContent=Math.ceil(WM.left);$('#wb').style.width=(1-WM.left/wSteps()[WM.i].d)*100+'%'}}
+function warmNext(){if(!WM)return;WM.res[WM.i]=WM.mon;WM.i++;try{tone(81,0.18)}catch(e){}
+  if(WM.i>=wSteps().length){const sum=WM.mic?warmSum():[];warmStop();wDone=sum;const k=dayKey(Date.now());S.warm=(S.warm||[]).filter(x=>x!==k).concat(k).slice(-400);save();renderCorso();return}
+  warmStepGo()}
 
 /* ---------- progressi ---------- */
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -1809,6 +1980,7 @@ function renderProg(){
   <div class="kpis" style="margin-top:12px"><div><b>${streak()}</b><span>giorni di fila</span></div><div><b>${h.length}</b><span>esercizi fatti</span></div><div><b>${last7.length?Math.round(mean(last7.map(x=>x.s))):'–'}</b><span>media 7 giorni</span></div></div>
   <h3>Medaglie</h3>${badgesHTML()}
   <h3>Diario vocale</h3><p class="info" style="margin-bottom:8px">Una volta a settimana leggi sempre la stessa frase. Riascoltando la prima pagina accanto all'ultima senti quanto è cambiata la tua voce.</p><div id="diary"></div>
+  <h3>Il tuo provino</h3><p class="info" style="margin-bottom:8px">Metti in fila le tue registrazioni migliori in un unico file audio da mandare a una radio, a uno studio di doppiaggio o a un insegnante. Ho già scelto la migliore di ogni area: cambia pure.</p><div id="demo"></div>
   <h3>Andamento dei voti</h3><div id="trend"></div>
   <h3>Le tue abilità</h3><p class="note" style="margin:0 0 4px">Media dei primi tre tentativi → media degli ultimi tre.</p>${metricRows()}
   <h3>Prima e dopo</h3><div id="pd"><p class="note">Carico le registrazioni…</p></div>
@@ -1819,7 +1991,7 @@ function renderProg(){
   <h3>Promemoria</h3><p class="info" style="margin-bottom:8px">Aggiungi al calendario del telefono un appuntamento quotidiano con avviso, così non perdi la serie.</p><div class="row"><label class="chk">Ora <input type="time" id="rmt" value="${esc(S.rmt||'19:00')}"></label><button class="sec" id="ics">Aggiungi al calendario</button></div><p class="note" id="rmmsg"></p>
   <h3>Copia dei dati</h3><p class="info" style="margin-bottom:8px">Salva in un file risultati, livelli, testi e impostazioni, e ricaricali su un altro telefono o dopo aver cambiato browser. Le registrazioni audio non sono incluse.</p><div class="row"><button class="sec" id="exp">Salva una copia</button><label class="sec">Carica una copia<input type="file" id="imp" accept=".json,application/json" hidden></label></div><p class="note" id="impmsg"></p>
   <div class="row" style="margin-top:18px"><button class="sec" id="reset">Azzera risultati e registrazioni</button><span id="rconf"></span></div>`;
-  trendObs.disconnect();trendObs.observe($('#trend'));renderPD().then(renderDiary);
+  trendObs.disconnect();trendObs.observe($('#trend'));renderPD().then(renderDiary).then(renderDemo);
 }
 
 /* ---------- navigazione ---------- */
@@ -1848,8 +2020,12 @@ document.addEventListener('click',e=>{
   if(b.id==='csave'){saveCustom(b.closest('.card'));return}
   if(b.id==='ccancel'){renderCard(p);return}
   if(b.id==='reset'){$('#rconf').innerHTML='Sicuro? <button class="sec" id="reset2">Sì, cancella tutto</button>';return}
-  if(b.id==='reset2'){S.hist=[];S.range=null;S.base=null;S.voice=null;S.warm=[];S.vow=null;S.plan=null;S.badges=[];S.goalDays=[];S.diary=[];S.styled=[];save();recClear().then(renderProg);return}
+  if(b.id==='reset2'){S.hist=[];S.range=null;S.base=null;S.voice=null;S.warm=[];S.vow=null;S.plan=null;S.badges=[];S.goalDays=[];S.diary=[];S.styled=[];demoSel=null;save();recClear().then(renderProg);return}
   if(b.id==='dgo'){diaryGo();return}
+  if(b.id==='dmake'){b.disabled=true;demoMake().finally(()=>{b.disabled=false});return}
+  if(b.id==='ddl'){const f=$('#dout')._file;if(f)dlBlob(f,f.name);return}
+  if(b.id==='dshare'){const f=$('#dout')._file;if(f)navigator.share({files:[f],title:'Il mio provino'}).catch(()=>{});return}
+  if(b.id==='wdone'){wDone=null;renderWarm();return}
   if(b.id==='ics'){makeIcs();return}
   if(b.id==='exp'){exportData();return}
   if(b.id==='impok'&&impData){localStorage.setItem('voceInOnda',JSON.stringify(impData));location.hash='progressi';location.reload();return}
@@ -1875,6 +2051,7 @@ document.addEventListener('click',e=>{
     else if(ex.k==='dub')dubRun(card,ex);
     else if(ex.k==='duet')duetRun(card,ex);
     else if(ex.k==='voices')vocRun(card,ex);
+    else if(ex.k==='impro')improRun(card,ex);
     else if(ex.k==='echo')ecoRun(card,ex);
     else toggleRec(card,ex);
   }
@@ -1882,6 +2059,7 @@ document.addEventListener('click',e=>{
   if(b.id==='listen'){if(ex.k==='melody')melRun(card,ex,'listen');else listenScale(card,ex)}
   if(b.id==='model'){speakModel(card,ex);return}
   if(b.id==='gennew'){if(!rec)genNew(card,ex);return}
+  if(b.id==='newt'){if(!impro)newTopic(card);return}
   if(b.dataset.df){card._df=b.dataset.df;card.querySelectorAll('.dchips button').forEach(x=>x.classList.toggle('cur',x===b));dictRender(card)}
   if(b.dataset.try!=null)dictTry(card,dictBuild()[+b.dataset.try],b.closest('.drow'));
   if(b.id==='hint'&&ctx&&target!=null)tone(target,0.8);
@@ -1898,6 +2076,13 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.id==='ecosrc'){S.ecosrc=t.value;save();const c=t.closest('.card');if(c){ecoScript(c);$('.res',c).innerHTML=''}}
   else if(t.id==='afile'){const c=t.closest('.card');if(c)fileAnalyze(c,t)}
   else if(t.id==='theme'){S.theme=t.value;save();applyLook()}
+  else if(t.id==='reg'){S.reg=t.value;save();renderCard('dizione')}
+  else if(t.id==='isec'){S.isec=+t.value;save()}
+  else if(t.id==='wr'){S.wr=t.value;save();renderWarm()}
+  else if(t.id==='wvoice'){S.wvoice=t.checked;save()}
+  else if(t.id==='wmic'){S.wmic=t.checked;save()}
+  else if(t.dataset.demo){demoSel=demoSel||new Set();t.checked?demoSel.add(t.dataset.demo):demoSel.delete(t.dataset.demo)}
+  else if(t.id==='dchime'){S.dchime=t.checked;save()}
   else if(t.id==='big'){S.big=t.checked;save();applyLook()}
   else if(t.id==='rmt'){S.rmt=t.value;save()}});
 applyLook();
