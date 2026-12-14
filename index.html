@@ -7,6 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1b1420">
 <title>Voce in onda</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -31,8 +34,8 @@ header h1{font-size:clamp(26px,6vw,36px);font-weight:800}
 #micbtn strong{font:800 22px Archivo,sans-serif;background:var(--red);color:#fff;padding:12px 22px;border-radius:999px}
 #micbtn small{color:var(--mute);font-size:14px;max-width:34em}
 #micbtn[hidden]{display:none}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;text-decoration:none;color:var(--mute);font-weight:600;font-size:clamp(12px,3.4vw,15px);background:var(--panel);padding:0 2px}
 nav a.cur{background:var(--ink);color:var(--bg)}
 nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
@@ -91,6 +94,32 @@ audio{width:100%;margin-top:12px}
 h3{font-size:20px;margin:22px 0 8px}
 footer{color:var(--mute);font-size:13px;padding-block:24px 40px}
 section[hidden]{display:none}
+.lvl{border-top:1px solid var(--line)}
+.lvl summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-weight:600;list-style:none}
+.lvl summary::-webkit-details-marker{display:none}
+.lvl summary small{color:var(--mute);font-weight:400;white-space:nowrap}
+.lvl.lock summary span{opacity:.55}
+.lvl .plan{padding-bottom:12px}
+.plan button:disabled{opacity:.45;cursor:default}
+.up{color:var(--ok)}.down{color:var(--warn)}
+.bar.thick{height:12px}
+.warm{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel2);border-radius:14px;padding:14px 16px;margin-top:16px}
+.warm.on{display:block}
+.warm small{color:var(--mute)}
+.lvup{background:var(--cy);color:#10201e;border-radius:12px;padding:12px 14px;margin-top:12px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.cmp div{background:var(--panel2);border-radius:12px;padding:10px 12px}
+.cmp span{font-size:13px;color:var(--mute)}
+.cmp audio{margin-top:6px}
+.mrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.mrow svg{width:100%;height:28px;display:block}
+#trend{min-height:170px}#trend svg{display:block}
+input[type=text],textarea{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+textarea{resize:vertical}
+textarea:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+label.lab{display:block;margin:0 0 6px;color:var(--mute);font-size:14px}
+#vch{width:100%;max-width:440px;display:block;margin:0 auto 6px}
+#vf{text-align:center;margin:0 0 12px;min-height:1.5em}
 @media(max-width:420px){.reads{grid-template-columns:1fr 1fr}.reads div:first-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.needle{transition:none}}
 </style>
@@ -111,13 +140,15 @@ section[hidden]{display:none}
 </div>
 
 <nav>
+  <a href="#corso" data-p="corso">Corso</a>
   <a href="#dizione" data-p="dizione">Dizione</a>
   <a href="#radio" data-p="radio">Radio</a>
   <a href="#canto" data-p="canto">Canto</a>
   <a href="#progressi" data-p="progressi">Progressi</a>
 </nav>
 
-<section id="p-dizione"><div class="chips"></div><div class="card"></div></section>
+<section id="p-corso"><div class="card" id="corso"></div></section>
+<section id="p-dizione" hidden><div class="chips"></div><div class="card"></div></section>
 <section id="p-radio" hidden><div class="chips"></div><div class="card"></div></section>
 <section id="p-canto" hidden><div class="chips"></div><div class="card"></div></section>
 <section id="p-progressi" hidden><div class="card" id="prog"></div></section>
@@ -141,7 +172,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=(v,d=1)=>v.toFixed(d).replace('.',',');
 
 /* ---------- dati salvati ---------- */
-const S=(()=>{const d={hist:[],range:null,base:null,voice:null};try{return Object.assign(d,JSON.parse(localStorage.getItem('voceInOnda')||'{}'))}catch(e){return d}})();
+const S=(()=>{const d={hist:[],range:null,base:null,voice:null,custom:[],warm:[],vow:null};try{return Object.assign(d,JSON.parse(localStorage.getItem('voceInOnda')||'{}'))}catch(e){return d}})();
 const save=()=>{try{localStorage.setItem('voceInOnda',JSON.stringify(S))}catch(e){}};
 const range=()=>S.range||(S.voice==='f'?{lo:55,hi:72}:{lo:45,hi:62});
 
@@ -150,6 +181,7 @@ const EX={
 dizione:[
  {id:'d-e',t:'E aperta e chiusa',k:'read',info:'La è aperta si dice con la bocca aperta in verticale (bène, vènto); la é chiusa con un leggero sorriso (pésca come sport, vénti come numero). Gli accenti nel testo ti guidano.',text:'Bène! La pèsca è matura, ma stasera vado a pésca. Il tèmpo è bèllo e le stélle sono tante: ne conto vénti, e tira un vènto leggèro.',rate:[4.5,6]},
  {id:'d-o',t:'O aperta e chiusa',k:'read',info:'La ò aperta (bòtte come percosse, ròsa, òrto) arrotonda le labbra lasciando spazio in bocca; la ó chiusa (bótte come barile, sóle) stringe le labbra in avanti.',text:'Nella bótte c\'è il vino, ma lui ha preso le bòtte. Il cuòco còglie una ròsa nell\'òrto e la mette al sóle.',rate:[4.5,6]},
+ {id:'d-vow',t:'Controllo è/é e ò/ó',k:'vowel',info:'Il telefono analizza il timbro della vocale e ti dice se l\'hai detta aperta o chiusa. Prima una calibrazione di pochi secondi con i, a, u, poi 10 vocali da tenere per 2 secondi. È una stima: funziona meglio in silenzio, con il telefono sempre alla stessa distanza.'},
  {id:'d-dop',t:'Consonanti doppie',k:'read',info:'Le doppie durano di più: chiudi la consonante, tieni un istante, poi rilascia. All\'inizio esagera, poi rendi naturale.',text:'Il caro amico spinge il carro. Il nonno ha compiuto il nono giro. Sulla pala c\'è una palla, e il fato ha fatto il resto.',rate:[4.5,6]},
  {id:'d-s',t:'S sorda e sonora',k:'read',info:'Prima di b, d, g, l, m, n, r, v la s è sempre sonora, vibra come una zanzara (sbaglio, svelto). Tra due vocali spesso è sonora (esame, ròsa), con eccezioni sorde come casa, cosa, così, naso.',text:'Che cosa c\'è in casa? Così mi sbaglio: all\'esame sono svelto, ma il naso sente la ròsa.',rate:[4.5,6]},
  {id:'d-z',t:'Z sorda e sonora',k:'read',info:'Z sorda, come "ts": zio, zucchero, tazza. Z sonora, come "dz": zona, zanzara, zaino, zero.',text:'Lo zio mette lo zucchero nella tazza. In zona c\'è una zanzara sul mio zaino, e il punteggio segna zero.',rate:[4.5,6]},
@@ -207,12 +239,44 @@ canto:[
  {id:'c-range',t:'Estensione',k:'range',info:'Canta dalla nota più grave che riesci fino alla più acuta, poi premi Salva. Usiamo la tua estensione per scegliere le note degli esercizi.'}
 ]};
 Object.entries(EX).forEach(([p,l])=>l.forEach(e=>e.p=p));
-const ALL=Object.values(EX).flat();
+const cxCache={};
+function cx(c){const key=c.id+'|'+c.t+'|'+c.text;return cxCache[key]||(cxCache[key]={id:c.id,p:c.p,t:c.t,text:c.text,k:'read',custom:true,radio:c.p==='radio',
+  info:c.p==='radio'?'Il tuo testo. Leggilo come in onda: energia, pause alla punteggiatura, finali decise.':'Il tuo testo. Leggilo lentamente scandendo ogni parola, poi sempre più fluido.',
+  rate:c.p==='radio'?[5,6.8]:[4.5,6],pv:c.p==='radio'?[2.2,4.8]:undefined})}
+const exList=p=>EX[p].concat((S.custom||[]).filter(c=>c.p===p).map(cx));
+const allEx=()=>Object.values(EX).flat().concat((S.custom||[]).map(cx));
 const sel={dizione:'d-e',radio:'r-nat',canto:'c-tun'};
+const AREA_N={dizione:'Dizione',radio:'Voce radio',canto:'Canto'};
+
+/* ---------- corso ---------- */
+const PASS=70;
+const LEVELS=[
+ {n:'Primi passi',ids:['r-nat','r-fiato','d-voc','c-note','c-voc']},
+ {n:'Le vocali',ids:['d-e','d-o','d-eo','d-vow','r-mmm','c-scale']},
+ {n:'Le consonanti',ids:['d-dop','d-s','d-z','d-gn','d-r','c-int']},
+ {n:'Ritmo e accenti',ids:['d-acc','d-rad','d-gru','d-tap','r-sir','c-terze']},
+ {n:'In onda',ids:['r-ape','r-news','r-meteo','r-traffico','c-arp','c-sust']},
+ {n:'Il conduttore',ids:['r-ospite','r-tel','r-lancio','r-spot','d-sc1','c-ott','c-messa']},
+ {n:'Speaker professionista',ids:['r-cronaca','r-racconto','r-podcast','r-notte','r-chiusura','d-sc7','c-crom','c-eco']}];
+const best=id=>{let b=null;for(const h of S.hist)if(h.id===id&&(b==null||h.s>b))b=h.s;return b};
+const levelDone=i=>LEVELS[i].ids.every(id=>(best(id)??0)>=PASS);
+const curLevel=()=>{for(let i=0;i<LEVELS.length;i++)if(!levelDone(i))return i;return LEVELS.length};
+function nextCourseEx(cur){const L=curLevel();if(L>=LEVELS.length)return null;const id=LEVELS[L].ids.find(i=>i!==cur&&(best(i)??0)<PASS);return id?allEx().find(e=>e.id===id):null}
+const WARM=[
+ {t:'Respiro',d:60,i:'Inspira dal naso in 4 tempi gonfiando la pancia, trattieni per 4, espira dalla bocca in 8. Spalle ferme.'},
+ {t:'Collo e spalle',d:45,i:'Ruota lentamente le spalle all\'indietro, poi inclina piano la testa a destra e a sinistra. Niente scatti.'},
+ {t:'Mascella e viso',d:45,i:'Massaggia le guance vicino alle orecchie, apri e chiudi la bocca lentamente, sbadiglia.'},
+ {t:'Labbra: brrr',d:45,i:'Fai vibrare le labbra come un motorino, salendo e scendendo con la voce.'},
+ {t:'Lingua',d:45,i:'Punta la lingua verso il naso, il mento, a destra e a sinistra. Poi disegna dei cerchi dentro la bocca.'},
+ {t:'Sss lunga',d:60,i:'Inspira in basso e fai uscire una "sss" sottile e costante. Ripeti tre volte.'},
+ {t:'Mmm in maschera',d:45,i:'A labbra chiuse, "mmm" su una nota comoda: senti vibrare naso e labbra.'},
+ {t:'Sirene',d:45,i:'Su "uuu" scivola dal grave all\'acuto e ritorno, leggero, senza spingere.'},
+ {t:'Vocali',d:45,i:'A, E, I, O, U ben aperte e lente, poi più veloci, esagerando la forma della bocca.'},
+ {t:'Scioglilingua',d:60,i:'Ripeti "Sopra la panca la capra campa" cinque volte, sempre più veloce senza perdere sillabe.'}];
 
 /* ---------- audio ---------- */
-let ctx,an,stream,buf,spec,nf=-60,muteUntil=0;
-const live={f0:-1,db:-100,cen:0,low:0,act:false};
+let ctx,an,stream,buf,spec,nf=-60,muteUntil=0,wantF=false;
+const live={f0:-1,db:-100,cen:0,low:0,act:false,f1:0,f2:0};
 const trace=[];let target=null,rec=null,tick=null;
 
 function pitch(b,sr){
@@ -227,6 +291,34 @@ function pitch(b,sr){
   if(T<2)return[-1,r];
   const a=d[T-1],c=d[T+1],m=d[T],den=a+c-2*m,sh=den?(a-c)/(2*den):0;
   return[sr/(T+sh),r];
+}
+
+function formants(b,sr){
+  const dec=Math.max(1,Math.round(sr/11025)),fs=sr/dec,N=Math.floor(b.length/dec),x=new Float64Array(N);
+  for(let i=0;i<N;i++){let s=0;for(let j=0;j<dec;j++)s+=b[i*dec+j];x[i]=s/dec}
+  {let m=0;for(let i=0;i<N;i++)m+=x[i];m/=N;for(let i=0;i<N;i++)x[i]-=m}
+  for(let i=N-1;i>0;i--)x[i]-=0.97*x[i-1];
+  for(let i=0;i<N;i++)x[i]*=0.54-0.46*Math.cos(2*Math.PI*i/(N-1));
+  const P=12,Rr=new Float64Array(P+1);
+  for(let k=0;k<=P;k++){let s=0;for(let i=k;i<N;i++)s+=x[i]*x[i-k];Rr[k]=s}
+  if(Rr[0]<=0)return null;Rr[0]*=1.0001;
+  let a=new Float64Array(P+1);a[0]=1;let E=Rr[0];
+  for(let i=1;i<=P;i++){let acc=Rr[i];for(let j=1;j<i;j++)acc+=a[j]*Rr[i-j];const k=-acc/E,na=a.slice();for(let j=1;j<i;j++)na[j]=a[j]+k*a[i-j];na[i]=k;a=na;E*=(1-k*k);if(E<=0)return null}
+  // roots of z^P + a1 z^(P-1) + ... + aP (Durand-Kerner)
+  const zr=new Float64Array(P),zi=new Float64Array(P);
+  for(let i=0;i<P;i++){const t=2*Math.PI*i/P+0.4;zr[i]=0.9*Math.cos(t);zi[i]=0.9*Math.sin(t)}
+  for(let it=0;it<200;it++){let mv=0;
+    for(let i=0;i<P;i++){
+      let pr=1,pi=0;for(let j=1;j<=P;j++){const r=pr*zr[i]-pi*zi[i]+a[j],m=pr*zi[i]+pi*zr[i];pr=r;pi=m}
+      let dr=1,di=0;for(let j=0;j<P;j++)if(j!==i){const ur=zr[i]-zr[j],ui=zi[i]-zi[j],r=dr*ur-di*ui,m=dr*ui+di*ur;dr=r;di=m}
+      const den=dr*dr+di*di||1e-30,qr=(pr*dr+pi*di)/den,qi=(pi*dr-pr*di)/den;
+      zr[i]-=qr;zi[i]-=qi;mv=Math.max(mv,Math.abs(qr)+Math.abs(qi))}
+    if(mv<1e-10)break}
+  const F=[];
+  for(let i=0;i<P;i++){if(zi[i]<=0)continue;const mag=Math.hypot(zr[i],zi[i]),f=Math.atan2(zi[i],zr[i])*fs/(2*Math.PI),bw=-Math.log(mag)*fs/Math.PI;if(f>150&&f<fs/2-200&&bw>0&&bw<700)F.push(f)}
+  F.sort((p,q)=>p-q);
+  const f1=F.find(f=>f>=200&&f<=1100);if(!f1)return null;
+  const f2=F.find(f=>f>f1+100&&f>=550&&f<=3200);return f2?[f1,f2]:null;
 }
 
 async function initMic(){
@@ -261,6 +353,7 @@ function loop(){
   const fs=f0hist.filter(x=>x>0).sort((a,b)=>a-b);
   const f0s=f0>0&&fs.length?fs[fs.length>>1]:-1;
   Object.assign(live,{f0:act?f0s:-1,db,cen:pt?pc/pt:0,low:pt?pl/pt:0,act});
+  if(wantF&&live.f0>0){const fm=formants(buf,ctx.sampleRate);live.f1=fm?fm[0]:0;live.f2=fm?fm[1]:0}else{live.f1=0;live.f2=0}
   if(rec)rec.frames.push({t:now,db,f0:live.f0,low:live.low,act});
   trace.push(live.f0>0?midiOf(live.f0):null);if(trace.length>300)trace.shift();
   if(tick)tick(now);
@@ -301,8 +394,25 @@ function reads(){
 }
 
 /* ---------- registrazione, riascolto, riconoscimento ---------- */
-let mr=null,chunks=[],pbUrl=null;
-function startMR(){try{chunks=[];mr=new MediaRecorder(stream);mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};mr.onstop=()=>{if(pbUrl)URL.revokeObjectURL(pbUrl);pbUrl=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||'audio/webm'}));setPB()};mr.start()}catch(e){mr=null}}
+let mr=null,chunks=[],pbUrl=null,pend=null,lastBlob=null,cmpUrls=[];
+function startMR(exId){pend=null;lastBlob=null;try{chunks=[];const m=mr=new MediaRecorder(stream);m.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};m.onstop=()=>{const b=new Blob(chunks,{type:m.mimeType||'audio/webm'});if(pbUrl)URL.revokeObjectURL(pbUrl);pbUrl=URL.createObjectURL(b);setPB();lastBlob={ex:exId,b};trySave()};m.start()}catch(e){mr=null}}
+const DB=(()=>{let p=null;return()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('voceInOnda',1);r.onupgradeneeded=()=>{r.result.createObjectStore('rec',{keyPath:'k',autoIncrement:true}).createIndex('ex','ex')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))})();
+const idbReq=q=>new Promise((res,rej)=>{q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+async function recList(ex){try{const db=await DB();return(await idbReq(db.transaction('rec').objectStore('rec').index('ex').getAll(ex))).sort((a,b)=>a.d-b.d)}catch(e){return[]}}
+async function recAll(){try{const db=await DB();return(await idbReq(db.transaction('rec').objectStore('rec').getAll())).sort((a,b)=>a.d-b.d)}catch(e){return[]}}
+async function recSave(o){try{const db=await DB();await idbReq(db.transaction('rec','readwrite').objectStore('rec').add(o));const l=await recList(o.ex);const del=l.slice(1,-3);if(del.length){const st=db.transaction('rec','readwrite').objectStore('rec');del.forEach(r=>st.delete(r.k))}return true}catch(e){return false}}
+async function recClear(){try{const db=await DB();await idbReq(db.transaction('rec','readwrite').objectStore('rec').clear())}catch(e){}}
+function trySave(){if(pend&&lastBlob&&lastBlob.ex===pend.ex){const p=pend,b=lastBlob;pend=null;lastBlob=null;recSave({ex:p.ex,n:p.n,s:p.s,d:p.d,blob:b.b}).then(ok=>{if(ok)renderCompare(p.card,p.ex)})}}
+const dShort=t=>new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+function cmpHTML(a,b){const u=r=>{const x=URL.createObjectURL(r.blob);cmpUrls.push(x);return x};
+  return`<div class="cmp"><div><span>Primo tentativo · ${dShort(a.d)} · voto ${a.s}</span><audio controls preload="metadata" src="${u(a)}"></audio></div><div><span>Ultimo · ${dShort(b.d)} · voto ${b.s}</span><audio controls preload="metadata" src="${u(b)}"></audio></div></div>`}
+function freeUrls(){cmpUrls.forEach(u=>URL.revokeObjectURL(u));cmpUrls=[]}
+async function renderCompare(card,exId){
+  const l=await recList(exId),box=$('.cmpbox',card);
+  if(!box||card.dataset.ex!==exId)return;
+  freeUrls();
+  box.innerHTML=l.length<2?'<p class="note">Registrazione salvata: dalla prossima volta potrai confrontarla con il tuo primo tentativo.</p>':'<h3>Prima e dopo</h3>'+cmpHTML(l[0],l[l.length-1]);
+}
 function stopMR(){try{if(mr&&mr.state!=='inactive')mr.stop()}catch(e){}}
 function setPB(){const a=$('#pb');if(a&&pbUrl){a.src=pbUrl;a.hidden=false}}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -361,9 +471,16 @@ function renderRes(card,ex,mets,extra=''){
   const verdict=sc>=85?'Ottimo, voce da onda.':sc>=70?'Buono: lavora sui punti in rosso.':sc>=50?'Ci sei quasi: ripeti con calma.':'Riprova seguendo i consigli.';
   $('.res',card).innerHTML=`<div class="score"><b>${sc}</b><span>/100 · ${verdict}</span></div>`+
     ms.map(m=>`<div class="met"><div class="h">${esc(m.name)}<i>${esc(m.val)}</i></div><div class="bar"><div class="${m.score<60?'lo':''}" style="width:${m.score}%"></div></div>${m.tip?`<p class="${m.score>=80?'good':''}">${esc(m.tip)}</p>`:''}</div>`).join('')+extra+
-    `<audio id="pb" controls hidden></audio>`;
+    `<audio id="pb" controls hidden></audio><div class="cmpbox"></div><div class="nextbox"></div>`;
   setPB();
-  S.hist.push({d:Date.now(),p:ex.p,id:ex.id,n:ex.t,s:sc});if(S.hist.length>400)S.hist.shift();save();
+  const before=curLevel();
+  S.hist.push({d:Date.now(),p:ex.p,id:ex.id,n:ex.t,s:sc,m:Object.fromEntries(ms.map(m=>[m.name,m.score]))});if(S.hist.length>800)S.hist.shift();save();
+  const after=curLevel();let nx='';
+  if(after>before)nx+=`<div class="lvup"><b>Livello completato!</b> ${after<LEVELS.length?'Si sblocca il livello '+(after+1)+': '+esc(LEVELS[after].n)+'.':'Hai finito tutto il corso: ora sei pronto per andare in onda.'}</div>`;
+  const ne=nextCourseEx(ex.id);
+  if(ne)nx+=`<div class="plan"><button data-go="${ne.p}:${ne.id}"><span>Prossimo esercizio del corso<br><small>${esc(ne.t)} · ${AREA_N[ne.p]}</small></span><b>Vai</b></button></div>`;
+  $('.nextbox',card).innerHTML=nx;
+  pend={ex:ex.id,n:ex.t,s:sc,d:Date.now(),card};trySave();
 }
 
 function resRead(card,ex,fr,heardTxt){
@@ -434,15 +551,21 @@ const setNeedle=(card,c)=>{const n=$('.needle',card);if(n)n.style.left=c==null?'
 const gauge='<div class="gauge"><div class="needle"></div></div><div class="gl"><span>calante −50</span><span>0</span><span>+50 crescente</span></div>';
 
 /* ---------- schede esercizio ---------- */
-function stopAll(){tick=null;target=null;if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
+function stopAll(){tick=null;target=null;wantF=false;if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
 
 function renderCard(p){
-  const ex=EX[p].find(e=>e.id===sel[p]),card=$(`#p-${p} .card`);
-  $(`#p-${p} .chips`).innerHTML=EX[p].map(e=>`<button data-id="${e.id}" class="${e.id===sel[p]?'cur':''}">${esc(e.t)}</button>`).join('');
-  stopAll();
+  const list=exList(p),card=$(`#p-${p} .card`);
+  if(sel[p]!=='new'&&!list.find(e=>e.id===sel[p]))sel[p]=list[0].id;
+  $(`#p-${p} .chips`).innerHTML=list.map(e=>`<button data-id="${e.id}" class="${e.id===sel[p]?'cur':''}">${esc(e.t)}</button>`).join('')+(p!=='canto'?`<button data-id="new" class="${sel[p]==='new'?'cur':''}">+ Il tuo testo</button>`:'');
+  stopAll();freeUrls();
+  if(sel[p]==='new'){renderEditor(card,p,null);return}
+  const ex=list.find(e=>e.id===sel[p]);
   let h=`<h2>${esc(ex.t)}</h2><p class="info">${esc(ex.info)}</p>`;
   if(ex.k==='read'){
     h+=`<p class="text">${esc(ex.text)}</p><p class="goal">Obiettivo ritmo: ${fmt(ex.rate[0])}–${fmt(ex.rate[1])} sillabe al secondo.</p><div class="row"><button class="go" id="act">Registra</button><span class="timer"></span>${SR&&ex.asr!==false?'<label class="chk"><input type="checkbox" id="asr" checked> Controllo parole</label>':''}</div>`;
+    if(ex.custom)h+=`<div class="row" style="margin-top:10px"><button class="sec" id="cedit">Modifica</button><button class="sec" id="cdel">Elimina</button><span id="cdc"></span></div>`;
+  }else if(ex.k==='vowel'){
+    h+=`<svg id="vch" viewBox="0 0 320 240" role="img" aria-label="Mappa delle vocali"></svg><div class="big" id="vp">–</div><p class="goal" id="vt" style="text-align:center"></p><p id="vf"></p><div class="row"><button class="go" id="act">Registra</button><button class="sec" id="vcal">Rifai la calibrazione</button><span class="timer"></span></div>`;
   }else if(ex.k==='breath'||ex.k==='hum'||ex.k==='siren'||ex.k==='sustain'||ex.k==='messa'){
     h+=`<div class="row"><button class="go" id="act">Inizia</button><span class="timer"></span></div>`;
     if(ex.k==='sustain'||ex.k==='messa')h+=gauge;
@@ -466,6 +589,7 @@ function renderCard(p){
   if(ex.k==='note')newNote(card);
   if(ex.k==='scale'){if(ex.rand)ex.pat=randMel();drawSteps(card,ex,-1)}
   if(ex.k==='ear')card._ear={n:0,ok:0,cur:null};
+  if(ex.k==='vowel'){vReset(card);vPrompt(card);drawV(card)}
   if(ex.k==='range')card._rg={lo:null,hi:null};
 }
 
@@ -479,7 +603,7 @@ async function toggleRec(card,ex){
   if(!await initMic())return;
   $('.res',card).innerHTML='';
   if(ex.k==='read'){card.querySelector('.text').textContent=ex.text}
-  rec={frames:[],t0:performance.now()};startMR();
+  rec={frames:[],t0:performance.now()};startMR(ex.id);
   if(ex.k==='read'&&$('#asr',card)?.checked)startReco();
   btn.textContent='Ferma';btn.classList.add('stop');
   let heardSound=false,lastSound=performance.now();
@@ -539,7 +663,7 @@ async function singNote(card,ex){
   tone(m,1.3);$('.timer',card).textContent='Ascolta…';
   setTimeout(()=>{
     if($(`#p-canto .card`)!==card||card.dataset.ex!==ex.id)return;
-    rec={frames:[],t0:performance.now()};startMR();
+    rec={frames:[],t0:performance.now()};startMR(ex.id);
     tick=now=>{const el=(now-rec.t0)/1000;$('.timer',card).textContent='Canta! '+fmt(Math.max(0,4-el))+' s';
       if(live.f0>0){let c=(midiOf(live.f0)-m)*100;c-=1200*Math.round(c/1200);setNeedle(card,c)}
       if(el>=4){const fr=rec.frames;tick=null;rec=null;stopMR();$('.timer',card).textContent='';resNote(card,ex,fr,m)}};
@@ -663,39 +787,190 @@ function earAnswer(card,ex,v){
   if(E.n>=10)renderRes(card,ex,[M('Risposte giuste',`${E.ok} su 10`,E.ok*10,'Canticchia mentalmente l\'inizio di canzoni che conosci per ricordare ogni intervallo, e ripeti spesso questo esercizio.','Ottimo orecchio!')]);
 }
 
+/* testi personali */
+function renderEditor(card,p,c){
+  card.dataset.ex='';card._edit=c?c.id:null;card._p=p;
+  card.innerHTML=`<h2>${c?'Modifica il testo':'Il tuo testo'}</h2><p class="info">Incolla un copione, una poesia o una pagina di libro. Lo leggi e ricevi lo stesso voto degli altri esercizi: ritmo, pause, espressività, volume e finali${p==='radio'?', più il calore della voce':''}.</p>
+  <label class="lab" for="ct">Titolo</label><input type="text" id="ct" maxlength="40" value="${c?esc(c.t):''}">
+  <label class="lab" for="cx" style="margin-top:14px">Testo</label><textarea id="cx" rows="7">${c?esc(c.text):''}</textarea>
+  <div class="row" style="margin-top:14px"><button class="go" id="csave">Salva</button>${c?'<button class="sec" id="ccancel">Annulla</button>':''}</div><p class="err" id="cerr" hidden></p>`;
+}
+function saveCustom(card){
+  const p=card._p,t=$('#ct',card).value.trim(),x=$('#cx',card).value.trim().replace(/\s+/g,' ');
+  if(x.split(' ').length<4){const e=$('#cerr',card);e.textContent='Scrivi almeno una frase di qualche parola.';e.hidden=false;return}
+  S.custom=S.custom||[];let id=card._edit;
+  if(id){const c=S.custom.find(c=>c.id===id);if(c){c.t=t||c.t;c.text=x}}
+  else{id='u'+Date.now();S.custom.push({id,p,t:t||'Il mio testo '+(S.custom.filter(c=>c.p===p).length+1),text:x})}
+  save();sel[p]=id;renderCard(p);
+}
+
+/* vocali aperte e chiuse */
+const VREF={i:[0,0],'é':[0.27,0.15],'è':[0.58,0.27],a:[1,0.5],'ò':[0.62,0.75],'ó':[0.3,0.86],u:[0.04,1]};
+const VQ=[['è','bène'],['è','vènto'],['è','lèttera'],['é','néve'],['é','séra'],['é','pésca (lo sport)'],['ò','ròsa'],['ò','nòtte'],['ò','cuòre'],['ó','sóle'],['ó','fióre'],['ó','nóme']];
+const VCAL=[['i','vino'],['a','casa'],['u','luna']];
+const VNAME={'è':'una è aperta','é':'una é chiusa','ò':'una ò aperta','ó':'una ó chiusa',i:'una i',a:'una a',u:'una u'};
+const vNorm=(f1,f2)=>{const v=S.vow;return[(f1-v.i[0])/(v.a[0]-v.i[0]),(v.i[1]-f2)/(v.i[1]-v.u[1])]};
+function vClass(r){let b=null,bd=1e9;for(const[k,q]of Object.entries(VREF)){const d=((r[0]-q[0])*1.5)**2+(r[1]-q[1])**2;if(d<bd){bd=d;b=k}}return b}
+function vReset(card){card._v={phase:S.vow?'quiz':'cal',k:0,cal:{},n:0,ok:0,nO:0,okO:0,nC:0,okC:0,cur:null}}
+function vPrompt(card){
+  const V=card._v;
+  if(V.phase==='cal'){const c=VCAL[V.k];$('#vp',card).textContent=c[0].repeat(3);$('#vt',card).textContent=`Calibrazione ${V.k+1} di 3: di' una ${c[0]} lunga, come in "${c[1]}", per 2 secondi.`}
+  else{let q;do{q=VQ[Math.floor(Math.random()*VQ.length)]}while(V.cur&&q===V.cur&&VQ.length>1);V.cur=q;$('#vp',card).textContent=q[0].repeat(3);$('#vt',card).textContent=`Vocale ${V.n+1} di 10: ${VNAME[q[0]]}, come in "${q[1]}". Tienila per 2 secondi.`}
+}
+function drawV(card,user){
+  const svg=$('#vch',card);if(!svg)return;const V=card._v,tk=V&&V.phase==='quiz'&&V.cur?V.cur[0]:null;
+  const X=r2=>44+r2*232,Y=r1=>36+r1*168;
+  let h=`<rect width="320" height="240" rx="14" fill="#140e18"/><text x="160" y="20" text-anchor="middle" fill="#bfadc4" font-size="12">bocca più chiusa</text><text x="160" y="232" text-anchor="middle" fill="#bfadc4" font-size="12">bocca più aperta</text><text transform="translate(16 128) rotate(-90)" text-anchor="middle" fill="#bfadc4" font-size="12">lingua avanti</text><text transform="translate(304 128) rotate(90)" text-anchor="middle" fill="#bfadc4" font-size="12">lingua indietro</text>`;
+  for(const[k,q]of Object.entries(VREF)){const on=k===tk;h+=`<circle cx="${X(q[1])}" cy="${Y(q[0])}" r="17" fill="#30243a" stroke="${on?'#ff4545':'#43344d'}" stroke-width="${on?3:1.5}"/><text x="${X(q[1])}" y="${Y(q[0])+6}" text-anchor="middle" fill="#f6eef4" font-size="17" font-weight="600">${k}</text>`}
+  if(user){const x=X(clamp(user[1],-0.12,1.12)),y=Y(clamp(user[0],-0.12,1.12));h+=`<circle cx="${x}" cy="${y}" r="9" fill="#5fd8cb" stroke="#140e18" stroke-width="2"/><text x="${x+13}" y="${y-9}" fill="#5fd8cb" font-size="13" font-weight="600">tu</text>`}
+  svg.innerHTML=h;
+}
+async function vowelRec(card,ex){
+  if(tick)return;if(!await initMic())return;
+  const V=card._v,btn=$('#act',card);wantF=true;btn.textContent='Ascolto…';btn.classList.add('stop');$('#vf',card).textContent='';
+  const arr=[],t0=performance.now();let sv=null;
+  tick=now=>{
+    if(live.act&&live.f0>0&&live.f1>0){if(sv==null)sv=now;if(now-sv>250)arr.push([live.f1,live.f2])}
+    $('.timer',card).textContent=sv==null?'Parla ora':fmt(Math.max(0,1.9-(now-sv)/1000))+' s';
+    if((sv!=null&&now-sv>1900)||now-t0>8000){tick=null;wantF=false;btn.classList.remove('stop');btn.textContent='Registra';$('.timer',card).textContent='';vDone(card,ex,arr)}
+  };
+}
+function vDone(card,ex,arr){
+  const V=card._v,fb=$('#vf',card);
+  if(arr.length<6){fb.textContent='Non ho sentito una vocale tenuta. Avvicina il telefono e tienila per 2 secondi.';fb.className='';return}
+  const f1=pct(arr.map(a=>a[0]),0.5),f2=pct(arr.map(a=>a[1]),0.5);
+  if(V.phase==='cal'){
+    V.cal[VCAL[V.k][0]]=[f1,f2];V.k++;
+    if(V.k<3){fb.textContent='Bene, ora la prossima.';vPrompt(card);return}
+    const c=V.cal;
+    if(!(c.a[0]>c.i[0]+120&&c.a[0]>c.u[0]+120&&c.i[1]>c.u[1]+400)){fb.textContent='La calibrazione non è venuta bene: ripetila con vocali più nette e tenute.';vReset(card);card._v.phase='cal';vPrompt(card);return}
+    S.vow=c;save();V.phase='quiz';fb.textContent='Calibrazione fatta: ora le vocali aperte e chiuse.';vPrompt(card);drawV(card);return;
+  }
+  const r=vNorm(f1,f2),said=vClass(r),want=V.cur[0],open=want==='è'||want==='ò',ok=said===want;
+  V.n++;if(ok)V.ok++;if(open){V.nO++;if(ok)V.okO++}else{V.nC++;if(ok)V.okC++}
+  const fam=x=>'eé'.includes(x.normalize('NFD')[0])?'e':'oó'.includes(x.normalize('NFD')[0])?'o':x;
+  let tip='';
+  if(!ok){const sOpen=said==='è'||said==='ò'||said==='a',sClosed=said==='é'||said==='ó'||said==='i'||said==='u';
+    tip=fam(said)!==fam(want)&&said!=='a'?' Hai detto un\'altra vocale: controlla la forma delle labbra.':open&&sClosed?' Troppo chiusa: abbassa la mascella e apri la bocca in verticale.':!open&&sOpen?' Troppo aperta: bocca meno aperta, labbra più tese.':''}
+  drawV(card,r);
+  fb.className=ok?'up':'down';fb.textContent=ok?`Giusto: era ${VNAME[want]}.`:`Ho sentito ${VNAME[said]}, volevo ${VNAME[want]}.${tip}`;
+  if(V.n>=10){renderRes(card,ex,[
+    M('Vocali giuste',`${V.ok} su 10`,V.ok*10,'Ripeti con calma: esagera l\'apertura sulle aperte e il sorriso sulle chiuse.','Ottimo controllo delle vocali.'),
+    V.nO?M('Vocali aperte (è, ò)',`${V.okO} su ${V.nO}`,Math.round(V.okO/V.nO*100),'Le aperte ti vengono chiuse: abbassa di più la mascella.','Aperte corrette.'):null,
+    V.nC?M('Vocali chiuse (é, ó)',`${V.okC} su ${V.nC}`,Math.round(V.okC/V.nC*100),'Le chiuse ti vengono aperte: bocca meno aperta, labbra più tese in avanti.','Chiuse corrette.'):null]);
+    const keep=S.vow;vReset(card);S.vow=keep;}
+  vPrompt(card);
+}
+
+/* corso */
+let WM=null,instEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(pane==='corso')renderCorso()});
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function installBox(){
+  if(standalone())return'';
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  return`<h3>Installa l'app</h3><p class="info" style="margin-bottom:10px">Avrai l'icona sulla schermata Home e l'app funzionerà anche senza internet.</p>${instEvt?'<button class="go" id="inst">Installa</button>':`<p class="info">${ios?'Su iPhone: tocca Condividi in Safari, poi "Aggiungi alla schermata Home".':'Apri il menu del browser e scegli "Installa app" oppure "Aggiungi a schermata Home".'}</p>`}`;
+}
+function renderCorso(){
+  const L=curLevel(),ids=LEVELS.flatMap(l=>l.ids),tot=ids.length,passed=ids.filter(id=>(best(id)??0)>=PASS).length;
+  const done=new Set(S.hist.filter(x=>dayKey(x.d)===dayKey(Date.now())).map(x=>x.id)),all=allEx();
+  $('#corso').innerHTML=`<h2>${L<LEVELS.length?`Livello ${L+1}: ${esc(LEVELS[L].n)}`:'Corso completato'}</h2>
+  <p class="info" style="margin-bottom:8px">${passed} esercizi superati su ${tot}. Un esercizio è superato quando arrivi almeno a ${PASS}/100; il livello successivo si sblocca quando li superi tutti.</p><div class="bar thick"><div style="width:${passed/tot*100}%"></div></div>
+  <div id="warm"></div>
+  <h3>Allenamento di oggi</h3><div class="plan">${todayPlan().map(e=>`<button data-go="${e.p}:${e.id}"><span>${esc(e.t)}<br><small>${AREA_N[e.p]}</small></span><b class="${done.has(e.id)?'up':''}">${done.has(e.id)?'Fatto':'Vai'}</b></button>`).join('')}</div>
+  <h3>I livelli</h3>${LEVELS.map((lv,i)=>{const lock=i>L,n=lv.ids.filter(id=>(best(id)??0)>=PASS).length;
+    return`<details class="lvl${lock?' lock':''}"${i===L?' open':''}><summary><span>${i+1}. ${esc(lv.n)}</span><small>${lock?'Bloccato':n===lv.ids.length?'Completato':n+' su '+lv.ids.length}</small></summary><div class="plan">${lv.ids.map(id=>{const e=all.find(x=>x.id===id),bs=best(id);
+      return`<button data-go="${e.p}:${id}"${lock?' disabled':''}><span>${esc(e.t)}<br><small>${AREA_N[e.p]}</small></span><b class="${bs>=PASS?'up':''}">${bs==null?(lock?'':'Da fare'):bs}</b></button>`}).join('')}</div></details>`}).join('')}
+  ${installBox()}`;
+  renderWarm();
+}
+function renderWarm(){
+  const el=$('#warm');if(!el)return;
+  if(!WM){const today=(S.warm||[]).includes(dayKey(Date.now()));
+    el.innerHTML=`<div class="warm"><div><b>Riscaldamento guidato</b><br><small>${WARM.length} passaggi · circa ${Math.round(WARM.reduce((s,w)=>s+w.d,0)/60)} minuti${today?' · fatto oggi':''}</small></div><button class="go" id="wgo">${today?'Rifai':'Inizia'}</button></div>`;return}
+  const w=WARM[WM.i];
+  el.innerHTML=`<div class="warm on"><small>Riscaldamento · passaggio ${WM.i+1} di ${WARM.length}</small><h3 style="margin:4px 0 6px">${esc(w.t)}</h3><p style="margin:0 0 6px">${esc(w.i)}</p><div class="big" id="wt">${Math.ceil(WM.left)}</div><div class="bar"><div id="wb" style="width:${(1-WM.left/w.d)*100}%"></div></div><div class="row" style="margin-top:10px"><button class="sec" id="wpause">${WM.paused?'Riprendi':'Pausa'}</button><button class="sec" id="wnext">Avanti</button><button class="sec" id="wstop">Esci</button></div></div>`;
+}
+function warmStop(){if(WM){clearInterval(WM.iv);WM=null}}
+function warmStart(){warmStop();WM={i:0,left:WARM[0].d,paused:false,last:Date.now()};WM.iv=setInterval(warmTick,250);renderWarm()}
+function warmTick(){if(!WM)return;const now=Date.now();if(!WM.paused)WM.left-=(now-WM.last)/1000;WM.last=now;if(WM.left<=0){warmNext();return}const t=$('#wt');if(t){t.textContent=Math.ceil(WM.left);$('#wb').style.width=(1-WM.left/WARM[WM.i].d)*100+'%'}}
+function warmNext(){if(!WM)return;WM.i++;try{tone(81,0.18)}catch(e){}
+  if(WM.i>=WARM.length){warmStop();const k=dayKey(Date.now());S.warm=(S.warm||[]).filter(x=>x!==k).concat(k).slice(-400);save();renderCorso();return}
+  WM.left=WARM[WM.i].d;WM.last=Date.now();renderWarm()}
+
 /* ---------- progressi ---------- */
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function streak(){
-  const days=new Set(S.hist.map(h=>dayKey(h.d)));let n=0,d=new Date();
+  const days=new Set(S.hist.map(h=>dayKey(h.d)).concat(S.warm||[]));let n=0,d=new Date();
   if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);
   while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n;
 }
 function todayPlan(){
   const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*31+d.getDate();
   const pick=(p,skip=[])=>{const l=EX[p].filter(e=>!skip.includes(e.k)&&e.id!=='c-tun'&&e.id!=='c-range');return l[seed%l.length]};
-  return[EX.radio.find(e=>e.id==='r-fiato'),pick('dizione'),pick('radio',['breath','hum','siren']),pick('canto')].map(e=>({...e,p:ALL.find(a=>a.id===e.id).p}));
+  return[EX.radio.find(e=>e.id==='r-fiato'),pick('dizione',['vowel']),pick('radio',['breath','hum','siren']),pick('canto')];
+}
+const AREAS=[['dizione','Dizione','#5fd8cb'],['radio','Radio','#ff4545'],['canto','Canto','#f6eef4']];
+function trendSVG(w){
+  const days=[...new Set(S.hist.map(h=>dayKey(h.d)))].slice(-20);
+  if(days.length<2)return'<p class="info">Il grafico compare dal secondo giorno di allenamento.</p>';
+  const H=180,pl=34,pr=74,pt=12,pb=26,iw=Math.max(60,w-pl-pr),ih=H-pt-pb,X=i=>pl+i*iw/(days.length-1),Y=v=>pt+(100-v)/100*ih;
+  const dl=k=>{const[y,m,d]=k.split('-');return d+'/'+m};
+  let s=`<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="Andamento dei voti per area">`;
+  [0,50,100].forEach(v=>s+=`<line x1="${pl}" x2="${pl+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ffffff1a"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" fill="#bfadc4" font-size="12">${v}</text>`);
+  s+=`<text x="${pl}" y="${H-6}" fill="#bfadc4" font-size="12">${dl(days[0])}</text><text x="${pl+iw}" y="${H-6}" text-anchor="end" fill="#bfadc4" font-size="12">${dl(days[days.length-1])}</text>`;
+  const ends=[];
+  for(const[p,name,col]of AREAS){
+    const pts=days.map((d,i)=>{const l=S.hist.filter(h=>h.p===p&&dayKey(h.d)===d);return l.length?[X(i),Y(mean(l.map(h=>h.s)))]:null}).filter(Boolean);
+    if(!pts.length)continue;
+    s+=`<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${col}"/>`).join('');
+    ends.push({y:pts[pts.length-1][1],name,col});
+  }
+  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
+  ends.forEach(e=>s+=`<text x="${pl+iw+10}" y="${e.y+4}" fill="${e.col}" font-size="13" font-weight="600">${e.name}</text>`);
+  return s+'</svg>';
+}
+const trendObs=new ResizeObserver(en=>{for(const e of en){const el=e.target;if(el.isConnected&&el.clientWidth)el.innerHTML=trendSVG(el.clientWidth)}});
+function metricRows(){
+  const by={};for(const h of S.hist)if(h.m)for(const[k,v]of Object.entries(h.m))(by[k]=by[k]||[]).push(v);
+  const rows=Object.entries(by).filter(([,v])=>v.length>=2).sort((a,b)=>b[1].length-a[1].length).slice(0,10);
+  if(!rows.length)return'<p class="info">Fai qualche esercizio in più per vedere come cambiano le singole abilità.</p>';
+  return rows.map(([k,v])=>{const a=Math.round(mean(v.slice(0,3))),b=Math.round(mean(v.slice(-3))),l=v.slice(-30);
+    const pts=l.map((y,i)=>`${(i/(l.length-1)*100).toFixed(1)},${(23-y/100*21).toFixed(1)}`).join(' ');
+    return`<div class="mrow"><span>${esc(k)}</span><svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#5fd8cb" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><b class="${b>a?'up':b<a?'down':''}">${a} → ${b}</b></div>`}).join('');
+}
+async function renderPD(){
+  const all=await recAll(),el=$('#pd');if(!el||pane!=='progressi')return;
+  freeUrls();
+  const g={};all.forEach(r=>(g[r.ex]=g[r.ex]||[]).push(r));
+  const l=Object.values(g).filter(x=>x.length>=2).sort((a,b)=>b[b.length-1].d-a[a.length-1].d);
+  el.innerHTML=l.length?l.map(x=>`<div class="met"><div class="h">${esc(x[0].n)}<i>voto ${x[0].s} → ${x[x.length-1].s}</i></div>${cmpHTML(x[0],x[x.length-1])}</div>`).join(''):'<p class="info">Quando ripeti un esercizio registrato, qui puoi riascoltare il primo tentativo accanto all\'ultimo.</p>';
 }
 function renderProg(){
-  const h=S.hist,last7=h.filter(x=>Date.now()-x.d<7*864e5),done=new Set(h.filter(x=>dayKey(x.d)===dayKey(Date.now())).map(x=>x.id));
+  const h=S.hist,last7=h.filter(x=>Date.now()-x.d<7*864e5);
   const area=p=>{const l=h.filter(x=>x.p===p).slice(-10);return l.length?Math.round(mean(l.map(x=>x.s))):null};
   const r=S.range;
   $('#prog').innerHTML=`<h2>I tuoi progressi</h2>
   <div class="kpis" style="margin-top:12px"><div><b>${streak()}</b><span>giorni di fila</span></div><div><b>${h.length}</b><span>esercizi fatti</span></div><div><b>${last7.length?Math.round(mean(last7.map(x=>x.s))):'–'}</b><span>media 7 giorni</span></div></div>
-  <h3>Allenamento di oggi</h3><div class="plan">${todayPlan().map(e=>`<button data-go="${e.p}:${e.id}"><span>${esc(e.t)}<br><small>${e.p==='dizione'?'Dizione':e.p==='radio'?'Voce radio':'Canto'}</small></span><b>${done.has(e.id)?'Fatto':'Vai'}</b></button>`).join('')}</div>
-  <h3>Media per area</h3>${['dizione','radio','canto'].map(p=>{const v=area(p);return`<div class="met"><div class="h">${p==='dizione'?'Dizione':p==='radio'?'Voce radio':'Canto'}<i>${v==null?'nessun esercizio':v+'/100'}</i></div><div class="bar"><div class="${v!=null&&v<60?'lo':''}" style="width:${v||0}%"></div></div></div>`}).join('')}
+  <h3>Andamento dei voti</h3><div id="trend"></div>
+  <h3>Le tue abilità</h3><p class="note" style="margin:0 0 4px">Media dei primi tre tentativi → media degli ultimi tre.</p>${metricRows()}
+  <h3>Prima e dopo</h3><div id="pd"><p class="note">Carico le registrazioni…</p></div>
+  <h3>Media per area</h3>${['dizione','radio','canto'].map(p=>{const v=area(p);return`<div class="met"><div class="h">${AREA_N[p]}<i>${v==null?'nessun esercizio':v+'/100'}</i></div><div class="bar"><div class="${v!=null&&v<60?'lo':''}" style="width:${v||0}%"></div></div></div>`}).join('')}
   <h3>La tua voce</h3><div class="kpis"><div><span>Nota naturale</span><b style="font-size:24px">${S.base?noteName(S.base):'–'}</b></div><div><span>Estensione</span><b style="font-size:24px">${r?noteName(r.lo)+'–'+noteName(r.hi):'–'}</b></div><div><span>Tipo</span><b style="font-size:20px">${r?voiceType(r):'–'}</b></div></div>
-  <h3>Ultimi esercizi</h3>${h.length?h.slice(-15).reverse().map(x=>`<div class="hrow"><div class="t">${esc(x.n)} <small>· ${new Date(x.d).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</small><div class="bar"><div class="${x.s<60?'lo':''}" style="width:${x.s}%"></div></div></div><b>${x.s}</b></div>`).join(''):'<p class="info">Ancora nessun esercizio: inizia dall\'allenamento di oggi.</p>'}
-  <div class="row" style="margin-top:18px"><button class="sec" id="reset">Azzera i dati</button><span id="rconf"></span></div>`;
+  <h3>Ultimi esercizi</h3>${h.length?h.slice(-15).reverse().map(x=>`<div class="hrow"><div class="t">${esc(x.n)} <small>· ${dShort(x.d)}</small><div class="bar"><div class="${x.s<60?'lo':''}" style="width:${x.s}%"></div></div></div><b>${x.s}</b></div>`).join(''):'<p class="info">Ancora nessun esercizio: inizia dal Corso.</p>'}
+  <div class="row" style="margin-top:18px"><button class="sec" id="reset">Azzera risultati e registrazioni</button><span id="rconf"></span></div>`;
+  trendObs.disconnect();trendObs.observe($('#trend'));renderPD();
 }
 
 /* ---------- navigazione ---------- */
-let pane='dizione';
+let pane='corso';
+const PANES=['corso','dizione','radio','canto','progressi'];
 function show(p){
-  if(!['dizione','radio','canto','progressi'].includes(p))p='dizione';
-  pane=p;stopAll();
+  if(!PANES.includes(p))p='corso';
+  pane=p;stopAll();freeUrls();if(p!=='corso')warmStop();
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.dataset.p===p));
   document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=='p-'+p);
-  if(p==='progressi')renderProg();else renderCard(p);
+  if(p==='progressi')renderProg();else if(p==='corso')renderCorso();else renderCard(p);
 }
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 $('#micbtn').addEventListener('click',()=>initMic().then(ok=>{if(ok&&pane==='canto')renderCard('canto')}));
@@ -704,16 +979,28 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const sec=b.closest('section');const p=sec?.id.slice(2);
   if(b.closest('.chips')){sel[p]=b.dataset.id;renderCard(p);return}
-  if(b.dataset.go){const[pp,id]=b.dataset.go.split(':');sel[pp]=id;location.hash=pp;return}
+  if(b.dataset.go){const[pp,id]=b.dataset.go.split(':');sel[pp]=id;if(location.hash==='#'+pp)show(pp);else location.hash=pp;scrollTo(0,0);return}
+  if(b.id==='wgo'){warmStart();return}
+  if(b.id==='wpause'){WM.paused=!WM.paused;renderWarm();return}
+  if(b.id==='wnext'){warmNext();return}
+  if(b.id==='wstop'){warmStop();renderWarm();return}
+  if(b.id==='inst'&&instEvt){instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;renderCorso()});return}
+  if(b.id==='csave'){saveCustom(b.closest('.card'));return}
+  if(b.id==='ccancel'){renderCard(p);return}
   if(b.id==='reset'){$('#rconf').innerHTML='Sicuro? <button class="sec" id="reset2">Sì, cancella tutto</button>';return}
-  if(b.id==='reset2'){S.hist=[];S.range=null;S.base=null;S.voice=null;save();renderProg();return}
+  if(b.id==='reset2'){S.hist=[];S.range=null;S.base=null;S.voice=null;S.warm=[];S.vow=null;save();recClear().then(renderProg);return}
   const card=b.closest('.card');if(!card||!card.dataset.ex)return;
-  const ex=ALL.find(x=>x.id===card.dataset.ex);
+  const ex=allEx().find(x=>x.id===card.dataset.ex);if(!ex)return;
+  if(b.id==='cedit'){renderEditor(card,ex.p,S.custom.find(c=>c.id===ex.id));return}
+  if(b.id==='cdel'){$('#cdc',card).innerHTML='<button class="sec" id="cdel2">Sì, elimina</button>';return}
+  if(b.id==='cdel2'){S.custom=S.custom.filter(c=>c.id!==ex.id);save();sel[ex.p]=EX[ex.p][0].id;renderCard(ex.p);return}
+  if(b.id==='vcal'){S.vow=null;save();vReset(card);vPrompt(card);drawV(card);$('#vf',card).textContent='';return}
   if(b.dataset.v){S.voice=b.dataset.v;S.range=null;save();renderCard('canto');return}
   if(b.dataset.int){earAnswer(card,ex,+b.dataset.int);return}
   if(b.id==='newm'){ex.pat=randMel();drawSteps(card,ex,-1);$('.res',card).innerHTML='';return}
   if(b.id==='act'){
     if(ex.k==='ear')earAsk(card,ex);
+    else if(ex.k==='vowel')vowelRec(card,ex);
     else if(ex.k==='note')singNote(card,ex);
     else if(ex.k==='scale')singScale(card,ex);
     else if(ex.k==='range')rangeRun(card);
@@ -724,7 +1011,8 @@ document.addEventListener('click',e=>{
   if(b.id==='hint'&&ctx&&target!=null)tone(target,0.8);
   if(b.id==='rsave')rangeSave(card,ex);
 });
-show(location.hash.slice(1)||'dizione');
+show(location.hash.slice(1)||'corso');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
