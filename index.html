@@ -191,12 +191,23 @@ radio:[
 canto:[
  {id:'c-tun',t:'Accordatore',k:'tuner',info:'Canta una vocale aperta (aaa) e guarda la lancetta: al centro sei intonato. Verso sinistra sei calante, verso destra crescente.'},
  {id:'c-note',t:'Prendi la nota',k:'note',info:'Ascolta la nota, poi cantala su "aaa" per 4 secondi. Misuro quanto ti avvicini e quanto resti fermo.'},
+ {id:'c-int',t:'Riconosci l\'intervallo',k:'ear',info:'Allena l\'orecchio: ascolta due note una dopo l\'altra e scegli la distanza tra loro. 10 domande. Non serve il microfono.'},
+ {id:'c-voc',t:'Vocalizzo 1-3-5',k:'scale',pat:[0,4,7,4,0],info:'Do-mi-sol-mi-do su "ma-me-mi-mo-mu": il riscaldamento classico dei cantanti. Labbra morbide, mascella libera.'},
  {id:'c-scale',t:'Scala do-re-mi',k:'scale',pat:[0,2,4,5,7,5,4,2,0],info:'Ascolta la scala, poi cantala una nota alla volta: si passa alla successiva quando tieni quella giusta per mezzo secondo.'},
+ {id:'c-ott',t:'Scala di un\'ottava',k:'scale',pat:[0,2,4,5,7,9,11,12,11,9,7,5,4,2,0],info:'Scala maggiore completa, su e giù. Attenzione al Si e al Do acuto: non stringere salendo, non calare scendendo.'},
+ {id:'c-min',t:'Scala minore',k:'scale',pat:[0,2,3,5,7,5,3,2,0],info:'Il colore malinconico della scala minore: la terza nota è più bassa di mezzo tono. Ascoltala bene prima di cantare.'},
+ {id:'c-penta',t:'Pentatonica',k:'scale',pat:[0,2,4,7,9,7,4,2,0],info:'La scala di cinque note di blues, pop e musica popolare: senza semitoni, ottima per improvvisare.'},
+ {id:'c-terze',t:'Terze',k:'scale',pat:[0,4,2,5,4,7,5,9,7],info:'Do-mi, re-fa, mi-sol, fa-la, la-sol: salti di terza che allenano la precisione e la memoria delle note.'},
  {id:'c-arp',t:'Arpeggio',k:'scale',pat:[0,4,7,12,7,4,0],info:'Do-mi-sol-do: salti più ampi. Ascolta, poi canta ogni nota finché diventa verde.'},
+ {id:'c-salto',t:'Salto d\'ottava',k:'scale',pat:[0,12,0,12,0],info:'Salta dalla nota grave alla stessa nota un\'ottava sopra, senza scivolare. Alleggerisci la voce in alto, non spingere.'},
+ {id:'c-crom',t:'Cromatica',k:'scale',pat:[0,1,2,3,4,3,2,1,0],info:'Note vicinissime, a mezzo tono di distanza: l\'esercizio più difficile per la precisione. Muoviti a piccoli passi.'},
+ {id:'c-eco',t:'Ripeti la melodia',k:'scale',rand:true,pat:[0,2,4,2,0],info:'Ascolta una melodia di 5 note e ripetila a memoria. Le note si scoprono mentre le prendi. Premi "Nuova melodia" per cambiarla.'},
  {id:'c-sust',t:'Nota tenuta',k:'sustain',info:'Prendi fiato e tieni una nota comoda su "aaa" il più a lungo possibile, senza calare. Si ferma da solo quando smetti.'},
+ {id:'c-messa',t:'Messa di voce',k:'messa',info:'Su una nota comoda e una "aaa", parti piano, cresci fino al forte e torna piano, in 8–10 secondi, senza cambiare nota. È l\'esercizio classico per il controllo del fiato.'},
  {id:'c-range',t:'Estensione',k:'range',info:'Canta dalla nota più grave che riesci fino alla più acuta, poi premi Salva. Usiamo la tua estensione per scegliere le note degli esercizi.'}
 ]};
-const ALL=Object.entries(EX).flatMap(([p,l])=>l.map(e=>({...e,p})));
+Object.entries(EX).forEach(([p,l])=>l.forEach(e=>e.p=p));
+const ALL=Object.values(EX).flat();
 const sel={dizione:'d-e',radio:'r-nat',canto:'c-tun'};
 
 /* ---------- audio ---------- */
@@ -219,11 +230,11 @@ function pitch(b,sr){
 }
 
 async function initMic(){
-  if(ctx){if(ctx.state!=='running')await ctx.resume();return true}
+  if(an){if(ctx.state!=='running')await ctx.resume();return true}
   if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){showErr('Il microfono funziona solo se apri l\'app da un indirizzo https:// (oppure da localhost sul computer).');return false}
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
   catch(e){showErr(e.name==='NotAllowedError'?'Permesso al microfono negato. Su iPhone: Impostazioni › Safari › Microfono › Consenti. Su Android: tocca il lucchetto accanto all\'indirizzo › Autorizzazioni › Microfono.':'Non riesco ad aprire il microfono ('+esc(e.message||e.name)+').');return false}
-  ctx=new(window.AudioContext||window.webkitAudioContext)();
+  if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
   await ctx.resume();
   an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;
   ctx.createMediaStreamSource(stream).connect(an);
@@ -410,7 +421,9 @@ function resSiren(card,ex,fr){
 }
 
 /* ---------- toni di riferimento ---------- */
+function outCtx(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running')ctx.resume();return ctx}
 function tone(m,dur,when=0){
+  outCtx();
   const t=ctx.currentTime+when,o=ctx.createOscillator(),gn=ctx.createGain();
   o.type='triangle';o.frequency.value=freqOf(m);
   gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(0.3,t+0.03);gn.gain.setValueAtTime(0.3,t+dur-0.08);gn.gain.linearRampToValueAtTime(0,t+dur);
@@ -430,15 +443,17 @@ function renderCard(p){
   let h=`<h2>${esc(ex.t)}</h2><p class="info">${esc(ex.info)}</p>`;
   if(ex.k==='read'){
     h+=`<p class="text">${esc(ex.text)}</p><p class="goal">Obiettivo ritmo: ${fmt(ex.rate[0])}–${fmt(ex.rate[1])} sillabe al secondo.</p><div class="row"><button class="go" id="act">Registra</button><span class="timer"></span>${SR&&ex.asr!==false?'<label class="chk"><input type="checkbox" id="asr" checked> Controllo parole</label>':''}</div>`;
-  }else if(ex.k==='breath'||ex.k==='hum'||ex.k==='siren'||ex.k==='sustain'){
+  }else if(ex.k==='breath'||ex.k==='hum'||ex.k==='siren'||ex.k==='sustain'||ex.k==='messa'){
     h+=`<div class="row"><button class="go" id="act">Inizia</button><span class="timer"></span></div>`;
-    if(ex.k==='sustain')h+=gauge;
+    if(ex.k==='sustain'||ex.k==='messa')h+=gauge;
   }else if(ex.k==='tuner'){
     h+=`<div class="big" id="tn">–</div>${gauge}<p class="goal" id="tc">&nbsp;</p>`;
   }else if(ex.k==='note'){
     h+=`<div class="big" id="tn">–</div>${gauge}<div class="row"><button class="go" id="act">Ascolta e canta</button><button class="sec" id="newn">Nuova nota</button><span class="timer"></span></div>`;
   }else if(ex.k==='scale'){
-    h+=`<div class="steps"></div>${gauge}<div class="row"><button class="go" id="act">Canta</button><button class="sec" id="listen">Ascolta</button><button class="sec" id="hint">Suggerisci nota</button><span class="timer"></span></div>`;
+    h+=`<div class="steps"></div>${gauge}<div class="row"><button class="go" id="act">Canta</button><button class="sec" id="listen">Ascolta</button><button class="sec" id="hint">Suggerisci nota</button>${ex.rand?'<button class="sec" id="newm">Nuova melodia</button>':''}<span class="timer"></span></div>`;
+  }else if(ex.k==='ear'){
+    h+=`<div class="big" id="eq">?</div><p class="goal" id="ef" style="text-align:center">Premi Ascolta per la prima domanda.</p><div class="row"><button class="go" id="act">Ascolta</button></div><div class="row" id="eopts" style="margin-top:12px"></div>`;
   }else if(ex.k==='range'){
     const r=range();
     h+=`<div class="kpis"><div><span>Più grave</span><b id="rlo">${S.range?noteName(r.lo):'–'}</b></div><div><span>Più acuta</span><b id="rhi">${S.range?noteName(r.hi):'–'}</b></div><div><span>Voce</span><b id="rvt" style="font-size:20px">${S.range?voiceType(r):'–'}</b></div></div>
@@ -449,7 +464,8 @@ function renderCard(p){
   card.innerHTML=h;card.dataset.ex=ex.id;
   if(ex.k==='tuner')startTuner(card);
   if(ex.k==='note')newNote(card);
-  if(ex.k==='scale')drawSteps(card,ex,-1);
+  if(ex.k==='scale'){if(ex.rand)ex.pat=randMel();drawSteps(card,ex,-1)}
+  if(ex.k==='ear')card._ear={n:0,ok:0,cur:null};
   if(ex.k==='range')card._rg={lo:null,hi:null};
 }
 
@@ -470,7 +486,7 @@ async function toggleRec(card,ex){
   tick=now=>{
     const el=(now-rec.t0)/1000;$('.timer',card).textContent=fmt(el)+' s';
     if(live.act){heardSound=true;lastSound=now}
-    if(ex.k==='sustain'&&live.f0>0){const m=midiOf(live.f0);target=Math.round(m);setNeedle(card,(m-target)*100)}
+    if((ex.k==='sustain'||ex.k==='messa')&&live.f0>0){const m=midiOf(live.f0);target=Math.round(m);setNeedle(card,(m-target)*100)}
     const quiet=ex.k==='read'?3000:1500;
     if(heardSound&&now-lastSound>quiet)finishRec(card,ex);
     if(el>120)finishRec(card,ex);
@@ -489,6 +505,7 @@ async function finishRec(card,ex){
   else if(ex.k==='hum')resHum(card,ex,fr);
   else if(ex.k==='siren')resSiren(card,ex,fr);
   else if(ex.k==='sustain')resSustain(card,ex,fr);
+  else if(ex.k==='messa')resMessa(card,ex,fr);
 }
 function resSustain(card,ex,fr){
   const r=longestRun(fr,250);const fs=r?r.frames.filter(f=>f.f0>0):[];
@@ -544,7 +561,8 @@ function resNote(card,ex,fr,m){
 const scaleRoot=ex=>{const r=range(),top=Math.max(...ex.pat);return Math.round(clamp((r.lo+r.hi)/2-top/2,r.lo,Math.max(r.lo,r.hi-top)))};
 function drawSteps(card,ex,i,times=[]){
   const root=scaleRoot(ex);
-  $('.steps',card).innerHTML=ex.pat.map((s,k)=>`<span class="${k<i?'done':k===i?'now':''}">${noteName(root+s).replace(/-?\d+$/,'')}${times[k]!=null?`<small>${fmt(times[k])} s</small>`:''}</span>`).join('');
+  const oct=Math.max(...ex.pat)>=12;
+  $('.steps',card).innerHTML=ex.pat.map((s,k)=>`<span class="${k<i?'done':k===i?'now':''}">${ex.rand&&k>=i&&i<ex.pat.length?'?':oct?noteName(root+s):noteName(root+s).replace(/-?\d+$/,'')}${times[k]!=null?`<small>${fmt(times[k])} s</small>`:''}</span>`).join('');
 }
 async function listenScale(card,ex){if(!await initMic())return;const root=scaleRoot(ex);ex.pat.forEach((s,k)=>tone(root+s,0.5,k*0.55))}
 async function singScale(card,ex){
@@ -597,6 +615,54 @@ function rangeSave(card,ex){
   const b=$('#act',card);b.textContent='Ricomincia';b.classList.remove('stop');
 }
 
+/* melodia casuale */
+const MAJ=[0,2,4,5,7,9,11,12];
+function randMel(){let d=0;const p=[0];for(let k=0;k<4;k++){let nd;do{nd=clamp(d+[-2,-1,1,2][Math.floor(Math.random()*4)],0,7)}while(nd===d);d=nd;p.push(MAJ[d])}return p}
+
+/* messa di voce */
+function resMessa(card,ex,fr){
+  const r=longestRun(fr,250);const fs=r?r.frames.filter(f=>f.act):[];
+  if(fs.length<60){$('.res',card).innerHTML='<p class="err">Troppo breve: tieni la nota almeno 4 secondi, piano-forte-piano.</p>';return}
+  const sm=fs.map((f,i)=>mean(fs.slice(Math.max(0,i-6),i+7).map(x=>x.db)));
+  let pk=0;sm.forEach((v,i)=>{if(v>sm[pk])pk=i});
+  const q=Math.max(3,Math.floor(sm.length/8)),start=mean(sm.slice(0,q)),end=mean(sm.slice(-q)),dyn=sm[pk]-Math.max(start,end),pos=pk/sm.length;
+  const v=fs.filter(f=>f.f0>0).map(f=>midiOf(f.f0)),core=v.slice(Math.floor(v.length*0.1),Math.floor(v.length*0.9)),wob=std(core)*100,dur=(r.e-r.s)/1000;
+  const lo=Math.min(...sm),hi=Math.max(...sm),step=Math.max(1,Math.floor(sm.length/120));
+  const pts=sm.filter((_,i)=>i%step===0).map((y,i,a)=>`${(i/(a.length-1||1)*100).toFixed(1)},${(38-(y-lo)/(hi-lo||1)*34).toFixed(1)}`).join(' ');
+  renderRes(card,ex,[
+    M('Dinamica',`${fmt(dyn)} dB tra piano e forte`,band(dyn,12,99,6),'Allarga la differenza: parti davvero piano e arriva a un forte pieno, sempre senza spingere.','Grande controllo della dinamica.'),
+    M('Forma',`picco al ${Math.round(pos*100)}% della nota`,band(pos,0.35,0.65,200),pos<0.35?'Arrivi al forte troppo presto: cresci più lentamente.':'Arrivi al forte troppo tardi: lascia tempo per il diminuendo.','Crescendo e diminuendo ben bilanciati.'),
+    M('Nota ferma',`${Math.round(wob)} cent di oscillazione`,band(wob,0,30,2),'La nota cambia quando cambia il volume: tipicamente cresce nel forte e cala nel piano. Tieni l\'intonazione con il fiato.','La nota resta ferma mentre cambi volume.'),
+    M('Durata',`${fmt(dur)} s`,Math.round(clamp(dur/8,0,1)*100),'Allunga l\'esercizio fino a 8–10 secondi.','Durata giusta.')],
+    `<svg viewBox="0 0 100 40" preserveAspectRatio="none" style="width:100%;height:90px;margin-top:8px;background:var(--panel2);border-radius:12px" aria-label="Curva del volume"><polyline points="${pts}" fill="none" stroke="var(--cy)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><p class="note">La curva del tuo volume: l'ideale è un arco simmetrico.</p>`);
+}
+
+/* riconosci l'intervallo */
+const INT=[['Seconda minore',1],['Seconda maggiore',2],['Terza minore',3],['Terza maggiore',4],['Quarta giusta',5],['Quinta giusta',7],['Sesta maggiore',9],['Ottava',12]];
+function earAsk(card,ex){
+  const E=card._ear;
+  if(E.cur&&!E.cur.done){earPlay(E.cur);return}
+  if(E.n>=10){E.n=0;E.ok=0;$('.res',card).innerHTML=''}
+  const i=INT[Math.floor(Math.random()*INT.length)],r=range(),root=r.lo+2+Math.floor(Math.random()*Math.max(1,r.hi-r.lo-14));
+  const opts=[i];while(opts.length<4){const o=INT[Math.floor(Math.random()*INT.length)];if(!opts.includes(o))opts.push(o)}
+  opts.sort((a,b)=>a[1]-b[1]);
+  E.cur={i,root,done:false};earPlay(E.cur);
+  $('#eq',card).textContent='?';$('#ef',card).textContent=`Domanda ${E.n+1} di 10 · tocca Ascolta per risentire`;
+  $('#act',card).textContent='Ascolta';
+  $('#eopts',card).innerHTML=opts.map(o=>`<button class="sec" data-int="${o[1]}">${o[0]}</button>`).join('');
+}
+function earPlay(c){tone(c.root,0.7);tone(c.root+c.i[1],0.7,0.8)}
+function earAnswer(card,ex,v){
+  const E=card._ear;if(!E.cur||E.cur.done)return;
+  const ok=v===E.cur.i[1];E.cur.done=true;E.n++;if(ok)E.ok++;
+  $('#eq',card).textContent=ok?'Giusto':'No';
+  $('#ef',card).textContent=(ok?'':'Era una ')+E.cur.i[0]+` · ${E.ok} giuste su ${E.n}`;
+  card.querySelectorAll('#eopts button').forEach(b=>{b.disabled=true;if(+b.dataset.int===E.cur.i[1])b.style.borderColor='var(--ok)'});
+  tone(E.cur.root,0.9);tone(E.cur.root+E.cur.i[1],0.9);
+  $('#act',card).textContent=E.n>=10?'Ricomincia':'Prossima';
+  if(E.n>=10)renderRes(card,ex,[M('Risposte giuste',`${E.ok} su 10`,E.ok*10,'Canticchia mentalmente l\'inizio di canzoni che conosci per ricordare ogni intervallo, e ripeti spesso questo esercizio.','Ottimo orecchio!')]);
+}
+
 /* ---------- progressi ---------- */
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function streak(){
@@ -644,8 +710,11 @@ document.addEventListener('click',e=>{
   const card=b.closest('.card');if(!card||!card.dataset.ex)return;
   const ex=ALL.find(x=>x.id===card.dataset.ex);
   if(b.dataset.v){S.voice=b.dataset.v;S.range=null;save();renderCard('canto');return}
+  if(b.dataset.int){earAnswer(card,ex,+b.dataset.int);return}
+  if(b.id==='newm'){ex.pat=randMel();drawSteps(card,ex,-1);$('.res',card).innerHTML='';return}
   if(b.id==='act'){
-    if(ex.k==='note')singNote(card,ex);
+    if(ex.k==='ear')earAsk(card,ex);
+    else if(ex.k==='note')singNote(card,ex);
     else if(ex.k==='scale')singScale(card,ex);
     else if(ex.k==='range')rangeRun(card);
     else toggleRec(card,ex);
