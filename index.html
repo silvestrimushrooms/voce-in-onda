@@ -324,8 +324,11 @@ function formants(b,sr){
 async function initMic(){
   if(an){if(ctx.state!=='running')await ctx.resume();return true}
   if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){showErr('Il microfono funziona solo se apri l\'app da un indirizzo https:// (oppure da localhost sul computer).');return false}
+  const mb=$('#micbtn strong'),mbOld=mb.textContent;mb.textContent='In attesa del permesso…';
+  const slow=setTimeout(()=>showErr('Sto ancora aspettando il permesso al microfono. Se non vedi nessuna richiesta, controlla che il browser possa usare il microfono nelle impostazioni del telefono, poi ricarica la pagina.'),8000);
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
-  catch(e){showErr(e.name==='NotAllowedError'?'Permesso al microfono negato. Su iPhone: Impostazioni › Safari › Microfono › Consenti. Su Android: tocca il lucchetto accanto all\'indirizzo › Autorizzazioni › Microfono.':'Non riesco ad aprire il microfono ('+esc(e.message||e.name)+').');return false}
+  catch(e){clearTimeout(slow);mb.textContent=mbOld;showErr(e.name==='NotAllowedError'?'Permesso al microfono negato. Su iPhone: Impostazioni › Safari › Microfono › Consenti. Su Android: tocca il lucchetto accanto all\'indirizzo › Autorizzazioni › Microfono.':'Non riesco ad aprire il microfono ('+esc(e.message||e.name)+').');return false}
+  clearTimeout(slow);mb.textContent=mbOld;
   if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
   await ctx.resume();
   an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;
@@ -446,7 +449,7 @@ function speech(fr){
   const pauses=[],phrases=[];let ps=null,cur=[];
   for(const f of seg){
     if(!f.act){if(ps===null)ps=f.t}
-    else{if(ps!==null){const d=f.t-ps;if(d>=250){pauses.push(d);if(cur.length)phrases.push(cur);cur=[]}ps=null}cur.push(f)}
+    else{if(ps!==null){const d=f.t-ps;if(d>=200){pauses.push(d);if(cur.length)phrases.push(cur);cur=[]}ps=null}cur.push(f)}
   }
   if(cur.length)phrases.push(cur);
   const total=(seg[seg.length-1].t-seg[0].t)/1000,pauseT=pauses.reduce((s,x)=>s+x,0)/1000,speak=Math.max(0.3,total-pauseT);
@@ -488,10 +491,10 @@ function resRead(card,ex,fr,heardTxt){
   if(!st){$('.res',card).innerHTML='<p class="err">Non ho sentito abbastanza voce. Avvicina il telefono e riprova.</p>';return}
   const syl=sylls(ex.text),rate=syl/st.speak,words=ex.text.split(/\s+/).length,wpm=words/st.total*60;
   const [rl,rh]=ex.rate,pv=ex.pv||[2,4.5];
-  const punct=(ex.text.match(/[,.;:!?]/g)||[]).length-1;
+  const body=ex.text.trim().replace(/\.{2,}|…/g,'.').replace(/[.!?]+$/,''),strong=(body.match(/[.;:!?]/g)||[]).length,commas=(body.match(/,/g)||[]).length,pLo=strong,pHi=strong+commas+1;
   const mets=[
     M('Ritmo',`${fmt(rate)} sill/s · ${Math.round(wpm)} parole/min`,band(rate,rl,rh,30),rate<rl?'Troppo lento: lega le parole e non fermarti dentro le frasi.':'Troppo veloce: rallenta, dai tempo a ogni sillaba di arrivare.',`Ritmo giusto per questo testo (${fmt(rl)}–${fmt(rh)} sill/s).`),
-    punct>=2?M('Pause',`${st.pauses} pause, ideali circa ${punct}`,band(st.pauses,punct-1,punct+2,15),st.pauses<punct?'Rispetta la punteggiatura: una piccola pausa alle virgole, una più lunga ai punti.':'Troppe pause: respira solo alla punteggiatura, non a metà frase.','Le pause seguono bene la punteggiatura.'):null,
+    !ex.base&&strong+commas>=2?M('Pause',`${st.pauses} pause (consigliate ${pLo===pHi-1?pLo:pLo+'–'+pHi})`,band(st.pauses,pLo,pHi,15),st.pauses<pLo?'Fermati almeno alla fine di ogni frase (punti, due punti, esclamativi): dà tempo all\'ascoltatore di capire.':'Troppe pause: respira alla punteggiatura, non a metà frase.','Le pause seguono bene la punteggiatura.'):null,
     st.voiced>15?M('Espressività',`${fmt(st.pv)} semitoni di variazione`,band(st.pv,pv[0],pv[1],35),st.pv<pv[0]?'Voce un po\' monotona: sottolinea le parole chiave salendo di tono, e chiudi le frasi scendendo.':'Melodia troppo ampia, rischi la cantilena: tieni il tono più stabile.','Buona melodia della frase: viva ma naturale.'):null,
     M('Volume costante',`${fmt(st.dbStd)} dB di oscillazione`,band(st.dbStd,0,3.5,15),'Il volume va su e giù: sostieni il fiato dal diaframma e tieni la stessa distanza dal telefono.','Volume stabile e controllato.'),
     M('Fine delle frasi',st.drop>0?`cala di ${fmt(st.drop)} dB`:'nessun calo',band(st.drop,-99,4,10),'Ti "mangi" le ultime parole: arriva fino in fondo alla frase con il fiato e chiudi le consonanti finali.','Chiudi le frasi con energia, ottimo.')
