@@ -78,7 +78,9 @@ audio{width:100%;margin-top:12px}
 .steps span{min-width:52px;text-align:center;padding:10px 6px;border-radius:10px;background:var(--panel2);font-weight:600}
 .steps span.done{background:var(--cy);color:#10201e}
 .steps span.now{outline:3px solid var(--red)}
-.etab{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:15px}.etab td,.etab th{padding:6px;text-align:left;border-bottom:1px solid var(--line)}.etab th{color:var(--mute);font-weight:600}
+.etab{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:15px}.etab td,.etab th{padding:6px;text-align:left;border-bottom:1px solid var(--line)}.etab th{color:var(--mute);font-weight:600}.etab td.win{color:var(--ok);font-weight:700}
+.met p.bmap{line-height:1.9;font-size:16px;margin:6px 0;color:var(--ink)}.met p.bleg{color:var(--mute)}.bm{font-style:normal;font-weight:800;margin:0 2px}.bm.ok{color:var(--ok)}.bm.no{color:var(--red)}.bm.miss{color:var(--warn)}
+#pnotes{width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:15px}
 .steps small{display:block;font-weight:400;font-size:13px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .kpis div{background:var(--panel2);border-radius:12px;padding:12px}
@@ -223,7 +225,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=(v,d=1)=>v.toFixed(d).replace('.',',');
 
 /* ---------- dati salvati ---------- */
-const S=(()=>{const d={hist:[],range:null,base:null,voice:null,custom:[],warm:[],vow:null,plan:null,gob:true,gsp:1,msp:1,mguide:false,shp:0,rmt:'19:00',theme:'dark',big:false,kvol:0.8,emot:0,emoProf:null,wr:'completo',wvoice:true,wmic:true,isec:60,reg:'',dchime:true,demos:0,genk:'',ecosrc:'',style:'',styled:[],badges:[],goalDays:[],diary:[]};try{return Object.assign(d,JSON.parse(localStorage.getItem('voceInOnda')||'{}'))}catch(e){return d}})();
+const S=(()=>{const d={hist:[],range:null,base:null,voice:null,custom:[],warm:[],vow:null,plan:null,gob:true,gsp:1,msp:1,mguide:false,shp:0,rmt:'19:00',theme:'dark',big:false,kvol:0.8,pmus:'morbido',pbed:true,ptitle:'',pnotes:'',dn1:'',dn2:'',dtype:'lettura',duels:0,hmel:'c-mel-scala',hup:true,emot:0,emoProf:null,wr:'completo',wvoice:true,wmic:true,isec:60,reg:'',dchime:true,demos:0,genk:'',ecosrc:'',style:'',styled:[],badges:[],goalDays:[],diary:[]};try{return Object.assign(d,JSON.parse(localStorage.getItem('voceInOnda')||'{}'))}catch(e){return d}})();
 const save=()=>{try{localStorage.setItem('voceInOnda',JSON.stringify(S))}catch(e){}};
 const range=()=>S.range||(S.voice==='f'?{lo:55,hi:72}:{lo:45,hi:62});
 
@@ -260,6 +262,8 @@ radio:[
  {id:'r-eco',t:'Ripeti frase per frase',k:'echo',info:'Il metodo dell\'eco: la voce del telefono dice una frase, tu la ripeti subito copiando ritmo e melodia, poi la successiva. Usa le cuffie, così il microfono sente solo te.'},
  {id:'r-file',t:'Analizza un tuo audio',k:'file',info:'Carica una registrazione dal telefono (un vocale, una puntata, un podcast): ti dico velocità, pause, espressività, volume e calore. Analizzo i primi 3 minuti; il file non esce dal telefono.'},
  {id:'r-braccio',t:'Parla a braccio',k:'impro',info:'Niente copione: ti do un argomento, hai 3 secondi per pensare e poi parli fino alla fine del tempo. Conto gli "ehm", i silenzi lunghi e le parole di riempimento come "cioè" e "tipo".'},
+ {id:'r-pod',t:'Il tuo podcast',k:'podcast',info:'Registra una puntata vera: parte la sigla, poi parli con la musica di sottofondo che si abbassa da sola quando parli. Con "Stacco musicale" separi gli argomenti, con "Chiudi la puntata" parte la sigla finale. Alla fine scarichi l\'episodio. Usa le cuffie.'},
+ {id:'r-duel',t:'Sfida a due',k:'duel',info:'Passa il telefono a un amico: fate la stessa prova uno dopo l\'altro e l\'app dice chi vince, voce per voce. Scegli tra lettura radio, scioglilingua, fiato lungo e nota tenuta.'},
  {id:'r-show',t:'Simulazione in onda',k:'show',info:'Una trasmissione vera, dall\'inizio alla fine: sigla, cinque segmenti da leggere uno dopo l\'altro con il gobbo, musica e sigla di chiusura. Quando smetti di parlare per 2 secondi si passa al segmento successivo. Alla fine hai il voto di ogni segmento e il file della puntata.'},
  {id:'r-nat',t:'La tua voce naturale',k:'read',base:true,asr:false,info:'Conta lentamente da uno a dieci, rilassato, come se parlassi a un amico. Misuro la tua nota naturale: è la base della voce radiofonica, che non va spinta verso il basso.',text:'Uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci.',rate:[3,6]},
  {id:'r-fiato',t:'Fiato lungo',k:'breath',goal:20,info:'Inspira dal naso gonfiando la pancia, spalle ferme. Poi fai uscire l\'aria su una "sss" sottile e costante, il più a lungo possibile. Si ferma da solo quando smetti.'},
@@ -305,6 +309,7 @@ audiolibri:[
 ],
 canto:[
  {id:'c-base',t:'Canta sulla tua base',k:'karaoke',info:'Carica una base o una canzone dal telefono (mp3, m4a, wav) e cantaci sopra con le cuffie. Misuro l\'intonazione nota per nota e se le tue note stanno negli accordi della base. Alla fine riascolti e scarichi il mix di voce e base.'},
+ {id:'c-armonia',t:'Canta in armonia',k:'harmony',info:'Il telefono canta la melodia e tu fai la seconda voce, una terza sopra o sotto. Le barre grigie sono la melodia, quelle colorate la tua parte. Con le cuffie: così il microfono sente solo te.'},
  {id:'c-tun',t:'Accordatore',k:'tuner',info:'Canta una vocale aperta (aaa) e guarda la lancetta: al centro sei intonato. Verso sinistra sei calante, verso destra crescente.'},
  {id:'c-note',t:'Prendi la nota',k:'note',info:'Ascolta la nota, poi cantala su "aaa" per 4 secondi. Misuro quanto ti avvicini e quanto resti fermo.'},
  {id:'c-int',t:'Riconosci l\'intervallo',k:'ear',info:'Allena l\'orecchio: ascolta due note una dopo l\'altra e scegli la distanza tra loro. 10 domande. Non serve il microfono.'},
@@ -617,6 +622,7 @@ function resRead(card,ex,fr,heardTxt){
   if(ex.base&&st.voiced>10){S.base=st.med;save();extra+=`<div class="met"><div class="h">La tua nota naturale<i>${noteName(st.med)} · ${Math.round(freqOf(st.med))} Hz</i></div><p class="good">Salvata. Negli esercizi radio ti avviso se spingi la voce troppo in alto o troppo in basso.</p></div>`}
   else if(ex.radio&&S.base&&st.voiced>15){const d=st.med-S.base;extra+=`<div class="met"><div class="h">Rispetto alla tua voce naturale<i>${d>0?'+':''}${fmt(d)} semitoni</i></div><p class="${Math.abs(d)<=3?'good':''}">${d>3?'Stai alzando molto il tono: è segno di tensione. Scendi verso la tua nota naturale e lascia lavorare il fiato.':d<-3?'Stai schiacciando la voce verso il basso: è faticoso e rovina le corde. Torna alla tua nota naturale, il calore viene dalla risonanza, non dal forzare.':'Parli nella tua zona naturale: è la voce più sana e credibile.'}</p></div>`}
   if(ex.book)mets.push(...tenuta(fr));
+  if(!ex.base)extra+=breathHTML(breathMap(ex,fr));
   const sx=styled(ex);if(sx.style){if(!(S.styled||[]).includes(sx.style))S.styled=(S.styled||[]).concat(sx.style);extra=`<p class="note">Valutato con lo stile ${esc(sx.style)}.</p>`+extra}
   renderRes(card,ex,mets,extra);
 }
@@ -661,7 +667,7 @@ const setNeedle=(card,c)=>{const n=$('.needle',card);if(n)n.style.left=c==null?'
 const gauge='<div class="gauge"><div class="needle"></div></div><div class="gl"><span>calante −50</span><span>0</span><span>+50 crescente</span></div>';
 
 /* ---------- schede esercizio ---------- */
-function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});roll=null}if(showRun){showRun=null;cleanMix()}if(dub){if(!dub.done)stopMR();dub=null}if(duet||eco){duet=null;eco=null;muteUntil=0}voc=null;impro=null;emo=null;if(kar){try{kar.src.onended=null;kar.src.stop();kar.gain.disconnect()}catch(e){}if(kar.md)try{micSrc.disconnect(kar.md)}catch(e){}kar=null}if(vd){try{vd.v.pause();vd.v.muted=true;if(vd.mr&&vd.mr.state!=='inactive')vd.mr.stop();if(vd.vs)vd.vs.getTracks().forEach(t=>t.stop())}catch(e){}vd=null}diaryRec=null;ttsStop();if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
+function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});roll=null}if(showRun){showRun=null;cleanMix()}if(dub){if(!dub.done)stopMR();dub=null}if(duet||eco){duet=null;eco=null;muteUntil=0}voc=null;impro=null;emo=null;if(pod){pod.mu.stop();try{micSrc.disconnect(pod.md)}catch(e){}stopMR();pod=null}if(kar){try{kar.src.onended=null;kar.src.stop();kar.gain.disconnect()}catch(e){}if(kar.md)try{micSrc.disconnect(kar.md)}catch(e){}kar=null}if(vd){try{vd.v.pause();vd.v.muted=true;if(vd.mr&&vd.mr.state!=='inactive')vd.mr.stop();if(vd.vs)vd.vs.getTracks().forEach(t=>t.stop())}catch(e){}vd=null}diaryRec=null;ttsStop();if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
 
 function renderCard(p){
   const list=exList(p),card=$(`#p-${p} .card`);
@@ -682,6 +688,12 @@ function renderCard(p){
     h+=`<div class="big" id="ml" style="font-size:clamp(40px,11vw,64px)">–</div>${gauge}<div class="row"><button class="go" id="act">Canta</button><button class="sec" id="listen">Ascolta</button><label class="chk">Tempo <select id="msp"><option value="0.75"${+S.msp===0.75?' selected':''}>lento</option><option value="1"${+S.msp!==0.75?' selected':''}>normale</option></select></label><span class="timer"></span></div><label class="chk"><input type="checkbox" id="mguide"${S.mguide?' checked':''}> Suona la melodia mentre canto (solo con le cuffie: senza, il microfono sente il telefono)</label>`;
   }else if(ex.k==='show'){
     h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Puntata <select id="shp">${SHOWS.map((x,i)=>`<option value="${i}"${(+S.shp||0)===i?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label></div><div class="steps" id="shst"></div><h3 id="shname" style="margin:6px 0 8px">Pronto per andare in onda?</h3><p class="text">Premi "Vai in onda": parte la sigla, poi leggi un segmento alla volta seguendo il gobbo. Meglio con le cuffie.</p><div class="row"><button class="go" id="act">Vai in onda</button><span class="timer"></span></div>`;
+  }else if(ex.k==='podcast'){
+    h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Titolo <input id="ptitle" maxlength="40" value="${esc(S.ptitle||'')}" placeholder="Il mio podcast" style="min-width:10em"></label><label class="chk">Musica <select id="pmus">${Object.entries(PMUS).map(([k,v])=>`<option value="${k}"${(S.pmus||'morbido')===k?' selected':''}>${v.n}</option>`).join('')}</select></label></div><label class="chk"><input type="checkbox" id="pbed"${S.pbed!==false?' checked':''}> Musica di sottofondo mentre parli (si abbassa da sola quando parli)</label><textarea id="pnotes" rows="3" placeholder="Scaletta: scrivi qui i punti di cui vuoi parlare">${esc(S.pnotes||'')}</textarea><div class="row"><button class="go" id="act">Inizia la puntata</button><button class="sec" id="pjing" disabled>Stacco musicale</button><button class="sec" id="plisten">Ascolta la musica</button><span class="timer"></span></div>`;
+  }else if(ex.k==='duel'){
+    h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Primo <input id="dn1" maxlength="16" value="${esc(S.dn1||'')}" placeholder="Giocatore 1" style="width:8em"></label><label class="chk">Secondo <input id="dn2" maxlength="16" value="${esc(S.dn2||'')}" placeholder="Giocatore 2" style="width:8em"></label></div><div class="row" style="margin-bottom:6px"><label class="chk">Sfida <select id="dtype">${Object.entries(DUEL).map(([k,v])=>`<option value="${k}"${(S.dtype||'lettura')===k?' selected':''}>${v.n}</option>`).join('')}</select></label>${SR?'<label class="chk"><input type="checkbox" id="dasr" checked> Controllo parole</label>':''}</div><p class="text"></p><p class="goal" id="dwho"></p><div class="row"><button class="go" id="act">Inizia</button><span class="timer"></span></div>`;
+  }else if(ex.k==='harmony'){
+    h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Melodia <select id="hmel">${HMEL.map(id=>`<option value="${id}"${S.hmel===id?' selected':''}>${esc((EX.canto.find(e=>e.id===id)||{t:id}).t.replace(/^Melodia: /,''))}</option>`).join('')}</select></label><label class="chk">La tua parte <select id="hup"><option value="1"${S.hup!==false?' selected':''}>terza sopra</option><option value="0"${S.hup===false?' selected':''}>terza sotto</option></select></label></div><div class="big" id="ml" style="font-size:clamp(40px,11vw,64px)">–</div>${gauge}<div class="row"><button class="go" id="act">Canta la tua parte</button><button class="sec" id="hlisten">Ascolta le due voci</button><span class="timer"></span></div>`;
   }else if(ex.k==='vdub'){
     h+=`<div class="row" style="margin-bottom:10px"><label class="go" style="display:inline-flex;align-items:center;cursor:pointer">Scegli un video<input type="file" id="vfile" accept="video/*" hidden></label></div><div id="vbox"></div><div class="row" style="margin-top:8px"><button class="go" id="act" disabled>Doppia</button><button class="sec" id="vprev" disabled>Guarda con l'audio</button><span class="timer"></span></div><label class="chk"><input type="checkbox" id="vguide"> Senti l'audio originale piano mentre doppi (solo con le cuffie)</label><div id="vout"></div>`;
   }else if(ex.k==='karaoke'){
@@ -737,6 +749,7 @@ function renderCard(p){
   if(ex.k==='voices')vocScript(card,ex);
   if(ex.k==='impro')newTopic(card);
   if(ex.k==='emo')emoView(card,-1,null);
+  if(ex.k==='duel'){card._duel={i:0,res:[],first:0,seed:Math.floor(Math.random()*100)};duelView(card)}
   if(ex.k==='names'){card._nc='all';namesRender(card)}
   if(ex.k==='echo')ecoScript(card);
   if(ex.gen)genNew(card,ex);
@@ -1111,6 +1124,7 @@ function drawRoll(){
     g.strokeStyle=nat?'#ffffff1c':'#ffffff0b';g.beginPath();g.moveTo(x0,y(m));g.lineTo(mw,y(m));g.stroke();
     if(nat){g.fillStyle='#bfadc4';g.fillText(noteName(m),6,y(m))}}
   g.save();g.beginPath();g.rect(x0,0,mw-x0,H);g.clip();
+  if(R.ghost)for(const n of R.ghost){const a=X(n.t0),b=X(n.t1)-2;if(b<x0||a>mw)continue;g.fillStyle='#bfadc440';g.fillRect(a,y(n.m)-rh/2,Math.max(2,b-a),rh)}
   for(const n of R.notes){const a=X(n.t0),b=X(n.t1)-2;if(b<x0||a>mw)continue;
     const past=R.done||now>=n.t1,cur=!R.done&&now>=n.t0&&now<n.t1,sing=R.mode==='sing';
     let bg,fg='#140e18';
@@ -1369,6 +1383,7 @@ const LESSONS=[
  {t:'La melodia della frase',go:'radio:r-news',b:['Ogni frase ha una parola chiave: dalle un po\' più di tono e di tempo, e la frase acquista senso.','Le affermazioni chiudono scendendo, le domande salgono. Se chiudi tutto allo stesso modo, la voce diventa una cantilena.','Le pause sono parte del messaggio: una pausa prima di un\'informazione importante la fa ascoltare meglio.']},
  {t:'Davanti al microfono',go:'radio:r-podcast',b:['La distanza giusta è di solito un palmo, 15–25 cm. Più vicino la voce diventa calda e intima, più lontano ariosa e distaccata.','Le consonanti p e b "sparano" aria nel microfono: parla leggermente di lato oppure usa un filtro anti-pop.','Immagina di parlare a una persona sola, non a una folla: in radio funziona sempre. E sorridi: il sorriso si sente.']},
  {t:'Il doppiaggio',go:'doppiaggio:b-calma',b:['Il doppiatore recita in sincrono con l\'attore originale: inizia e finisce con lui e rispetta le sue pause e il suo respiro.','In sala si lavora per "anelli", brevi pezzi ripetuti più volte. In alcuni paesi si usa una banda ritmica che fa scorrere le parole sotto l\'immagine: è quella che trovi in questi esercizi.','Il sincrono è solo metà del lavoro: la battuta va recitata, con l\'intenzione giusta, non letta.']},
+ {t:'Fare un podcast',go:'radio:r-pod',b:['Prima di registrare scrivi una scaletta di tre o quattro punti: non un copione, solo dove vuoi arrivare.','Parla a una persona sola, vicino al microfono e con le cuffie: il podcast è una chiacchierata, non un annuncio.','La musica sotto la voce va tenuta bassa: deve accompagnare, mai coprire le parole. Gli stacchi servono a cambiare argomento.']},
  {t:'Nomi stranieri alla radio',go:'dizione:d-nomi',b:['Se esiste il nome italiano, in onda si usa quello: Londra, Marsiglia, Monaco di Baviera, Siviglia, Lisbona.','Per persone, gruppi e marchi segui la pronuncia originale, senza esagerare l\'accento straniero: la frase intorno resta italiana.','Se non sei sicuro, controlla prima di andare in onda e scrivi sul copione la pronuncia a modo tuo, con la sillaba accentata in maiuscolo.']},
  {t:'Leggere un audiolibro',go:'audiolibri:a-narr',b:['L\'audiolibro è un racconto all\'orecchio: ritmo più lento della radio, voce vicina e naturale, pause che lasciano immaginare.','Il narratore usa la tua voce naturale. I personaggi si distinguono con piccoli cambi di altezza, ritmo e atteggiamento, senza caricature che stancano.','Si registra per ore: conta la costanza. Bevi, fai pause regolari e rileggi l\'inizio prima di riprendere, per ritrovare la stessa voce.']},
  {t:'La salute della voce',go:'',b:['Bevi acqua durante il giorno: le corde vocali lavorano meglio idratate. Fumo, alcol e locali rumorosi le irritano.','Evita di schiarirti la gola con forza: meglio deglutire o bere un sorso. Non urlare per sovrastare il rumore.','Scalda la voce prima di usarla a lungo e riposala dopo. Se una raucedine dura più di due settimane, fatti vedere da un otorino o da un foniatra.']}];
@@ -1535,6 +1550,9 @@ const BADGES=[
  ['doppiatore','Doppiatore','Supera tutte le battute singole del doppiaggio',()=>allPass(EX.doppiaggio.filter(e=>e.k==='dub').map(e=>e.id))],
  ['duetto','Spalla perfetta','Almeno 80 in un duetto',()=>EX.doppiaggio.some(e=>e.k==='duet'&&(best(e.id)??0)>=80)],
  ['stili','Mille voci','Leggi un testo radio in tutti e tre gli stili',()=>['Notiziario','Podcast','Spot'].every(n=>(S.styled||[]).includes(n))],
+ ['podcast','In onda da casa','Almeno 70 in Il tuo podcast',()=>(best('r-pod')??0)>=70],
+ ['sfida','Sfidante','Fai 3 sfide a due',()=>(S.duels||0)>=3],
+ ['armonia','Seconda voce','Almeno 70 in Canta in armonia',()=>(best('c-armonia')??0)>=70],
  ['emozioni','Mille emozioni','Almeno 80 in Le emozioni nella voce',()=>(best('b-emo')??0)>=80],
  ['video','Doppiatore vero','Almeno 70 in Doppia un tuo video',()=>(best('b-video')??0)>=70],
  ['karaoke','Sul palco','Almeno 70 in Canta sulla tua base',()=>(best('c-base')??0)>=70],
@@ -2085,6 +2103,169 @@ function nameTry(card,i,row){
   try{r.start()}catch(e){out.innerHTML='<p class="err">Il riconoscimento vocale non è partito.</p>'}
 }
 
+/* mappa del respiro */
+function breathMap(ex,fr){
+  const seg=voicedSpan(fr);if(!seg||seg.length<20||!ex.text)return null;
+  const P=[];let ps=null,spk=0,last=seg[0].t;
+  for(const f of seg){if(!f.act){if(ps===null)ps=f.t}else{if(ps!==null){const d=f.t-ps;if(d>=200)P.push({at:spk+(ps-last),d});else spk+=f.t-last;ps=null}else spk+=f.t-last;last=f.t}}
+  if(!spk)return null;
+  const toks=ex.text.replace(/\s*\/\s*/g,' ').split(/\s+/).filter(Boolean),sy=toks.map(w=>Math.max(1,sylls(w)));let c=0;const cum=sy.map(n=>c+=n),tot=c;
+  const punct=w=>/[,.;:!?…»"]$/.test(w),strong=w=>/[.;:!?…]["»]?$/.test(w);
+  const marks={};
+  for(const p of P){const pos=p.at/spk*tot;let w=0;for(let k=0;k<toks.length;k++)if(Math.abs(cum[k]-pos)<Math.abs(cum[w]-pos))w=k;
+    if(w>=toks.length-1)continue;let snap=-1;for(const k of [w,w-1,w+1,w-2,w+2])if(k>=0&&k<toks.length-1&&punct(toks[k])&&Math.abs(cum[k]-pos)<=3){snap=k;break}
+    const k=snap>=0?snap:w;if(!marks[k]||marks[k].d<p.d)marks[k]={ok:snap>=0,d:p.d}}
+  const miss=[];let run=0,startW=0;
+  for(let k=0;k<toks.length-1;k++){run+=sy[k];if(marks[k]){run=0;startW=k+1}else if(strong(toks[k])&&run>=28){miss.push(k);run=0;startW=k+1}}
+  const ok=Object.values(marks).filter(m=>m.ok).length,mid=Object.values(marks).length-ok;
+  const html=toks.map((w,k)=>esc(w)+(marks[k]?`<i class="bm ${marks[k].ok?'ok':'no'}" title="${marks[k].ok?'pausa alla punteggiatura':'pausa a metà frase'}">${marks[k].d>=450?'◆':'·'}</i>`:miss.includes(k)?'<i class="bm miss" title="qui serviva un respiro">○</i>':'')).join(' ');
+  return{ok,mid,miss:miss.length,html};
+}
+function breathHTML(b){if(!b)return'';
+  return`<div class="met"><div class="h">Mappa del respiro<i>${b.ok} giuste · ${b.mid} a metà frase${b.miss?` · ${b.miss} mancanti`:''}</i></div><p class="bmap">${b.html}</p><p class="note bleg" style="margin:4px 0 0"><i class="bm ok">◆</i> respiro alla punteggiatura · <i class="bm no">◆</i> pausa a metà frase · <i class="bm miss">○</i> frase lunga senza fiato. Il segno pieno è un respiro, il punto una pausa breve. La posizione è stimata dal ritmo: può sbagliare di una parola.</p>${b.mid?`<p>${b.mid>2?'Spezzi spesso le frasi: prima di leggere segna a matita dove respirare, alle virgole e ai punti.':'Qualche pausa a metà frase: prendi più fiato prima di cominciare la frase, così arrivi fino alla punteggiatura.'}</p>`:''}</div>`}
+
+/* il tuo podcast */
+const PMUS={morbido:{n:'Morbido',bpm:84,prog:[[57,60,64],[53,57,60],[60,64,67],[55,59,62]],arp:false,hat:false},energico:{n:'Energico',bpm:112,prog:[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],arp:true,hat:true},notte:{n:'Notte',bpm:68,prog:[[50,53,57],[46,50,53],[48,52,55],[45,48,52]],arp:false,hat:false}};
+function music(style,dests){
+  const c=outCtx(),S2=PMUS[style]||PMUS.morbido,beat=60/S2.bpm,mg=c.createGain();mg.gain.value=0;dests.forEach(d=>mg.connect(d));
+  const nb=c.createBuffer(1,c.sampleRate*0.05,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*Math.exp(-i/(nd.length*0.15));
+  const note=(m,t,d,type,vol)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freqOf(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(0.25,d*0.3));g.gain.setValueAtTime(vol,t+d*0.7);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(mg);o.start(t);o.stop(t+d+0.05)};
+  let next=c.currentTime+0.1,b=0;
+  const sched=()=>{while(next<c.currentTime+0.4){const ch=S2.prog[Math.floor(b/4)%S2.prog.length],bi=b%4;
+    if(bi===0)ch.forEach(m=>note(m,next,beat*4,'triangle',0.07));
+    if(bi===0||bi===2)note(ch[0]-12,next,beat*1.8,'sine',0.22);
+    if(S2.arp)[0,0.5].forEach((h,j)=>note(ch[(bi*2+j)%3]+12,next+h*beat,beat*0.45,'square',0.025));
+    if(S2.hat)[0,0.5].forEach(h=>{const s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();f.type='highpass';f.frequency.value=7000;s.buffer=nb;g.gain.value=h?0.08:0.12;s.connect(f).connect(g).connect(mg);s.start(next+h*beat)});
+    next+=beat;b++}};
+  sched();const iv=setInterval(sched,100);
+  return{mg,set(v,tc=0.25){mg.gain.setTargetAtTime(v,c.currentTime,tc)},stop(){clearInterval(iv);mg.gain.setTargetAtTime(0,c.currentTime,0.4);setTimeout(()=>{try{mg.disconnect()}catch(e){}},2500)}};
+}
+let pod=null;
+async function podRun(card,ex){
+  if(pod){podClose(card,ex);return}
+  if(!await initMic())return;stopAll();ttsStop();$('.res',card).innerHTML='';
+  const c=outCtx(),md=c.createMediaStreamDestination();micSrc.connect(md);
+  const mu=music(S.pmus,[c.destination,md]);
+  const P=pod={md,mu,phase:'sigla',t0:performance.now(),until:performance.now()+6500,bed:S.pbed!==false,lastV:0,fr:[]};
+  startMR(ex.id,md.stream);mu.set(0.5,0.1);
+  const btn=$('#act',card);btn.textContent='Chiudi la puntata';btn.classList.add('stop');$('#pjing',card).disabled=false;$('#pmus',card).disabled=true;
+  rec={frames:[],t0:performance.now()};
+  tick=now=>{if(pod!==P)return;const el=(now-P.t0)/1000;
+    const ph=P.phase==='sigla'?'Sigla… preparati':P.phase==='stacco'?'Stacco musicale':P.phase==='chiusura'?'Sigla di chiusura':'In onda: parla';
+    $('.timer',card).textContent=`${ph} · ${Math.floor(el/60)}:${String(Math.floor(el%60)).padStart(2,'0')}`;
+    if(P.phase==='parla'){if(live.act)P.lastV=now;if(P.bed)P.mu.set(now-P.lastV<700?0.05:0.13,now-P.lastV<700?0.08:0.6);if(rec)P.fr.push(rec.frames[rec.frames.length-1])}
+    if((P.phase==='sigla'||P.phase==='stacco')&&now>P.until){P.phase='parla';P.mu.set(P.bed?0.13:0,0.5)}
+    if(P.phase==='chiusura'&&now>P.until)podEnd(card,ex);
+    if(el>1800)podClose(card,ex)};
+}
+function podJingle(card){const P=pod;if(!P||P.phase!=='parla')return;P.phase='stacco';P.until=performance.now()+4000;P.mu.set(0.45,0.1)}
+function podClose(card,ex){const P=pod;if(!P)return;if(P.phase==='chiusura'){podEnd(card,ex);return}P.phase='chiusura';P.until=performance.now()+5500;P.mu.set(0.5,0.1);$('#act',card).textContent='Termina subito';$('#pjing',card).disabled=true}
+function podEnd(card,ex){
+  const P=pod;if(!P)return;pod=null;tick=null;rec=null;P.mu.stop();
+  setTimeout(()=>{stopMR();try{micSrc.disconnect(P.md)}catch(e){}},1200);
+  const btn=$('#act',card);btn.textContent='Nuova puntata';btn.classList.remove('stop');$('#pjing',card).disabled=true;$('#pmus',card).disabled=false;$('.timer',card).textContent='';
+  const fr=P.fr.filter(Boolean),st=speech(fr);
+  if(!st||st.speak<5){$('.res',card).innerHTML='<p class="err">Hai parlato troppo poco per una puntata. Riprova: dopo la sigla racconta qualcosa per almeno un minuto.</p><div class="row"><button class="sec" id="pdl">Scarica comunque</button></div>';return}
+  const rate=sylEst(fr)/st.speak,em=ehms(fr),epm=em.length/(st.total/60);
+  renderRes(card,ex,[
+    M('Ritmo (stima)',`circa ${fmt(rate)} sillabe al secondo`,band(rate,4.3,6,30),rate>6?'Corri: nel podcast chi ascolta deve stare comodo. Rallenta e respira.':'Un po\' lento: dai più energia.','Ritmo da podcast, comodo da ascoltare.'),
+    M('Esitazioni',`${em.length} "ehm" (${fmt(epm)} al minuto)`,band(epm,0,2,18),'Molti "ehm": prepara una scaletta con tre punti e fai pause in silenzio.','Parli con sicurezza.'),
+    st.voiced>15?M('Espressività',`${fmt(st.pv)} semitoni di variazione`,band(st.pv,2,4.8,35),'Voce un po\' piatta: racconta, non leggere.','Voce viva e coinvolgente.'):null,
+    M('Volume costante',`${fmt(st.dbStd)} dB di oscillazione`,band(st.dbStd,0,3.5,15),'Il volume va e viene: tieni il telefono sempre alla stessa distanza.','Volume stabile.'),
+    st.voiced>15?M('Calore',`${Math.round(st.low*100)}% di energia sui gravi`,band(st.low,0.45,1,250),'Voce un po\' sottile: avvicinati al microfono e rilassa la gola.','Voce calda e vicina.'):null],
+    `<p class="note">Puntata di ${Math.floor(st.total/60)} min ${Math.round(st.total%60)} s di parlato. Si scarica fra un attimo, appena chiusa la registrazione.</p><div class="row"><button class="sec" id="pdl">Scarica la puntata</button>${navigator.canShare?'<button class="sec" id="psh">Condividi</button>':''}</div>`);
+}
+const podFile=()=>{if(!lastRecBlob)return null;const t=lastRecBlob.type||'audio/webm',ext=/mp4|aac|m4a/.test(t)?'m4a':/ogg/.test(t)?'ogg':'webm',n=(S.ptitle||'podcast').toLowerCase().replace(/[^a-z0-9àèéìòù]+/g,'-').replace(/^-|-$/g,'')||'podcast';return new File([lastRecBlob],`${n}.${ext}`,{type:t})};
+
+/* sfida a due */
+const DUEL={lettura:{n:'Lettura radio'},scio:{n:'Scioglilingua'},fiato:{n:'Fiato lungo'},nota:{n:'Nota tenuta'}};
+function duelEx(type,seed){const L=type==='scio'?EX.dizione.filter(e=>/^d-sc\d/.test(e.id)):EX.radio.filter(e=>e.k==='read'&&e.radio&&!e.base&&!e.gen&&e.asr!==false);return L[seed%L.length]}
+function duelView(card){
+  const D=card._duel,ty=S.dtype||'lettura',n=[S.dn1||'Giocatore 1',S.dn2||'Giocatore 2'],ex=ty==='lettura'||ty==='scio'?duelEx(ty,D.seed):null;
+  $('.text',card).innerHTML=ex?esc(ex.text):ty==='fiato'?'Inspira a fondo, poi una "sss" sottile e costante, più a lungo che puoi.':'Canta "aaa" su una nota comoda e tienila ferma più a lungo che puoi.';
+  const who=D.i<2?n[(D.i+D.first)%2]:null;
+  $('#act',card).textContent=D.i>=2?'Rivincita':`Tocca a ${who}`;$('#dwho',card).textContent=D.i===1?`Ora passa il telefono ${/^[aA]/.test(who)?'ad':'a'} ${who}.`:'';
+}
+async function duelRun(card,ex){
+  const D=card._duel;
+  if(rec&&D.on){duelStop(card,ex);return}
+  if(D.i>=2){card._duel={i:0,res:[],first:1-D.first,seed:D.seed+1};$('.res',card).innerHTML='';duelView(card);return}
+  if(!await initMic())return;stopAll();ttsStop();
+  const ty=S.dtype||'lettura';D.on=true;D.ex=ty==='lettura'||ty==='scio'?duelEx(ty,D.seed):null;
+  rec={frames:[],t0:performance.now()};const btn=$('#act',card);btn.textContent='Ferma';btn.classList.add('stop');['#dtype','#dn1','#dn2'].forEach(s=>$(s,card).disabled=true);
+  if(D.ex&&SR&&$('#dasr',card)?.checked)startReco();
+  let heard=false,last=performance.now();
+  tick=now=>{if(!rec)return;const el=(now-rec.t0)/1000;$('.timer',card).textContent=fmt(el)+' s';if(live.act){heard=true;last=now}
+    if((heard&&now-last>(D.ex?3000:1500))||el>90)duelStop(card,ex)};
+}
+async function duelStop(card,ex){
+  const D=card._duel;if(!rec)return;const fr=rec.frames;rec=null;tick=null;D.on=false;$('.timer',card).textContent='';$('#act',card).classList.remove('stop');
+  const txt=D.ex&&(recoOn||reco)?await stopReco():null;reco=null;
+  let mets=[];
+  if(D.ex){const st=speech(fr);if(st){mets=readMets(D.ex,st).filter(Boolean);
+      if(txt!=null){const tn=D.ex.text.split(/\s+/).map(normW).filter(Boolean),hn=txt.split(/\s+/).map(normW).filter(Boolean),al=align(tn,hn),acc=clamp(1-al.dist/tn.length,0,1);mets.unshift(M('Articolazione',`${Math.round(acc*100)}% parole capite`,Math.round(acc*100),'',''))}}}
+  else{const r=longestRun(fr,250);if(r){const dur=(r.e-r.s)/1000;
+    if(S.dtype==='fiato'){const dbs=r.frames.filter(f=>f.act).map(f=>f.db),sd=std(dbs.slice(Math.floor(dbs.length*0.1),Math.floor(dbs.length*0.9)));
+      mets=[M('Durata',`${fmt(dur)} s`,Math.round(clamp(dur/30,0,1)*100),'',''),M('Costanza del flusso',`${fmt(sd)} dB`,band(sd,0,2.5,15),'','')]}
+    else{const v=r.frames.filter(f=>f.f0>0).map(f=>midiOf(f.f0));if(v.length>20){const core=v.slice(Math.floor(v.length*0.15),Math.floor(v.length*0.9)),q=Math.max(3,Math.floor(core.length/4)),drift=(mean(core.slice(-q))-mean(core.slice(0,q)))*100;
+      mets=[M('Durata',`${fmt(dur)} s su ${noteName(pct(v,0.5))}`,Math.round(clamp(dur/20,0,1)*100),'',''),M('Stabilità',`${Math.round(std(core)*100)} cent`,band(std(core)*100,0,25,2),'',''),M('Tenuta',`${Math.round(Math.abs(drift))} cent di deriva`,band(Math.abs(drift),0,20,2),'','')]}}}}
+  D.res[(D.i+D.first)%2]=mets;D.i++;['#dtype','#dn1','#dn2'].forEach(s=>$(s,card).disabled=false);
+  if(D.i<2){duelView(card);$('.res',card).innerHTML=mets.length?`<p class="note">Fatto: ${Math.round(mean(mets.map(m=>m.score)))}/100. Il risultato lo vedete alla fine.</p>`:'<p class="err">Non ho sentito abbastanza voce: questo turno vale 0.</p>';return}
+  duelView(card);duelResult(card);
+}
+function duelResult(card){
+  const D=card._duel,n=[S.dn1||'Giocatore 1',S.dn2||'Giocatore 2'],[a,b]=D.res,sc=x=>x.length?Math.round(mean(x.map(m=>m.score))):0,A=sc(a),B=sc(b);
+  const names=[...new Set([...a,...b].map(m=>m.name))];
+  const row=nm=>{const x=a.find(m=>m.name===nm),y=b.find(m=>m.name===nm),w=x&&y?(x.score>y.score?0:y.score>x.score?1:-1):x?0:1;
+    return`<tr><td>${esc(nm)}</td><td${w===0?' class="win"':''}>${x?esc(x.val)+'<br><small>'+x.score+'</small>':'–'}</td><td${w===1?' class="win"':''}>${y?esc(y.val)+'<br><small>'+y.score+'</small>':'–'}</td></tr>`};
+  $('.res',card).innerHTML=`<div class="score"><b>${A===B?'Pari':'🏆'}</b><span>${A===B?`${A} a ${B}`:`Vince ${esc(n[A>B?0:1])}, ${Math.max(A,B)} a ${Math.min(A,B)}`}</span></div><table class="etab"><tr><th></th><th>${esc(n[0])}</th><th>${esc(n[1])}</th></tr>${names.map(row).join('')}<tr><td><b>Totale</b></td><td${A>B?' class="win"':''}><b>${A}</b></td><td${B>A?' class="win"':''}><b>${B}</b></td></tr></table>`;
+  S.duels=(S.duels||0)+1;save();
+}
+
+/* canta in armonia */
+const HMAJ=[0,2,4,5,7,9,11];
+function harmLine(ns,up){return ns.map(n=>{const oct=Math.floor(n.d/12),pc=((n.d%12)+12)%12;let i=HMAJ.indexOf(pc);if(i<0)return{d:n.d+(up?3:-4),b:n.b};i+=up?2:-2;const o2=oct+Math.floor(i/7);return{d:o2*12+HMAJ[((i%7)+7)%7],b:n.b}})}
+function harmRoot(all){const lo=Math.min(...all),hi=Math.max(...all),r=range();return Math.round(clamp((r.lo+r.hi)/2-(lo+hi)/2,r.lo-lo,Math.max(r.lo-lo,r.hi-hi)))}
+const HMEL=['c-mel-scala','c-mel-brilla','c-mel-fra','c-mel-gioia'];
+async function harmRun(card,ex,mode){
+  const btn=$('#act',card);
+  if(roll&&!roll.done){harmAbort(card);if(mode==='sing')return}
+  if(!await initMic())return;stopAll();
+  const mid=HMEL.includes(S.hmel)?S.hmel:HMEL[0],M0=MEL[mid],ns=M0.n.split(' ').map(x=>{const[d,b]=x.split(':');return{d:+d,b:+b}}),up=S.hup!==false,hs=harmLine(ns,up);
+  const root=harmRoot(hs.map(n=>n.d)),beat=60/(M0.bpm*0.85*(+S.msp||1)),lead=4*beat+0.2;
+  let t=0;const notes=hs.map((n,i)=>{const o={m:root+n.d,mm:root+ns[i].d,s:t,e:t+n.b*beat,l:noteName(root+n.d).replace(/-?\d+$/,''),c:[],cm:[],f:0,v:0};t+=n.b*beat;return o});
+  const t0=performance.now()+lead*1000;notes.forEach(n=>{n.t0=t0+n.s*1000;n.t1=t0+n.e*1000});
+  const all=notes.flatMap(n=>[n.m,n.mm]);
+  const R=roll={notes,ghost:notes.map(n=>({m:n.mm,t0:n.t0,t1:n.t1})),t0,end:t0+t*1000,lo:Math.min(...all),hi:Math.max(...all),tr:[],mode,done:false,beat,osc:[]};
+  $('.res',card).innerHTML='';
+  for(let k=0;k<4;k++)R.osc.push(tone(root+12+(k?0:5),0.07,0.2+k*beat));
+  notes.forEach(n=>R.osc.push(tone(n.mm,(n.e-n.s)*0.92,lead+n.s,false,mode==='sing'?0.22:0.2)));
+  if(mode==='listen')notes.forEach(n=>R.osc.push(tone(n.m,(n.e-n.s)*0.92,lead+n.s,false,0.16)));
+  if(mode==='sing'){startMR(ex.id);btn.textContent='Ferma';btn.classList.add('stop')}
+  const mon=$('#mon').getBoundingClientRect();if(mon.top<0||mon.bottom>innerHeight)$('#mon').scrollIntoView({block:'start',behavior:'smooth'});
+  tick=now=>{if(roll!==R)return;const i=R.notes.findIndex(n=>now>=n.t0&&now<n.t1),n=R.notes[i];let m=null;
+    if(n){$('#ml',card).textContent=n.l;$('.timer',card).textContent=`${i+1}/${R.notes.length}`;
+      if(mode==='sing'&&live.f0>0){const c=foldC(live.f0,n.m);m=n.m+c/100;setNeedle(card,c)}else setNeedle(card,null);
+      if(mode==='sing'&&now-n.t0>Math.min(120,(n.t1-n.t0)*0.3)){n.f++;if(live.f0>0){n.v++;n.c.push(foldC(live.f0,n.m));n.cm.push(foldC(live.f0,n.mm))}}}
+    else if(now<R.t0)$('#ml',card).textContent=String(Math.max(1,Math.ceil((R.t0-now)/1000/beat)));
+    R.tr.push({t:now,m});if(now>R.end+250)harmEnd(card,ex)};
+}
+function harmAbort(card){if(!roll)return;(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});if(roll.mode==='sing')stopMR();roll=null;tick=null;const b=$('#act',card);if(b){b.textContent='Canta la tua parte';b.classList.remove('stop')}const l=$('#ml',card);if(l)l.textContent='–';$('.timer',card).textContent='';setNeedle(card,null)}
+function harmEnd(card,ex){
+  const R=roll;tick=null;target=null;R.done=true;const btn=$('#act',card);btn.classList.remove('stop');btn.textContent='Canta di nuovo';$('#ml',card).textContent='–';$('.timer',card).textContent='';setNeedle(card,null);
+  if(R.mode!=='sing')return;stopMR();
+  R.notes.forEach(n=>{const a=n.c.map(Math.abs).sort((x,y)=>x-y);n.med=a.length?a[a.length>>1]:null;n.ok=noteOk(n)});
+  const tot=R.notes.length,ok=R.notes.filter(n=>n.ok).length,sung=R.notes.filter(n=>n.med!=null&&n.v>=3),F=R.notes.reduce((s,n)=>s+n.f,0),V=R.notes.reduce((s,n)=>s+n.v,0),cov=F?V/F:0;
+  if(cov<0.1||!sung.length){$('.res',card).innerHTML='<p class="err">Non ho sentito la tua voce. Con le cuffie, aspetta il conto alla rovescia e canta le barre colorate, non quelle grigie.</p>';return}
+  const C=R.notes.flatMap(n=>n.cm),drag=C.length?C.filter(c=>Math.abs(c)<=50).length/C.length:0,prec=mean(sung.map(n=>n.med));
+  renderRes(card,ex,[
+    M('Note della tua parte',`${ok} su ${tot}`,Math.round(ok/tot*100),'Riascolta con "Ascolta le due voci" e canta la tua parte da solo a mezza voce, prima di provarla sopra la melodia.','Tieni la tua parte nota dopo nota.'),
+    M('Indipendenza',drag>0.05?`sulla melodia nel ${Math.round(drag*100)}% del tempo`:'mai sulla melodia',band(drag*100,0,10,2),'Ti fai trascinare sulla melodia: tappa un orecchio con la mano e ascolta soprattutto la tua voce.','Non ti fai trascinare: la tua parte è salda.'),
+    M('Intonazione',`${Math.round(prec)} cent di scarto medio`,band(prec,0,20,2),'Le terze vanno centrate: canta più piano e ascolta come la tua nota "si incastra" con quella del telefono.','Armonia pulita.'),
+    M('A tempo',`voce presente nel ${Math.round(cov*100)}% delle note`,band(cov*100,75,100,2),'Entra insieme alla barra e tieni la nota fino alla fine.','A tempo con la melodia.')],
+    '<p class="note">Nel grafico: barre grigie = melodia del telefono, barre colorate = la tua parte.</p>');
+}
+
 /* corso */
 let WM=null,instEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(pane==='corso')renderCorso()});
@@ -2136,7 +2317,7 @@ function dailyPlan(){
   if(S.plan&&S.plan.day===tk&&S.plan.items.every(it=>get(it.id)))return S.plan.items;
   const items=[],has=id=>items.some(x=>x.id===id),L=curLevel();
   const unlocked=id=>{const li=LEVELS.findIndex(l=>l.ids.includes(id));return li<0||li<=L};
-  const skip=e=>!e||e.custom||['dict','tuner','range','breath','file','names','vdub','karaoke'].includes(e.k);
+  const skip=e=>!e||e.custom||['dict','tuner','range','breath','file','names','vdub','karaoke','duel','podcast'].includes(e.k);
   const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*31+d.getDate();
   const lastDone=id=>{let t=0;for(const h of S.hist)if(h.id===id)t=h.d;return t};
   items.push({id:'r-fiato',why:'Per cominciare: il fiato regge tutto il resto.'});
@@ -2289,6 +2470,9 @@ document.addEventListener('click',e=>{
     else if(ex.k==='voices')vocRun(card,ex);
     else if(ex.k==='impro')improRun(card,ex);
     else if(ex.k==='vdub')vdRun(card,ex);
+    else if(ex.k==='podcast')podRun(card,ex);
+    else if(ex.k==='duel')duelRun(card,ex);
+    else if(ex.k==='harmony')harmRun(card,ex,'sing');
     else if(ex.k==='karaoke')karRun(card,ex,false);
     else if(ex.k==='emo')emoRun(card,ex,false);
     else if(ex.k==='echo')ecoRun(card,ex);
@@ -2300,6 +2484,11 @@ document.addEventListener('click',e=>{
   if(b.id==='gennew'){if(!rec)genNew(card,ex);return}
   if(b.id==='newt'){if(!impro)newTopic(card);return}
   if(b.id==='klisten'){karRun(card,ex,true);return}
+  if(b.id==='pjing'){podJingle(card);return}
+  if(b.id==='plisten'){if(pod)return;const m=music(S.pmus,[outCtx().destination]);m.set(0.45,0.1);b.disabled=true;setTimeout(()=>{m.stop();b.disabled=false},7000);return}
+  if(b.id==='pdl'){const f=podFile();if(f)dlBlob(f,f.name);else b.textContent='Un attimo, riprova';return}
+  if(b.id==='psh'){const f=podFile();if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:S.ptitle||'Il mio podcast'}).catch(()=>{});else if(f)dlBlob(f,f.name);return}
+  if(b.id==='hlisten'){harmRun(card,ex,'listen');return}
   if(b.id==='eguess'){emoRun(card,ex,true);return}
   if(b.id==='kdl'){if(lastRecBlob){const t=lastRecBlob.type||'audio/webm';dlBlob(lastRecBlob,'karaoke-voce-in-onda.'+(/mp4|aac|m4a/.test(t)?'m4a':/ogg/.test(t)?'ogg':'webm'))}return}
   if(b.id==='vdl'){if(card._vfile)dlBlob(card._vfile,card._vfile.name);return}
@@ -2313,7 +2502,7 @@ document.addEventListener('click',e=>{
   if(b.id==='hint'&&ctx&&target!=null)tone(target,0.8);
   if(b.id==='rsave')rangeSave(card,ex);
 });
-document.addEventListener('input',e=>{if(e.target.id==='dq')dictRender(e.target.closest('.card'));if(e.target.id==='nq')namesRender(e.target.closest('.card'))});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='ptitle'){S.ptitle=t.value;save()}if(t.id==='pnotes'){S.pnotes=t.value;save()}if(t.id==='dn1'||t.id==='dn2'){S[t.id]=t.value.trim();save();const c=t.closest('.card');if(c&&c._duel)duelView(c)}if(e.target.id==='dq')dictRender(e.target.closest('.card'));if(e.target.id==='nq')namesRender(e.target.closest('.card'))});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='gob'){S.gob=t.checked;save()}else if(t.id==='gsp'){S.gsp=+t.value;save()}
   else if(t.id==='msp'){S.msp=+t.value;save()}else if(t.id==='mguide'){S.mguide=t.checked;save()}
@@ -2326,6 +2515,11 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.id==='theme'){S.theme=t.value;save();applyLook()}
   else if(t.id==='reg'){S.reg=t.value;save();renderCard('dizione')}
   else if(t.id==='isec'){S.isec=+t.value;save()}
+  else if(t.id==='pmus'){S.pmus=t.value;save()}
+  else if(t.id==='pbed'){S.pbed=t.checked;save();if(pod){pod.bed=t.checked;if(!t.checked&&pod.phase==='parla')pod.mu.set(0,0.5)}}
+  else if(t.id==='hmel'){S.hmel=t.value;save()}
+  else if(t.id==='hup'){S.hup=t.value==='1';save()}
+  else if(t.id==='dtype'){S.dtype=t.value;save();const c=t.closest('.card');if(c){c._duel={i:0,res:[],first:0,seed:Math.floor(Math.random()*100)};$('.res',c).innerHTML='';duelView(c)}}
   else if(t.id==='vfile'){const c=t.closest('.card');if(c)vdLoad(c,t)}
   else if(t.id==='kfile'){const c=t.closest('.card');if(c)karLoad(c,t)}
   else if(t.id==='kvol'){S.kvol=+t.value;save();if(kar)kar.gain.gain.value=S.kvol}
