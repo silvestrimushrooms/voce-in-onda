@@ -167,6 +167,11 @@ details.fold>summary h3{flex:1}details.fold>summary span{color:var(--cy);font-we
 .examtag{background:#c79bff26;border:1px solid #c79bff;border-radius:12px;padding:8px 12px;font-size:14px;margin:0 0 10px}
 .exrow{display:flex;align-items:center;gap:8px;background:var(--panel2);border-radius:14px;padding:10px 12px;margin:6px 0}.exrow span{flex:1}.exrow small{color:var(--mute)}
 .vishint{color:var(--mute);font-style:italic}.visprev{opacity:.35}.viscur{color:var(--ink)}
+.bstage{position:relative;height:280px;display:flex;align-items:center;justify-content:center;margin:6px 0 10px}
+.bcirc{width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5fd8cbcc,#5fd8cb33 70%);transform:scale(.45);will-change:transform}
+.bmid{position:absolute;text-align:center}.bmid b{display:block;font:800 22px Archivo,sans-serif;max-width:220px}.bmid span{font:800 40px Archivo,sans-serif}
+.msyl{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:8px 0}.msyl span{text-align:center;padding:10px 2px;border-radius:10px;background:var(--panel2);font-weight:600;font-size:15px}
+.msyl span.on{background:var(--cy);color:#10201e;transform:scale(1.08)}.msyl span.past{opacity:.45}
 #tour{position:fixed;inset:0;z-index:50;background:#0c080ecc;display:flex;align-items:flex-end;justify-content:center;padding:16px}
 #tour .tbox{background:var(--panel);color:var(--ink);border-radius:22px;max-width:520px;width:100%;padding:24px 22px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 10px 40px #0008}
 #tour .tdots{display:flex;gap:6px;margin-bottom:14px}#tour .tdots i{width:28px;height:5px;border-radius:3px;background:var(--line)}#tour .tdots i.on{background:var(--cy)}
@@ -259,7 +264,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=(v,d=1)=>v.toFixed(d).replace('.',',');
 
 /* ---------- dati salvati ---------- */
-const S=(()=>{const d={hist:[],range:null,base:null,voice:null,custom:[],warm:[],vow:null,plan:null,gob:true,gsp:1,msp:1,mguide:false,shp:0,rmt:'19:00',theme:'dark',big:false,kvol:0.8,name:'',exams:{},exam:null,micId:'',micCal:0,gameBest:0,coach:true,coachRate:1,path:'tutto',err:{},tsd:30,tsi:0,vozp:0,vozd:'both',room:null,bd:{},pmus:'morbido',pbed:true,ptitle:'',pnotes:'',dn1:'',dn2:'',dtype:'lettura',duels:0,hmel:'c-mel-scala',hup:true,emot:0,emoProf:null,wr:'completo',wvoice:true,wmic:true,isec:60,reg:'',dchime:true,demos:0,genk:'',ecosrc:'',style:'',styled:[],badges:[],goalDays:[],diary:[]};try{return Object.assign(d,JSON.parse(localStorage.getItem('voceInOnda')||'{}'))}catch(e){return d}})();
+const S=(()=>{const d={hist:[],range:null,base:null,voice:null,custom:[],warm:[],vow:null,plan:null,gob:true,gsp:1,msp:1,mguide:false,shp:0,rmt:'19:00',theme:'dark',big:false,kvol:0.8,brk:'calma',brmin:2,mbpm:100,msy:'ptk',mbest:0,fat:[],resp:[],name:'',exams:{},exam:null,micId:'',micCal:0,gameBest:0,coach:true,coachRate:1,path:'tutto',err:{},tsd:30,tsi:0,vozp:0,vozd:'both',room:null,bd:{},pmus:'morbido',pbed:true,ptitle:'',pnotes:'',dn1:'',dn2:'',dtype:'lettura',duels:0,hmel:'c-mel-scala',hup:true,emot:0,emoProf:null,wr:'completo',wvoice:true,wmic:true,isec:60,reg:'',dchime:true,demos:0,genk:'',ecosrc:'',style:'',styled:[],badges:[],goalDays:[],diary:[]};try{return Object.assign(d,JSON.parse(localStorage.getItem('voceInOnda')||'{}'))}catch(e){return d}})();
 const save=()=>{try{localStorage.setItem('voceInOnda',JSON.stringify(S))}catch(e){}};
 const range=()=>S.range||(S.voice==='f'?{lo:55,hi:72}:{lo:45,hi:62});
 
@@ -302,6 +307,10 @@ radio:[
  {id:'r-duel',t:'Sfida a due',k:'duel',info:'Passa il telefono a un amico: fate la stessa prova uno dopo l\'altro e l\'app dice chi vince, voce per voce. Scegli tra lettura radio, scioglilingua, fiato lungo e nota tenuta.'},
  {id:'r-tempo',t:'Spot a tempo',k:'timed',info:'In radio uno spot dura 15, 30 o 60 secondi: non uno di più. Scegli la durata e leggi: il cronometro parte alla prima parola, la guida ti mostra dove dovresti essere e alla fine ti dico di quanto hai sforato o sei rimasto corto.'},
  {id:'r-room',t:'Prova la stanza',k:'room',info:'Prima di registrare, controlla dove ti trovi: misuro il rumore di fondo, l\'eco della stanza e quanto la tua voce si stacca dal rumore. Ci vogliono 10 secondi: silenzio, tre battiti di mani e una frase.'},
+ {id:'r-stanca',t:'Voce stanca?',k:'fatigue',info:'Un controllo di 20 secondi, meglio la mattina: tieni una "aaa" e poi conta da uno a dieci. Confronto con i tuoi controlli precedenti e ti dico se oggi la voce è fresca o affaticata, e quanto allenarti.'},
+ {id:'r-resp',t:'Respirazione guidata',k:'breathe',info:'Segui il cerchio: si gonfia quando inspiri, si ferma quando trattieni, si sgonfia quando espiri. Due minuti prima di parlare o cantare sciolgono l\'ansia e abbassano il respiro nella pancia.'},
+ {id:'r-metro',t:'Ritmo con metronomo',k:'metro',info:'Dopo 4 colpi di attacco, di\' una sillaba a ogni colpo, staccata e chiara. Alleni un ritmo regolare e una velocità controllata. Quando sei sempre a tempo, alza i battiti. Meglio con le cuffie.'},
+ {id:'r-intervista',t:'Intervista finta',k:'interview',info:'Il conduttore ti fa quattro domande, come in una vera intervista radio. Rispondi a braccio dopo il segnale: quando smetti di parlare passa alla domanda dopo. Alla fine vedi esitazioni, ritmo e lunghezza delle risposte. Meglio con le cuffie.'},
  {id:'r-show',t:'Simulazione in onda',k:'show',info:'Una trasmissione vera, dall\'inizio alla fine: sigla, cinque segmenti da leggere uno dopo l\'altro con il gobbo, musica e sigla di chiusura. Quando smetti di parlare per 2 secondi si passa al segmento successivo. Alla fine hai il voto di ogni segmento e il file della puntata.'},
  {id:'r-nat',t:'La tua voce naturale',k:'read',base:true,asr:false,info:'Conta lentamente da uno a dieci, rilassato, come se parlassi a un amico. Misuro la tua nota naturale: è la base della voce radiofonica, che non va spinta verso il basso.',text:'Uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci.',rate:[3,6]},
  {id:'r-fiato',t:'Fiato lungo',k:'breath',goal:20,info:'Inspira dal naso gonfiando la pancia, spalle ferme. Poi fai uscire l\'aria su una "sss" sottile e costante, il più a lungo possibile. Si ferma da solo quando smetti.'},
@@ -713,7 +722,7 @@ const setNeedle=(card,c)=>{const n=$('.needle',card);if(n)n.style.left=c==null?'
 const gauge='<div class="gauge"><div class="needle"></div></div><div class="gl"><span>calante −50</span><span>0</span><span>+50 crescente</span></div>';
 
 /* ---------- schede esercizio ---------- */
-function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});roll=null}if(showRun){showRun=null;cleanMix()}if(dub){if(!dub.done)stopMR();dub=null}if(duet||eco){duet=null;eco=null;muteUntil=0}voc=null;impro=null;emo=null;voz=null;tspot=null;game=null;if(pod){pod.mu.stop();try{micSrc.disconnect(pod.md)}catch(e){}stopMR();pod=null}if(kar){try{kar.src.onended=null;kar.src.stop();kar.gain.disconnect()}catch(e){}if(kar.md)try{micSrc.disconnect(kar.md)}catch(e){}kar=null}if(vd){try{vd.v.pause();vd.v.muted=true;if(vd.mr&&vd.mr.state!=='inactive')vd.mr.stop();if(vd.vs)vd.vs.getTracks().forEach(t=>t.stop())}catch(e){}vd=null}diaryRec=null;ttsStop();if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
+function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});roll=null}if(showRun){showRun=null;cleanMix()}if(dub){if(!dub.done)stopMR();dub=null}if(duet||eco){duet=null;eco=null;muteUntil=0}voc=null;impro=null;emo=null;voz=null;tspot=null;game=null;if(brz){clearInterval(brz.iv);brz=null}metro=null;if(ivw){ivw=null;if(TTS)TTS.cancel()}fat=null;if(pod){pod.mu.stop();try{micSrc.disconnect(pod.md)}catch(e){}stopMR();pod=null}if(kar){try{kar.src.onended=null;kar.src.stop();kar.gain.disconnect()}catch(e){}if(kar.md)try{micSrc.disconnect(kar.md)}catch(e){}kar=null}if(vd){try{vd.v.pause();vd.v.muted=true;if(vd.mr&&vd.mr.state!=='inactive')vd.mr.stop();if(vd.vs)vd.vs.getTracks().forEach(t=>t.stop())}catch(e){}vd=null}diaryRec=null;ttsStop();if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
 
 function renderCard(p){
   const list=exList(p),card=$(`#p-${p} .card`);
@@ -741,6 +750,16 @@ function renderCard(p){
     h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Vocalizzo <select id="vozp">${VOCS.map((v,i)=>`<option value="${i}"${(+S.vozp||0)===i?' selected':''}>${v[0]} su "${v[1]}"</option>`).join('')}</select></label><label class="chk">Giro <select id="vozd"><option value="both"${S.vozd!=='up'?' selected':''}>sali e scendi</option><option value="up"${S.vozd==='up'?' selected':''}>solo salire</option></select></label></div><div class="big" id="ml" style="font-size:clamp(40px,11vw,64px)">–</div>${gauge}<div class="row"><button class="go" id="act">Inizia</button><span class="timer"></span></div><p class="note">Ascolta il pianoforte, poi l'accordo, poi ripeti tu. Meglio con le cuffie.</p>`;
   }else if(ex.k==='game'){
     h+=`<canvas id="gcv" style="width:100%;height:300px;display:block;border-radius:12px;background:#140e18" aria-label="Campo di gioco"></canvas><div class="row" style="margin-top:8px"><button class="go" id="act">Gioca</button><label class="chk"><input type="checkbox" id="gsnd" checked> Suona la nota</label><span class="note" id="gstat"></span><b id="ml" style="margin-left:auto;font-size:22px">–</b></div>`;
+  }else if(ex.k==='breathe'){
+    h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Tipo <select id="brk">${Object.entries(BREATHS).map(([k,v])=>`<option value="${k}"${(S.brk||'calma')===k?' selected':''}>${esc(v.n)}</option>`).join('')}</select></label><label class="chk">Durata <select id="brmin">${[1,2,3,5].map(v=>`<option value="${v}"${(+S.brmin||2)===v?' selected':''}>${v} min</option>`).join('')}</select></label>${TTS?'<label class="chk"><input type="checkbox" id="bvoice" checked> Voce guida</label>':''}</div><p class="note" id="bdesc"></p>
+    <div class="bstage"><div class="bcirc" id="bcirc"></div><div class="bmid"><b id="bph">Pronto</b><span id="bcnt"></span></div></div><div class="row"><button class="go" id="act">Inizia</button><span class="timer"></span></div>`;
+  }else if(ex.k==='metro'){
+    h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Sillabe <select id="msy">${Object.entries(MSYLN).map(([k,v])=>`<option value="${k}"${(S.msy||'ptk')===k?' selected':''}>${esc(v)}</option>`).join('')}</select></label><label class="chk">Velocità <select id="mbpm">${[60,80,100,120,140,160,180,200,220].map(v=>`<option value="${v}"${(+S.mbpm||100)===v?' selected':''}>${v} al minuto</option>`).join('')}</select></label></div><div class="msyl" id="msyl"></div><p class="note" id="mbest"></p><div class="row"><button class="go" id="act">Inizia</button><span class="timer"></span></div>`;
+  }else if(ex.k==='interview'){
+    h+=`<p class="goal" id="ivn"></p><p class="text" id="ivq" style="font-size:20px">Premi Inizia: il conduttore ti fa la prima domanda.</p><div class="row"><button class="go" id="act">Inizia l'intervista</button><button class="sec" id="ivstop" hidden>Termina</button>${SR?'<label class="chk"><input type="checkbox" id="ivasr" checked> Conta le parole riempitive</label>':''}<span class="timer"></span></div>`;
+  }else if(ex.k==='fatigue'){
+    const H=(S.fat||[]).slice(-7);
+    h+=`<p class="big" id="fstep" style="font-size:22px;line-height:1.3;min-height:1.3em"></p><div class="row"><button class="go" id="act">Inizia il controllo</button><span class="timer"></span></div>${H.length?`<p class="note" style="margin-top:10px">Ultimi controlli: ${H.map(x=>`${dShort(x.d)} ${x.stab} cent`).join(' · ')}</p>`:''}`;
   }else if(ex.k==='room'){
     h+=`<p class="big" id="rstep" hidden style="font-size:24px;line-height:1.3"></p><div class="row"><button class="go" id="act">Inizia la prova</button></div>`;
   }else if(ex.k==='podcast'){
@@ -807,6 +826,8 @@ function renderCard(p){
   if(ex.k==='timed')tsView(card);
   if(ex.k==='room')roomShow(card);
   if(ex.k==='game')gameView(card);
+  if(ex.k==='breathe')brzView(card);
+  if(ex.k==='metro')metroView(card);
   if(ex.k==='duel'){card._duel={i:0,res:[],first:0,seed:Math.floor(Math.random()*100)};duelView(card)}
   if(ex.k==='names'){card._nc='all';namesRender(card)}
   if(ex.k==='echo')ecoScript(card);
@@ -1613,6 +1634,10 @@ const BADGES=[
  ['esame','Diplomato','Supera un esame di livello',()=>Object.values(S.exams||{}).some(x=>x.ok)],
  ['gioco','Pallina d\'oro','Supera 20 varchi nel gioco dell\'intonazione',()=>(+S.gameBest||0)>=20],
  ['vista','A prima vista','Almeno 80 nella lettura a prima vista',()=>(best('r-vista')??0)>=80],
+ ['respiro','Respiro profondo','Fai 5 sessioni di respirazione guidata',()=>(S.resp||[]).length>=5],
+ ['metronomo','Metronomo umano','Sempre a tempo a 160 battiti al minuto',()=>(+S.mbest||0)>=160],
+ ['intervista','Ospite perfetto','Almeno 80 nell\'intervista finta',()=>(best('r-intervista')??0)>=80],
+ ['cura','Voce curata','Fai 7 controlli della voce stanca',()=>(S.fat||[]).length>=7],
  ['spot','Al secondo','Almeno 85 in Spot a tempo',()=>(best('r-tempo')??0)>=85],
  ['vocalizzi','Lezione di canto','Almeno 70 nei Vocalizzi col pianoforte',()=>(best('c-piano')??0)>=70],
  ['stanza','Studio di casa','Fai la prova della stanza',()=>!!S.room],
@@ -2515,7 +2540,7 @@ function weekImage(){
 /* elenco esercizi a gruppi */
 const GROUPS={
  dizione:[['Il tuo ripasso',['d-rip']],['Vocali',['d-e','d-o','d-vow','d-eo','d-voc']],['Consonanti',['d-dop','d-s','d-z','d-gn','d-r','d-gru','d-rad','d-tap']],['Accento e pronuncia',['d-acc','d-reg','d-nomi','d-dict']],['Scioglilingua',['d-sc']]],
- radio:[['Base della voce',['r-nat','r-fiato','r-mmm','r-sir']],['Testi da leggere',['r-ape','r-news','r-lancio','r-spot','r-notte','r-meteo','r-traffico','r-ospite','r-tel','r-classifica','r-cronaca','r-racconto','r-podcast','r-chiusura','r-gen']],['Allenamenti speciali',['r-vista','r-eco','r-tempo','r-braccio']],['In onda',['r-show','r-pod','r-duel']],['Strumenti',['r-room','r-file']]],
+ radio:[['Benessere della voce',['r-stanca','r-resp']],['Base della voce',['r-nat','r-fiato','r-mmm','r-sir']],['Testi da leggere',['r-ape','r-news','r-lancio','r-spot','r-notte','r-meteo','r-traffico','r-ospite','r-tel','r-classifica','r-cronaca','r-racconto','r-podcast','r-chiusura','r-gen']],['Allenamenti speciali',['r-vista','r-metro','r-eco','r-tempo','r-braccio']],['In onda',['r-intervista','r-show','r-pod','r-duel']],['Strumenti',['r-room','r-file']]],
  doppiaggio:[['Interpretazione',['b-calma','b-sorpresa','b-rabbia','b-cartone','b-trailer','b-veloce','b-spot']],['Emozioni',['b-emo']],['Duetti',['b-duo']],['Il tuo video',['b-video']]],
  audiolibri:[['Narrazione',['a-narr','a-capitolo','a-tenuta']],['Voci dei personaggi',['a-voci']]],
  canto:[['Primi passi',['c-range','c-note','c-sust','c-voc','c-scale']],['Vocalizzi e scale',['c-piano','c-ott','c-min','c-penta','c-terze','c-arp','c-salto','c-crom','c-eco','c-messa']],['Orecchio',['c-int']],['Melodie',['c-mel']],['Canta con…',['c-base','c-armonia']],['Giochi',['c-gioco']],['Strumenti',['c-tun']]]};
@@ -2641,7 +2666,7 @@ function pathHTML(){
 }
 
 /* esame di livello */
-const EXAM_SKIP=['range','tuner','dict','names','file','room','duel','podcast','vdub','karaoke','game'];
+const EXAM_SKIP=['breathe','fatigue','interview','range','tuner','dict','names','file','room','duel','podcast','vdub','karaoke','game'];
 function goEx(pp,id){sel[pp]=id;if(location.hash==='#'+pp)show(pp);else location.hash=pp;scrollTo(0,0)}
 function examStart(lv){
   const all=allEx(),L=LEVELS[lv].ids.map(id=>all.find(e=>e.id===id)).filter(e=>e&&!EXAM_SKIP.includes(e.k));
@@ -2776,6 +2801,174 @@ function visTick(card,now){
   if(V.started&&V.spoke>need&&now-V.lastAct>280&&V.i<V.s.length-1){V.i++;V.shown=now;V.spoke=0;V.started=false;visShow(card)}
 }
 
+/* respirazione guidata */
+const BREATHS={
+ calma:{n:'Calma (4-7-8)',d:'Per sciogliere l\'ansia prima di andare in onda.',ph:[['Inspira dal naso',4,1],['Trattieni',7,0],['Espira dalla bocca',8,-1]]},
+ quadrato:{n:'Respiro quadrato (4-4-4-4)',d:'Per concentrarti e rallentare.',ph:[['Inspira',4,1],['Trattieni',4,0],['Espira',4,-1],['Resta vuoto',4,0]]},
+ parlare:{n:'Prima di parlare (4-2-6)',d:'Respiro basso, nella pancia, come prima di un microfono.',ph:[['Inspira gonfiando la pancia',4,1],['Pausa',2,0],['Espira su una "sss" sottile',6,-1]]},
+ sospiro:{n:'Doppio sospiro',d:'Due inspirazioni e una lunga uscita: calma veloce in un minuto.',ph:[['Inspira',2,1],['Ancora un po\'',1,1],['Espira lento, a bocca morbida',6,-1]]}};
+let brz=null;
+function brzView(card){const B=BREATHS[S.brk]||BREATHS.calma;$('#bdesc',card).textContent=B.d+' Un ciclo dura '+B.ph.reduce((s,p)=>s+p[1],0)+' secondi.';$('#bph',card).textContent='Pronto';$('#bcnt',card).textContent='';$('#bcirc',card).style.transform='scale(.45)'}
+function brzRun(card){
+  if(brz){brzEnd(card,true);return}
+  stopAll();ttsStop();const B=BREATHS[S.brk]||BREATHS.calma,cyc=B.ph.reduce((s,p)=>s+p[1],0),tot=(+S.brmin||2)*60,n=Math.max(2,Math.round(tot/cyc));
+  const R=brz={B,n,k:0,i:0,t0:performance.now(),ph0:performance.now(),sc:0.45};
+  const btn=$('#act',card);btn.textContent='Ferma';btn.classList.add('stop');$('.res',card).innerHTML='';
+  const say=t=>{if(TTS&&$('#bvoice',card)?.checked){TTS.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';if(itVoice)u.voice=itVoice;u.rate=0.9;TTS.speak(u)}};
+  const start=()=>{const p=R.B.ph[R.i];R.ph0=performance.now();R.from=R.sc;say(p[0].replace(/ dal.*| dalla.*| gonfiando.*| su una.*|, a bocca.*/,''));$('#bph',card).textContent=p[0]};
+  start();
+  R.iv=setInterval(()=>{if(brz!==R)return;const p=R.B.ph[R.i],el=(performance.now()-R.ph0)/1000,f=Math.min(1,el/p[1]);
+    const to=p[2]>0?Math.min(1,R.from+(1-0.45)*(p[1]/(R.B.ph.filter(x=>x[2]>0).reduce((s,x)=>s+x[1],0)))):p[2]<0?0.45:R.from;
+    R.sc=R.from+(to-R.from)*(p[2]===0?0:(f<0.5?2*f*f:1-2*(1-f)*(1-f)));
+    $('#bcirc',card).style.transform=`scale(${R.sc.toFixed(3)})`;$('#bcnt',card).textContent=Math.max(1,Math.ceil(p[1]-el));
+    $('.timer',card).textContent=`Respiro ${R.k+1} di ${R.n}`;
+    if(el>=p[1]){R.sc=to;R.i++;if(R.i>=R.B.ph.length){R.i=0;R.k++;if(R.k>=R.n){brzEnd(card,false);return}}start()}},50);
+}
+function brzEnd(card,stopped){
+  const R=brz;if(!R)return;clearInterval(R.iv);brz=null;if(TTS)TTS.cancel();
+  const btn=$('#act',card);btn.textContent='Ancora';btn.classList.remove('stop');$('.timer',card).textContent='';$('#bph',card).textContent=stopped?'Fermato':'Fatto';$('#bcnt',card).textContent='';$('#bcirc',card).style.transform='scale(.45)';
+  if(R.k<1){$('.res',card).innerHTML='';return}
+  const tk=dayKey(Date.now());S.resp=(S.resp||[]).concat(tk).slice(-400);save();
+  $('.res',card).innerHTML=`<div class="lvup"><b>${R.k} ${R.k===1?'respiro':'respiri'} fatti.</b> Senti le spalle basse e la pancia morbida? È la posizione giusta per parlare o cantare. Ora la voce parte appoggiata sul fiato.</div>`;
+  const nb=checkBadges(false);if(nb.length)$('.res',card).innerHTML+=`<div class="lvup"><b>Nuova medaglia:</b> ${nb.map(esc).join(', ')}.</div>`;
+}
+
+/* ritmo con metronomo */
+const MSYL={ta:['ta'],ptk:['pa','ta','ka'],bdg:['ba','da','ga'],lalero:['la','le','li','lo','lu'],tren:['tren','ta','tré','tren','ti','ni','en','tra','ro','no','a','tren','to'],cap:['so','pra','la','pan','ca','la','ca','pra','cam','pa']};
+const MSYLN={ta:'ta ta ta',ptk:'pa ta ka',bdg:'ba da ga',lalero:'la le li lo lu',tren:'Trentatré trentini',cap:'Sopra la panca la capra campa'};
+let metro=null;
+function metroView(card){const sy=MSYL[S.msy]||MSYL.ptk;$('#msyl',card).innerHTML=Array.from({length:16},(_,i)=>`<span>${esc(sy[i%sy.length])}</span>`).join('');$('#mbest',card).textContent=S.mbest?`Il tuo record a tempo: ${S.mbest} battiti al minuto.`:''}
+function click(c,t,acc){const n=Math.round(c.sampleRate*0.02),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(n/5));
+  const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=acc?0.9:0.5;s.connect(g).connect(c.destination);s.start(t)}
+async function metroRun(card,ex){
+  if(metro){metroEnd(card,ex,true);return}
+  if(!await initMic())return;stopAll();ttsStop();$('.res',card).innerHTML='';metroView(card);
+  const c=outCtx(),bpm=+S.mbpm||100,bt=60/bpm,N=16,cnt=4,t0=c.currentTime+0.4,lat=((c.outputLatency||c.baseLatency||0))*1000,p0=performance.now()+(t0-c.currentTime)*1000+lat;
+  for(let i=0;i<cnt+N;i++)click(c,t0+i*bt,i<cnt||((i-cnt)%4===0));
+  const beats=Array.from({length:N},(_,i)=>p0+(cnt+i)*bt*1000);
+  const R=metro={bpm,bt,beats,p0,cnt,end:beats[N-1]+bt*1000+400};rec={frames:[],t0:performance.now()};startMR(ex.id);
+  const btn=$('#act',card);btn.textContent='Ferma';btn.classList.add('stop');$('#mbpm',card).disabled=true;$('#msy',card).disabled=true;
+  const spans=card.querySelectorAll('#msyl span');let cur=-2;
+  tick=now=>{if(metro!==R)return;const k=Math.floor((now-p0)/(bt*1000));
+    if(k<cnt){$('.timer',card).textContent=k<0?'Pronti…':`Attacco fra ${cnt-k}`}else $('.timer',card).textContent=`${bpm} bpm · colpo ${Math.min(N,k-cnt+1)} di ${N}`;
+    if(k!==cur){cur=k;spans.forEach((s,i)=>s.className=i===k-cnt?'on':i<k-cnt?'past':'')}
+    if(now>R.end)metroEnd(card,ex,false)};
+}
+function metroOnsets(fr,bt){
+  const on=[],ref=bt*1000*0.45;
+  for(let i=3;i<fr.length-3;i++){const f=fr[i];if(!f.act)continue;const mn=Math.min(fr[i-1].db,fr[i-2].db,fr[i-3].db);
+    if(f.db-mn>=6&&(fr[i+1].f0>0||fr[i+2].f0>0||fr[i+3].f0>0||f.f0>0)&&(!on.length||f.t-on[on.length-1]>ref))on.push(f.t)}
+  return on;
+}
+function metroEnd(card,ex,stopped){
+  const R=metro;if(!R)return;metro=null;tick=null;const fr=rec?rec.frames:[];rec=null;stopMR();
+  const btn=$('#act',card);btn.textContent='Ancora';btn.classList.remove('stop');$('#mbpm',card).disabled=false;$('#msy',card).disabled=false;$('.timer',card).textContent='';
+  card.querySelectorAll('#msyl span').forEach(s=>s.className='');
+  const on=metroOnsets(fr,R.bt).filter(t=>t>R.beats[0]-R.bt*500&&t<R.beats[R.beats.length-1]+R.bt*500);
+  if(on.length<4){$('.res',card).innerHTML='<p class="err">Non ho sentito le sillabe. Dopo i 4 colpi di attacco di\' una sillaba a ogni colpo, staccata e chiara.</p>';return}
+  const d=on.map(t=>{const k=Math.round((t-R.beats[0])/(R.bt*1000));return k>=0&&k<R.beats.length?{k,d:t-R.beats[k]}:null}).filter(Boolean);
+  const med=pct(d.map(x=>x.d),0.5),tol=Math.min(90,R.bt*1000*0.25),used=new Set();let hits=0;const dev=[];
+  for(const x of d){if(used.has(x.k))continue;const e=x.d-med;if(Math.abs(e)<=tol){used.add(x.k);hits++;dev.push(e)}}
+  const extra=on.length-hits,sd=dev.length>1?std(dev):0,sc=Math.round(hits/R.beats.length*100);
+  if(sc>=85&&R.bpm>(+S.mbest||0)){S.mbest=R.bpm;save()}
+  renderRes(card,ex,[
+    M('Colpi a tempo',`${hits} su ${R.beats.length}${extra>2?` · ${extra} sillabe fuori tempo`:''}`,sc,'Alcune sillabe scappano dal colpo: ascolta il click e fai coincidere l\'inizio della sillaba, non la fine.','Sempre sul colpo.'),
+    dev.length>3?M('Regolarità',`${Math.round(sd)} ms di oscillazione`,band(sd,0,25,1.2),'Il ritmo ondeggia: muovi leggermente la testa o il piede a tempo, il corpo aiuta la voce.','Ritmo regolare come un orologio.'):null],
+    `<p class="note">In media arrivi ${Math.abs(med)<25?'esattamente sul colpo':Math.round(Math.abs(med))+' ms '+(med>0?'dopo il colpo':'prima del colpo')}${Math.abs(med)>=25?' (con cuffie Bluetooth un ritardo è normale)':''}. ${sc>=85?`Ottimo: prova a ${R.bpm+20} battiti al minuto.`:sc<60&&R.bpm>80?`Prova più lento, a ${R.bpm-20}.`:''}</p>`);
+}
+
+/* intervista finta */
+const IQ_FIRST='Benvenuto in trasmissione! Presentati ai nostri ascoltatori: come ti chiami e di cosa ti occupi?';
+const IQ_LAST='Siamo in chiusura: lascia un saluto e un consiglio ai nostri ascoltatori.';
+const IQ=['Qual è il posto della tua città che consiglieresti a chi la visita per la prima volta?','Raccontaci un ricordo d\'infanzia legato alla musica.','Se avessi un programma radio tutto tuo, di cosa parleresti?','Qual è il consiglio migliore che hai mai ricevuto?','Cosa ti ha fatto ridere questa settimana?','Qual è il tuo piatto preferito, e come lo prepari?','Raccontaci un viaggio che ti è rimasto nel cuore.','Che canzone dedichi a chi ci ascolta, e perché?','Qual è una cosa che hai imparato da poco?','Com\'è la tua giornata tipo?','C\'è un libro o un film che ti ha cambiato il modo di vedere le cose?','Se potessi intervistare chiunque, chi sceglieresti?'];
+let ivw=null;
+async function ivRun(card,ex){
+  if(ivw){ivNext(card,ex,true);return}
+  if(!await initMic())return;stopAll();ttsStop();$('.res',card).innerHTML='';
+  const mid=IQ.slice().sort(()=>Math.random()-0.5).slice(0,2),qs=[IQ_FIRST,...mid,IQ_LAST];
+  const I=ivw={qs,i:-1,fr:[],off:0,ans:[],txt:[]};
+  const btn=$('#act',card);btn.textContent='Prossima domanda';$('#ivstop',card).hidden=false;startMR(ex.id);
+  ivAsk(card,ex);
+}
+function ivAsk(card,ex){
+  const I=ivw;if(!I)return;I.i++;if(I.i>=I.qs.length){ivEnd(card,ex);return}
+  const q=I.qs[I.i];$('#ivq',card).textContent=q;$('#ivn',card).textContent=`Domanda ${I.i+1} di ${I.qs.length}`;$('.timer',card).textContent='Il conduttore parla…';
+  I.phase='ask';tick=null;rec=null;
+  const go=()=>{if(ivw!==I||I.phase!=='ask')return;I.phase='ans';muteUntil=0;try{tone(81,0.1,0,false,0.12)}catch(e){}rec={frames:[],t0:performance.now()};if(SR&&$('#ivasr',card)?.checked)startReco();
+    const R=I,t0=performance.now();let spoke=0,last=t0,lt=t0;
+    tick=now=>{if(ivw!==R||R.phase!=='ans')return;const dt=now-lt;lt=now;if(live.act){spoke+=dt;last=now}
+      const el=(now-t0)/1000;$('.timer',card).textContent=spoke<300?'Rispondi pure…':`In onda · ${Math.floor(el)} s`;
+      if((spoke>4000&&now-last>2600)||el>45||(spoke<300&&el>12))ivNext(card,ex,false)}};
+  if(TTS){const u=new SpeechSynthesisUtterance(q);u.lang='it-IT';if(itVoice)u.voice=itVoice;u.rate=1.02;let ok=false;const fin=()=>{if(ok)return;ok=true;go()};u.onend=fin;u.onerror=fin;muteUntil=performance.now()+60000;TTS.cancel();TTS.speak(u);setTimeout(fin,sylls(q)/4*1000+4000)}
+  else setTimeout(go,Math.max(2500,sylls(q)/5*1000));
+}
+async function ivNext(card,ex,manual){
+  const I=ivw;if(!I)return;
+  if(I.phase==='ask'){if(TTS)TTS.cancel();return}
+  I.phase='wait';tick=null;const fr=rec?rec.frames:[];rec=null;
+  const t=recoOn||reco?await stopReco():null;reco=null;if(t)I.txt.push(t);
+  const vs=voicedSpan(fr);if(vs&&vs.length>5){const base=vs[0].t;I.fr.push(...vs.map(f=>Object.assign({},f,{t:f.t-base+I.off})));I.off+=vs[vs.length-1].t-base+800;I.ans.push((vs[vs.length-1].t-base)/1000)}else I.ans.push(0);
+  if(ivw===I)ivAsk(card,ex);
+}
+async function ivEnd(card,ex){
+  const I=ivw;if(!I)return;ivw=null;tick=null;rec=null;stopMR();if(TTS)TTS.cancel();muteUntil=0;if(reco){await stopReco();reco=null}
+  const btn=$('#act',card);btn.textContent='Nuova intervista';$('#ivstop',card).hidden=true;$('.timer',card).textContent='';$('#ivq',card).textContent='Intervista finita. Ecco come è andata.';$('#ivn',card).textContent='';
+  const fr=I.fr,st=speech(fr),said=I.ans.filter(a=>a>1.5);
+  if(!st||!said.length){$('.res',card).innerHTML='<p class="err">Non ho sentito risposte. Rispondi a voce alta dopo il segnale.</p>';return}
+  const sec=fr.length?(fr[fr.length-1].t-fr[0].t)/1000:0,ems=ehms(fr),epm=ems.length/Math.max(0.5,sec/60),rate=sylEst(fr)/Math.max(1,st.speak),avg=mean(said);
+  let fill=null;if(I.txt.length){const w=I.txt.join(' ').toLowerCase().replace(/[^a-zàèéìòù' ]/g,' ').split(/\s+/).filter(Boolean);const c={};w.forEach(x=>{if(FILLERS.includes(x))c[x]=(c[x]||0)+1});fill=Object.entries(c).sort((a,b)=>b[1]-a[1])}
+  const fn=fill?fill.reduce((s,x)=>s+x[1],0):0;
+  renderRes(card,ex,[
+    M('Risposte',`${said.length} su ${I.qs.length} · ${fmt(avg)} s in media`,Math.round(said.length/I.qs.length*100*0.4+band(avg,12,35,8)*0.6),avg<12?'Risposte troppo brevi: in radio aggiungi sempre un dettaglio o un piccolo racconto.':avg>35?'Risposte lunghe: in radio dopo mezzo minuto il conduttore ti interrompe. Vai al punto.':'Rispondi a tutte le domande.','Risposte della lunghezza giusta, come in radio.'),
+    M('Esitazioni',`${ems.length} "ehm" (${fmt(epm)} al minuto)`,band(epm,0,2,18),'Quando cerchi le parole, fai una breve pausa invece di "ehm": suona più sicuro.','Parli senza esitare.'),
+    fill?M('Parole riempitive',fn?fill.map(([w,n])=>`${w} ×${n}`).join(', '):'nessuna',band(fn/Math.max(0.5,sec/60),0,2,15),'Accorgiti dell\'intercalare che ripeti di più e sostituiscilo con una pausa.','Linguaggio pulito.'):null,
+    M('Ritmo (stima)',`circa ${fmt(rate)} sillabe al secondo`,band(rate,4.3,6.3,30),rate>6.3?'Rallenta: l\'emozione dell\'intervista fa correre.':'Dai più energia: sei in onda!','Ritmo naturale.'),
+    st.voiced>15?M('Espressività',`${fmt(st.pv)} semitoni di variazione`,band(st.pv,2,5,35),'Racconta con più colore: sottolinea le parole importanti.','Voce viva e coinvolgente.'):null],
+    `<p class="note">Domande: ${I.qs.map((q,i)=>`${i+1}. ${esc(q)} <i>(${I.ans[i]?fmt(I.ans[i])+' s':'nessuna risposta'})</i>`).join(' ')}</p>`);
+}
+
+/* voce stanca? */
+let fat=null;
+function fatHist(){return(S.fat||[]).filter(x=>dayKey(x.d)!==dayKey(Date.now())).slice(-10)}
+async function fatRun(card,ex){
+  if(fat){fat=null;tick=null;rec=null;$('#act',card).textContent='Inizia il controllo';$('#act',card).classList.remove('stop');$('#fstep',card).textContent='';return}
+  if(!await initMic())return;stopAll();ttsStop();$('.res',card).innerHTML='';
+  const F=fat={ph:0,a:[],b:[]};const btn=$('#act',card);btn.textContent='Ferma';btn.classList.add('stop');
+  const step=$('#fstep',card);step.textContent='1 di 2 · Tieni una "aaa" comoda, a volume normale, per 5 secondi';
+  let sv=null,t0=performance.now(),lastAct=0,spoke=0,lt=t0;
+  tick=now=>{if(fat!==F)return;
+    if(F.ph===0){if(live.act&&live.f0>0){if(sv==null)sv=now;F.a.push({t:now,f0:live.f0,db:live.db})}
+      $('.timer',card).textContent=sv==null?'Quando vuoi':fmt(Math.max(0,5-(now-sv)/1000))+' s';
+      if(sv!=null&&now-sv>5000){F.ph=1;step.textContent='2 di 2 · Ora conta da uno a dieci, con la tua voce di tutti i giorni';rec={frames:[],t0:now};lt=now;t0=now;lastAct=0;spoke=0}
+      else if(now-t0>15000){fatEnd(card,ex,true)}return}
+    const dt=now-lt;lt=now;if(live.act){spoke+=dt;lastAct=now}$('.timer',card).textContent=spoke<200?'Conta…':'Ascolto…';
+    if((spoke>2500&&now-lastAct>1800)||now-t0>15000)fatEnd(card,ex,false)};
+}
+function fatEnd(card,ex,fail){
+  const F=fat;if(!F)return;fat=null;tick=null;const fr=rec?rec.frames:[];rec=null;
+  const btn=$('#act',card);btn.textContent='Rifai il controllo';btn.classList.remove('stop');$('#fstep',card).textContent='';$('.timer',card).textContent='';
+  const a=F.a.slice(Math.floor(F.a.length*0.12));const st=speech(fr);
+  if(fail||a.length<20||!st){$('.res',card).innerHTML='<p class="err">Non ho sentito abbastanza. Tieni la "aaa" per 5 secondi e poi conta da uno a dieci.</p>';return}
+  const m=a.map(x=>midiOf(x.f0)),n=m.length,xs=m.map((_,i)=>i),mx=mean(xs),my=mean(m),sl=xs.reduce((s,x,i)=>s+(x-mx)*(m[i]-my),0)/Math.max(1,xs.reduce((s,x)=>s+(x-mx)**2,0));
+  const stab=std(m.map((y,i)=>y-(my+sl*(i-mx))))*100,shim=std(a.map(x=>x.db)),med=st.med,ldb=pct(fr.filter(f=>f.act).map(f=>f.db),0.7);
+  const cur={d:Date.now(),stab:Math.round(stab),shim:+shim.toFixed(1),med:+med.toFixed(2),db:Math.round(ldb)};
+  const H=fatHist();let level=0;const why=[];
+  if(H.length){const bs=mean(H.map(x=>x.stab)),bh=mean(H.map(x=>x.shim)),bm=mean(H.map(x=>x.med)),bd=mean(H.map(x=>x.db));
+    if(cur.stab>bs*1.4&&cur.stab-bs>6){level++;why.push(`la nota tenuta trema di più del solito (${cur.stab} cent contro ${Math.round(bs)})`)}
+    if(cur.shim>bh*1.4&&cur.shim-bh>0.8){level++;why.push(`il volume della "aaa" è meno fermo (${fmt(cur.shim)} dB contro ${fmt(bh)})`)}
+    if(Math.abs(cur.med-bm)>1.5){level++;why.push(cur.med<bm?`parli ${fmt(bm-cur.med)} semitoni più in basso del solito`:`parli ${fmt(cur.med-bm)} semitoni più in alto del solito, segno di tensione`)}
+    if(bd-cur.db>5){level+=0.5;why.push('la voce esce più debole del solito')}}
+  else{if(cur.stab>40){level++;why.push(`la nota tenuta trema parecchio (${cur.stab} cent)`)}if(cur.shim>3){level++;why.push('il volume della "aaa" non è fermo')}}
+  S.fat=(S.fat||[]).filter(x=>dayKey(x.d)!==dayKey(Date.now())).concat(cur).slice(-60);save();
+  const lv=level>=2?2:level>=1?1:0,L=[['Voce fresca','Puoi allenarti normalmente: oggi va bene anche il lavoro sugli acuti e le letture lunghe.','#5fd8cb'],['Un po\' stanca','Allenati leggero: riscaldamento guidato, 10 minuti al massimo, niente acuti forzati né volume alto. Bevi acqua a piccoli sorsi.','#ffb4a8'],['Stanca','Oggi meglio il riposo vocale: parla poco e a volume basso, niente canto, bevi acqua e non bisbigliare (affatica anche quello). Se la raucedine dura più di due settimane, senti un medico.','#ff4545']][lv];
+  const sc=[100,65,35][lv];
+  $('.res',card).innerHTML=`<div class="score"><b style="color:${L[2]}">${L[0]}</b><span>${H.length?`confronto con ${H.length} ${H.length===1?'controllo':'controlli'} precedenti`:'primo controllo: da domani lo confronto con oggi'}</span></div>
+  <p>${esc(L[1])}</p>${why.length?`<p class="note">Perché: ${why.map(esc).join('; ')}.</p>`:'<p class="note">Nessun segno di stanchezza rispetto al solito.</p>'}
+  <div class="kpis"><div><span>Nota tenuta</span><b style="font-size:20px">${cur.stab} cent</b></div><div><span>Volume fermo</span><b style="font-size:20px">${fmt(cur.shim)} dB</b></div><div><span>Voce parlata</span><b style="font-size:20px">${noteName(Math.round(cur.med))}</b></div></div>
+  <p class="note">È una stima per allenarti con giudizio, non una visita: se la voce ti fa male o resta rauca a lungo, parlane con un medico o un logopedista.</p>`;
+  coachLast=`${L[0]}. ${L[1]}`;if(S.coach!==false)setTimeout(()=>coachSay(coachLast),400);
+}
+
 /* corso */
 let WM=null,instEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(pane==='corso')renderCorso()});
@@ -2828,7 +3021,7 @@ function dailyPlan(){
   if(S.plan&&S.plan.day===tk&&S.plan.items.every(it=>get(it.id)))return S.plan.items;
   const items=[],has=id=>items.some(x=>x.id===id),L=curLevel();
   const unlocked=id=>{const li=LEVELS.findIndex(l=>l.ids.includes(id));return li<0||li<=L};
-  const skip=e=>!e||e.custom||['dict','tuner','range','breath','file','names','vdub','karaoke','duel','podcast','room','game'].includes(e.k);
+  const skip=e=>!e||e.custom||['dict','tuner','range','breath','file','names','vdub','karaoke','duel','podcast','room','game','breathe','fatigue','interview'].includes(e.k);
   const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*31+d.getDate();
   const lastDone=id=>{let t=0;for(const h of S.hist)if(h.id===id)t=h.d;return t};
   items.push({id:'r-fiato',why:'Per cominciare: il fiato regge tutto il resto.'});
@@ -2863,6 +3056,7 @@ function goalHTML(){
   return`<div class="goalbox"><div class="gh"><div><small>Obiettivo del giorno · circa 10 minuti</small><h2 style="margin:4px 0 0;font-size:clamp(22px,5vw,28px)">${ok?'Obiettivo raggiunto!':`${n} di ${items.length} fatti`}</h2></div><div class="streak"><b>${st}</b><small>${st===1?'giorno':'giorni'} di fila${bs>st?`<br>record ${bs}`:''}</small></div></div>
   <div class="bar thick"><div style="width:${n/items.length*100}%"></div></div>
   ${ok?'<p class="goalok">Ottimo lavoro. Domani trovi un piano nuovo, costruito sui tuoi punti deboli.</p>':''}
+  ${(S.fat||[]).some(x=>dayKey(x.d)===tk)?'':'<p class="note" style="margin:8px 0">Prima di iniziare: <button class="sec" data-go="radio:r-stanca" style="min-height:36px">Come sta la voce oggi?</button></p>'}
   <div class="plan">${items.map(it=>{const e=all.find(x=>x.id===it.id),d=td.has(it.id);return`<button data-go="${e.p}:${e.id}"><span>${esc(e.t)}<br><small>${esc(it.why)}</small></span><b class="${d?'up':''}">${d?'Fatto':'Vai'}</b></button>`}).join('')}</div></div>`;
 }
 const AREAS=[['dizione','Dizione','#5fd8cb'],['radio','Radio','#ff4545'],['doppiaggio','Doppiaggio','#ffb4a8'],['audiolibri','Audiolibri','#c79bff'],['canto','Canto','var(--ink)']];
@@ -3012,6 +3206,10 @@ document.addEventListener('click',e=>{
     else if(ex.k==='vocal')vozRun(card,ex);
     else if(ex.k==='room')roomRun(card);
     else if(ex.k==='game')gameRun(card,ex);
+    else if(ex.k==='breathe')brzRun(card);
+    else if(ex.k==='metro')metroRun(card,ex);
+    else if(ex.k==='interview')ivRun(card,ex);
+    else if(ex.k==='fatigue')fatRun(card,ex);
     else if(ex.k==='duel')duelRun(card,ex);
     else if(ex.k==='harmony')harmRun(card,ex,'sing');
     else if(ex.k==='karaoke')karRun(card,ex,false);
@@ -3026,6 +3224,7 @@ document.addEventListener('click',e=>{
   if(b.id==='newt'){if(!impro)newTopic(card);return}
   if(b.id==='klisten'){karRun(card,ex,true);return}
   if(b.id==='pjing'){podJingle(card);return}
+  if(b.id==='ivstop'){ivEnd(card,ex);return}
   if(b.id==='tsnew'){if(!tspot){S.tsi=(+S.tsi||0)+1;save();tsView(card);$('.res',card).innerHTML=''}return}
   if(b.id==='plisten'){if(pod)return;const m=music(S.pmus,[outCtx().destination]);m.set(0.45,0.1);b.disabled=true;setTimeout(()=>{m.stop();b.disabled=false},7000);return}
   if(b.id==='pdl'){const f=podFile();if(f)dlBlob(f,f.name);else b.textContent='Un attimo, riprova';return}
@@ -3063,6 +3262,8 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.id==='pmus'){S.pmus=t.value;save()}
   else if(t.id==='tsd'){S.tsd=+t.value;save();const c=t.closest('.card');if(c&&!tspot){tsView(c);$('.res',c).innerHTML=''}}
   else if(t.id==='vozp'){S.vozp=+t.value;save()}
+  else if(t.id==='brk'||t.id==='brmin'){S[t.id]=t.id==='brk'?t.value:+t.value;save();const c=t.closest('.card');if(c&&!brz)brzView(c)}
+  else if(t.id==='msy'||t.id==='mbpm'){S[t.id]=t.id==='msy'?t.value:+t.value;save();const c=t.closest('.card');if(c&&!metro)metroView(c)}
   else if(t.id==='vozd'){S.vozd=t.value;save()}
   else if(t.id==='pbed'){S.pbed=t.checked;save();if(pod){pod.bed=t.checked;if(!t.checked&&pod.phase==='parla')pod.mu.set(0,0.5)}}
   else if(t.id==='hmel'){S.hmel=t.value;save()}
