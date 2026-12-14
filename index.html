@@ -120,6 +120,30 @@ textarea:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
 label.lab{display:block;margin:0 0 6px;color:var(--mute);font-size:14px}
 #vch{width:100%;max-width:440px;display:block;margin:0 auto 6px}
 #vf{text-align:center;margin:0 0 12px;min-height:1.5em}
+.text .gw{border-radius:4px;transition:color .15s,background-color .15s}
+.text .gw.past{color:var(--mute)}
+.text .gw.now{background:var(--red);color:#fff;box-shadow:0 0 0 3px var(--red)}
+select{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 8px}
+.goalbox{background:var(--panel2);border-radius:16px;padding:14px 16px;margin-bottom:22px}
+.goalbox .plan button{background:var(--panel)}
+.goalbox .bar{background:var(--panel)}
+.gh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.gh small{color:var(--mute)}
+.streak{text-align:right;flex:none}
+.streak b{display:block;font:800 34px/1 Archivo,sans-serif;color:var(--red)}
+.goalok{color:var(--ok);margin:8px 0 0}
+.dchips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.dchips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-size:14px}
+.dchips button.cur{background:var(--cy);border-color:var(--cy);color:#10201e;font-weight:600}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.dw{font:800 24px/1.2 Archivo,sans-serif}
+.dw .op{color:var(--red)}.dw .cl{color:var(--cy)}.dw .son{text-decoration:underline wavy var(--cy);text-underline-offset:4px}
+.drow small{color:var(--mute)}
+.dnotes{font-size:14px;color:var(--mute);margin-top:2px}
+.dres{font-size:14px;margin-top:4px}
+.dres:empty{display:none}
+input[type=search]{width:100%;font:18px/1.4 Inter,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+@media(prefers-reduced-motion:reduce){.text .gw{transition:none}}
 @media(max-width:420px){.reads{grid-template-columns:1fr 1fr}.reads div:first-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.needle{transition:none}}
 </style>
@@ -172,7 +196,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=(v,d=1)=>v.toFixed(d).replace('.',',');
 
 /* ---------- dati salvati ---------- */
-const S=(()=>{const d={hist:[],range:null,base:null,voice:null,custom:[],warm:[],vow:null};try{return Object.assign(d,JSON.parse(localStorage.getItem('voceInOnda')||'{}'))}catch(e){return d}})();
+const S=(()=>{const d={hist:[],range:null,base:null,voice:null,custom:[],warm:[],vow:null,plan:null,gob:true,gsp:1,msp:1,mguide:false};try{return Object.assign(d,JSON.parse(localStorage.getItem('voceInOnda')||'{}'))}catch(e){return d}})();
 const save=()=>{try{localStorage.setItem('voceInOnda',JSON.stringify(S))}catch(e){}};
 const range=()=>S.range||(S.voice==='f'?{lo:55,hi:72}:{lo:45,hi:62});
 
@@ -182,6 +206,7 @@ dizione:[
  {id:'d-e',t:'E aperta e chiusa',k:'read',info:'La è aperta si dice con la bocca aperta in verticale (bène, vènto); la é chiusa con un leggero sorriso (pésca come sport, vénti come numero). Gli accenti nel testo ti guidano.',text:'Bène! La pèsca è matura, ma stasera vado a pésca. Il tèmpo è bèllo e le stélle sono tante: ne conto vénti, e tira un vènto leggèro.',rate:[4.5,6]},
  {id:'d-o',t:'O aperta e chiusa',k:'read',info:'La ò aperta (bòtte come percosse, ròsa, òrto) arrotonda le labbra lasciando spazio in bocca; la ó chiusa (bótte come barile, sóle) stringe le labbra in avanti.',text:'Nella bótte c\'è il vino, ma lui ha preso le bòtte. Il cuòco còglie una ròsa nell\'òrto e la mette al sóle.',rate:[4.5,6]},
  {id:'d-vow',t:'Controllo è/é e ò/ó',k:'vowel',info:'Il telefono analizza il timbro della vocale e ti dice se l\'hai detta aperta o chiusa. Prima una calibrazione di pochi secondi con i, a, u, poi 10 vocali da tenere per 2 secondi. È una stima: funziona meglio in silenzio, con il telefono sempre alla stessa distanza.'},
+ {id:'d-dict',t:'Dizionario di pronuncia',k:'dict',info:'Cerca una parola e guarda come si dice in dizione: e e o aperte o chiuse, s e z sorde o sonore. È la pronuncia standard usata in radio e teatro: nel parlato di molte regioni si sente diversamente. Con "Prova" ti ascolto mentre la dici.'},
  {id:'d-dop',t:'Consonanti doppie',k:'read',info:'Le doppie durano di più: chiudi la consonante, tieni un istante, poi rilascia. All\'inizio esagera, poi rendi naturale.',text:'Il caro amico spinge il carro. Il nonno ha compiuto il nono giro. Sulla pala c\'è una palla, e il fato ha fatto il resto.',rate:[4.5,6]},
  {id:'d-s',t:'S sorda e sonora',k:'read',info:'Prima di b, d, g, l, m, n, r, v la s è sempre sonora, vibra come una zanzara (sbaglio, svelto). Tra due vocali spesso è sonora (esame, ròsa), con eccezioni sorde come casa, cosa, così, naso.',text:'Che cosa c\'è in casa? Così mi sbaglio: all\'esame sono svelto, ma il naso sente la ròsa.',rate:[4.5,6]},
  {id:'d-z',t:'Z sorda e sonora',k:'read',info:'Z sorda, come "ts": zio, zucchero, tazza. Z sonora, come "dz": zona, zanzara, zaino, zero.',text:'Lo zio mette lo zucchero nella tazza. In zona c\'è una zanzara sul mio zaino, e il punteggio segna zero.',rate:[4.5,6]},
@@ -234,6 +259,11 @@ canto:[
  {id:'c-salto',t:'Salto d\'ottava',k:'scale',pat:[0,12,0,12,0],info:'Salta dalla nota grave alla stessa nota un\'ottava sopra, senza scivolare. Alleggerisci la voce in alto, non spingere.'},
  {id:'c-crom',t:'Cromatica',k:'scale',pat:[0,1,2,3,4,3,2,1,0],info:'Note vicinissime, a mezzo tono di distanza: l\'esercizio più difficile per la precisione. Muoviti a piccoli passi.'},
  {id:'c-eco',t:'Ripeti la melodia',k:'scale',rand:true,pat:[0,2,4,2,0],info:'Ascolta una melodia di 5 note e ripetila a memoria. Le note si scoprono mentre le prendi. Premi "Nuova melodia" per cambiarla.'},
+ {id:'c-mel-scala',t:'Scala a tempo',k:'melody',info:'Le note scorrono nel grafico in alto come barre: canta ogni nota quando la sua barra passa sulla linea bianca, e tienila fino alla fine della barra. La tua voce è la linea azzurra. Prima premi Ascolta.'},
+ {id:'c-mel-brilla',t:'Melodia: Brilla brilla',k:'melody',info:'La melodia popolare della ninna nanna "Ah, vous dirai-je, maman". Cantala con i nomi delle note che vedi sulle barre, oppure su "la".'},
+ {id:'c-mel-fra',t:'Melodia: Fra Martino',k:'melody',info:'Il canone tradizionale, con le parole sulle barre. Attenzione al "din don dan": la nota di mezzo scende in basso.'},
+ {id:'c-mel-gioia',t:'Melodia: Inno alla gioia',k:'melody',info:'Il tema di Beethoven: note vicine, ideale per la precisione. Attenzione al ritmo puntato alla fine di ogni frase.'},
+ {id:'c-mel-auguri',t:'Melodia: Tanti auguri',k:'melody',info:'Sembra facile, ma ha un salto d\'ottava nella terza frase. Prepara la nota acuta e non spingere.'},
  {id:'c-sust',t:'Nota tenuta',k:'sustain',info:'Prendi fiato e tieni una nota comoda su "aaa" il più a lungo possibile, senza calare. Si ferma da solo quando smetti.'},
  {id:'c-messa',t:'Messa di voce',k:'messa',info:'Su una nota comoda e una "aaa", parti piano, cresci fino al forte e torna piano, in 8–10 secondi, senza cambiare nota. È l\'esercizio classico per il controllo del fiato.'},
  {id:'c-range',t:'Estensione',k:'range',info:'Canta dalla nota più grave che riesci fino alla più acuta, poi premi Salva. Usiamo la tua estensione per scegliere le note degli esercizi.'}
@@ -253,11 +283,11 @@ const PASS=70;
 const LEVELS=[
  {n:'Primi passi',ids:['r-nat','r-fiato','d-voc','c-note','c-voc']},
  {n:'Le vocali',ids:['d-e','d-o','d-eo','d-vow','r-mmm','c-scale']},
- {n:'Le consonanti',ids:['d-dop','d-s','d-z','d-gn','d-r','c-int']},
- {n:'Ritmo e accenti',ids:['d-acc','d-rad','d-gru','d-tap','r-sir','c-terze']},
- {n:'In onda',ids:['r-ape','r-news','r-meteo','r-traffico','c-arp','c-sust']},
- {n:'Il conduttore',ids:['r-ospite','r-tel','r-lancio','r-spot','d-sc1','c-ott','c-messa']},
- {n:'Speaker professionista',ids:['r-cronaca','r-racconto','r-podcast','r-notte','r-chiusura','d-sc7','c-crom','c-eco']}];
+ {n:'Le consonanti',ids:['d-dop','d-s','d-z','d-gn','d-r','c-int','c-mel-scala']},
+ {n:'Ritmo e accenti',ids:['d-acc','d-rad','d-gru','d-tap','r-sir','c-terze','c-mel-brilla']},
+ {n:'In onda',ids:['r-ape','r-news','r-meteo','r-traffico','c-arp','c-sust','c-mel-fra']},
+ {n:'Il conduttore',ids:['r-ospite','r-tel','r-lancio','r-spot','d-sc1','c-ott','c-messa','c-mel-gioia']},
+ {n:'Speaker professionista',ids:['r-cronaca','r-racconto','r-podcast','r-notte','r-chiusura','d-sc7','c-crom','c-eco','c-mel-auguri']}];
 const best=id=>{let b=null;for(const h of S.hist)if(h.id===id&&(b==null||h.s>b))b=h.s;return b};
 const levelDone=i=>LEVELS[i].ids.every(id=>(best(id)??0)>=PASS);
 const curLevel=()=>{for(let i=0;i<LEVELS.length;i++)if(!levelDone(i))return i;return LEVELS.length};
@@ -369,6 +399,7 @@ const sizeCv=()=>{dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHei
 const cvObs=new ResizeObserver(sizeCv);cvObs.observe(cv);
 let center=57;
 function draw(){
+  if(roll){drawRoll();return}
   g.clearRect(0,0,W,H);
   const vals=trace.filter(v=>v!=null);
   const want=target!=null?target:vals.length?pct(vals.slice(-90),0.5):(range().lo+range().hi)/2;
@@ -476,12 +507,15 @@ function renderRes(card,ex,mets,extra=''){
     ms.map(m=>`<div class="met"><div class="h">${esc(m.name)}<i>${esc(m.val)}</i></div><div class="bar"><div class="${m.score<60?'lo':''}" style="width:${m.score}%"></div></div>${m.tip?`<p class="${m.score>=80?'good':''}">${esc(m.tip)}</p>`:''}</div>`).join('')+extra+
     `<audio id="pb" controls hidden></audio><div class="cmpbox"></div><div class="nextbox"></div>`;
   setPB();
-  const before=curLevel();
+  const before=curLevel(),tk=dayKey(Date.now()),plan=S.plan&&S.plan.day===tk?S.plan.items:null,doneB=new Set(S.hist.filter(x=>dayKey(x.d)===tk).map(x=>x.id)),leftB=plan?plan.filter(it=>!doneB.has(it.id)):[];
   S.hist.push({d:Date.now(),p:ex.p,id:ex.id,n:ex.t,s:sc,m:Object.fromEntries(ms.map(m=>[m.name,m.score]))});if(S.hist.length>800)S.hist.shift();save();
   const after=curLevel();let nx='';
   if(after>before)nx+=`<div class="lvup"><b>Livello completato!</b> ${after<LEVELS.length?'Si sblocca il livello '+(after+1)+': '+esc(LEVELS[after].n)+'.':'Hai finito tutto il corso: ora sei pronto per andare in onda.'}</div>`;
+  const leftA=leftB.filter(it=>it.id!==ex.id);let pn=null;
+  if(plan&&leftB.length&&!leftA.length)nx+=`<div class="lvup"><b>Obiettivo del giorno raggiunto!</b> Serie: ${streak()} ${streak()===1?'giorno':'giorni'} di fila. Torna domani per allungarla.</div>`;
+  else if(leftA.length){pn=allEx().find(x=>x.id===leftA[0].id);if(pn)nx+=`<div class="plan"><button data-go="${pn.p}:${pn.id}"><span>Obiettivo di oggi: ne mancano ${leftA.length}<br><small>${esc(pn.t)} · ${AREA_N[pn.p]}</small></span><b>Vai</b></button></div>`}
   const ne=nextCourseEx(ex.id);
-  if(ne)nx+=`<div class="plan"><button data-go="${ne.p}:${ne.id}"><span>Prossimo esercizio del corso<br><small>${esc(ne.t)} · ${AREA_N[ne.p]}</small></span><b>Vai</b></button></div>`;
+  if(ne&&(!pn||pn.id!==ne.id))nx+=`<div class="plan"><button data-go="${ne.p}:${ne.id}"><span>Prossimo esercizio del corso<br><small>${esc(ne.t)} · ${AREA_N[ne.p]}</small></span><b>Vai</b></button></div>`;
   $('.nextbox',card).innerHTML=nx;
   pend={ex:ex.id,n:ex.t,s:sc,d:Date.now(),card};trySave();
 }
@@ -542,19 +576,20 @@ function resSiren(card,ex,fr){
 
 /* ---------- toni di riferimento ---------- */
 function outCtx(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running')ctx.resume();return ctx}
-function tone(m,dur,when=0){
+function tone(m,dur,when=0,mute=true,vol=0.3){
   outCtx();
   const t=ctx.currentTime+when,o=ctx.createOscillator(),gn=ctx.createGain();
   o.type='triangle';o.frequency.value=freqOf(m);
-  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(0.3,t+0.03);gn.gain.setValueAtTime(0.3,t+dur-0.08);gn.gain.linearRampToValueAtTime(0,t+dur);
+  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+0.03);gn.gain.setValueAtTime(vol,Math.max(t+0.03,t+dur-0.08));gn.gain.linearRampToValueAtTime(0,t+dur);
   o.connect(gn).connect(ctx.destination);o.start(t);o.stop(t+dur+0.05);
-  muteUntil=Math.max(muteUntil,performance.now()+(when+dur)*1000+150);
+  if(mute)muteUntil=Math.max(muteUntil,performance.now()+(when+dur)*1000+150);
+  return o;
 }
 const setNeedle=(card,c)=>{const n=$('.needle',card);if(n)n.style.left=c==null?'50%':clamp(50+c,2,98)+'%'};
 const gauge='<div class="gauge"><div class="needle"></div></div><div class="gl"><span>calante −50</span><span>0</span><span>+50 crescente</span></div>';
 
 /* ---------- schede esercizio ---------- */
-function stopAll(){tick=null;target=null;wantF=false;if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
+function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});roll=null}if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
 
 function renderCard(p){
   const list=exList(p),card=$(`#p-${p} .card`);
@@ -565,8 +600,12 @@ function renderCard(p){
   const ex=list.find(e=>e.id===sel[p]);
   let h=`<h2>${esc(ex.t)}</h2><p class="info">${esc(ex.info)}</p>`;
   if(ex.k==='read'){
-    h+=`<p class="text">${esc(ex.text)}</p><p class="goal">Obiettivo ritmo: ${fmt(ex.rate[0])}–${fmt(ex.rate[1])} sillabe al secondo.</p><div class="row"><button class="go" id="act">Registra</button><span class="timer"></span>${SR&&ex.asr!==false?'<label class="chk"><input type="checkbox" id="asr" checked> Controllo parole</label>':''}</div>`;
+    h+=`<p class="text">${esc(ex.text)}</p><p class="goal">Obiettivo ritmo: ${fmt(ex.rate[0])}–${fmt(ex.rate[1])} sillabe al secondo.</p><div class="row" style="margin:-6px 0 8px"><label class="chk"><input type="checkbox" id="gob"${S.gob!==false?' checked':''}> Gobbo che scorre</label><label class="chk">Velocità <select id="gsp">${[[0.85,'lenta'],[1,'giusta'],[1.15,'veloce']].map(([v,n])=>`<option value="${v}"${(+S.gsp||1)===v?' selected':''}>${n}</option>`).join('')}</select></label></div><div class="row"><button class="go" id="act">Registra</button><span class="timer"></span>${SR&&ex.asr!==false?'<label class="chk"><input type="checkbox" id="asr" checked> Controllo parole</label>':''}</div>`;
     if(ex.custom)h+=`<div class="row" style="margin-top:10px"><button class="sec" id="cedit">Modifica</button><button class="sec" id="cdel">Elimina</button><span id="cdc"></span></div>`;
+  }else if(ex.k==='melody'){
+    h+=`<div class="big" id="ml" style="font-size:clamp(40px,11vw,64px)">–</div>${gauge}<div class="row"><button class="go" id="act">Canta</button><button class="sec" id="listen">Ascolta</button><label class="chk">Tempo <select id="msp"><option value="0.75"${+S.msp===0.75?' selected':''}>lento</option><option value="1"${+S.msp!==0.75?' selected':''}>normale</option></select></label><span class="timer"></span></div><label class="chk"><input type="checkbox" id="mguide"${S.mguide?' checked':''}> Suona la melodia mentre canto (solo con le cuffie: senza, il microfono sente il telefono)</label>`;
+  }else if(ex.k==='dict'){
+    h+=`<input type="search" id="dq" placeholder="Cerca una parola, per esempio pesca" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cerca una parola"><div class="dchips">${DFIL.map(([k,n])=>`<button data-df="${k}" class="${k==='all'?'cur':''}">${n}</button>`).join('')}</div><p class="note" id="dcount" style="margin:4px 0"></p><div id="dl"></div>`;
   }else if(ex.k==='vowel'){
     h+=`<svg id="vch" viewBox="0 0 320 240" role="img" aria-label="Mappa delle vocali"></svg><div class="big" id="vp">–</div><p class="goal" id="vt" style="text-align:center"></p><p id="vf"></p><div class="row"><button class="go" id="act">Registra</button><button class="sec" id="vcal">Rifai la calibrazione</button><span class="timer"></span></div>`;
   }else if(ex.k==='breath'||ex.k==='hum'||ex.k==='siren'||ex.k==='sustain'||ex.k==='messa'){
@@ -594,6 +633,7 @@ function renderCard(p){
   if(ex.k==='ear')card._ear={n:0,ok:0,cur:null};
   if(ex.k==='vowel'){vReset(card);vPrompt(card);drawV(card)}
   if(ex.k==='range')card._rg={lo:null,hi:null};
+  if(ex.k==='dict'){card._df='all';dictRender(card)}
 }
 
 const VT=[['Basso',40,64],['Baritono',45,69],['Tenore',48,72],['Contralto',53,77],['Mezzosoprano',57,81],['Soprano',60,84]];
@@ -605,7 +645,7 @@ async function toggleRec(card,ex){
   if(rec){finishRec(card,ex);return}
   if(!await initMic())return;
   $('.res',card).innerHTML='';
-  if(ex.k==='read'){card.querySelector('.text').textContent=ex.text}
+  if(ex.k==='read'){card.querySelector('.text').textContent=ex.text;card._gob=null;if($('#gob',card)?.checked)gobStart(card,ex)}
   rec={frames:[],t0:performance.now()};startMR(ex.id);
   if(ex.k==='read'&&$('#asr',card)?.checked)startReco();
   btn.textContent='Ferma';btn.classList.add('stop');
@@ -614,6 +654,7 @@ async function toggleRec(card,ex){
     const el=(now-rec.t0)/1000;$('.timer',card).textContent=fmt(el)+' s';
     if(live.act){heardSound=true;lastSound=now}
     if((ex.k==='sustain'||ex.k==='messa')&&live.f0>0){const m=midiOf(live.f0);target=Math.round(m);setNeedle(card,(m-target)*100)}
+    if(card._gob)gobTick(card,now);
     const quiet=ex.k==='read'?3000:1500;
     if(heardSound&&now-lastSound>quiet)finishRec(card,ex);
     if(el>120)finishRec(card,ex);
@@ -622,6 +663,7 @@ async function toggleRec(card,ex){
 async function finishRec(card,ex){
   if(!rec)return;
   const fr=rec.frames;tick=null;rec=null;target=null;stopMR();
+  if(card._gob){card._gob=null;card.querySelector('.text').textContent=ex.text}
   const btn=$('#act',card);btn.textContent=ex.k==='read'?'Registra di nuovo':'Ripeti';btn.classList.remove('stop');
   if(ex.k==='read'){
     $('.res',card).innerHTML='<p class="note">Analizzo…</p>';
@@ -865,6 +907,184 @@ function vDone(card,ex,arr){
   vPrompt(card);
 }
 
+/* gobbo */
+function gobPlan(ex,mult){
+  const ws=ex.text.split(/\s+/).filter(Boolean),rate=(ex.rate[0]+ex.rate[1])/2*mult;let t=0;
+  return ws.map(w=>{const st=t,n=sylls(w);t+=n?n/rate:0.12;
+    if(/[.!?…:;]["»)]*$/.test(w))t+=0.6/mult;else if(/[,–—]["»)]*$/.test(w))t+=0.3/mult;return{w,s:st}});
+}
+function gobStart(card,ex){
+  const el=$('.text',card),pl=gobPlan(ex,+S.gsp||1);
+  el.innerHTML=pl.map(p=>`<span class="gw">${esc(p.w)}</span>`).join(' ');
+  const sp=[...el.querySelectorAll('.gw')];sp[0].className='gw now';
+  card._gob={pl,sp,st:null,i:0,top:sp[0].offsetTop};
+}
+function gobTick(card,now){
+  const G=card._gob;if(!G)return;
+  if(G.st==null){if(live.act)G.st=now;else return}
+  const el=(now-G.st)/1000;let i=G.i;while(i+1<G.pl.length&&G.pl[i+1].s<=el)i++;
+  if(i===G.i)return;
+  for(let k=G.i;k<i;k++)G.sp[k].className='gw past';
+  const sp=G.sp[i];sp.className='gw now';G.i=i;
+  if(sp.offsetTop!==G.top){G.top=sp.offsetTop;const r=sp.getBoundingClientRect();
+    if(r.bottom>innerHeight*0.8||r.top<innerHeight*0.15)sp.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+}
+
+/* melodie con le barre */
+const MEL={
+ 'c-mel-scala':{bpm:76,n:'0:1 2:1 4:1 5:1 7:2 5:1 4:1 2:1 0:2'},
+ 'c-mel-brilla':{bpm:92,n:'0:1 0:1 7:1 7:1 9:1 9:1 7:2 5:1 5:1 4:1 4:1 2:1 2:1 0:2 7:1 7:1 5:1 5:1 4:1 4:1 2:2 7:1 7:1 5:1 5:1 4:1 4:1 2:2 0:1 0:1 7:1 7:1 9:1 9:1 7:2 5:1 5:1 4:1 4:1 2:1 2:1 0:2'},
+ 'c-mel-fra':{bpm:96,n:'0:1 2:1 4:1 0:1 0:1 2:1 4:1 0:1 4:1 5:1 7:2 4:1 5:1 7:2 7:.5 9:.5 7:.5 5:.5 4:1 0:1 7:.5 9:.5 7:.5 5:.5 4:1 0:1 0:1 -5:1 0:2 0:1 -5:1 0:2',
+   l:'Fra Mar ti no cam pa na ro dor mi tu? dor mi tu? Suo na le cam pa ne suo na le cam pa ne din don dan din don dan'},
+ 'c-mel-gioia':{bpm:100,n:'4:1 4:1 5:1 7:1 7:1 5:1 4:1 2:1 0:1 0:1 2:1 4:1 4:1.5 2:.5 2:2 4:1 4:1 5:1 7:1 7:1 5:1 4:1 2:1 0:1 0:1 2:1 4:1 2:1.5 0:.5 0:2'},
+ 'c-mel-auguri':{bpm:100,n:'-5:.75 -5:.25 -3:1 -5:1 0:1 -1:2 -5:.75 -5:.25 -3:1 -5:1 2:1 0:2 -5:.75 -5:.25 7:1 4:1 0:1 -1:1 -3:2 5:.75 5:.25 4:1 0:1 2:1 0:2'}
+};
+let roll=null;
+const melOf=ex=>MEL[ex.id].n.split(' ').map(x=>{const[d,b]=x.split(':');return{d:+d,b:+b}});
+function melRoot(ex){const ns=melOf(ex),lo=Math.min(...ns.map(n=>n.d)),hi=Math.max(...ns.map(n=>n.d)),r=range();
+  return Math.round(clamp((r.lo+r.hi)/2-(lo+hi)/2,r.lo-lo,Math.max(r.lo-lo,r.hi-hi)))}
+const foldC=(f,m)=>{let c=(midiOf(f)-m)*100;return c-1200*Math.round(c/1200)};
+const noteOk=n=>n.f>0&&n.c.filter(c=>Math.abs(c)<=50).length/n.f>=0.4;
+async function melRun(card,ex,mode){
+  const btn=$('#act',card);
+  if(roll&&!roll.done){melAbort(card);if(mode==='sing')return}
+  if(!await initMic())return;
+  stopAll();
+  const ns=melOf(ex),root=melRoot(ex),beat=60/(MEL[ex.id].bpm*(+S.msp||1)),lead=mode==='sing'?4*beat+0.2:0.5,lyr=MEL[ex.id].l?MEL[ex.id].l.split(' '):null;
+  let t=0;const notes=ns.map((n,i)=>{const o={m:root+n.d,s:t,e:t+n.b*beat,l:lyr?lyr[i]:noteName(root+n.d).replace(/-?\d+$/,''),c:[],f:0,v:0};t+=n.b*beat;return o});
+  const t0=performance.now()+lead*1000;notes.forEach(n=>{n.t0=t0+n.s*1000;n.t1=t0+n.e*1000});
+  const R=roll={notes,t0,end:t0+t*1000,lo:Math.min(...notes.map(n=>n.m)),hi:Math.max(...notes.map(n=>n.m)),tr:[],mode,done:false,beat,osc:[]};
+  $('.res',card).innerHTML='';
+  if(mode==='sing'){
+    for(let k=0;k<4;k++)R.osc.push(tone(root+12+(k?0:5),0.07,0.2+k*beat));
+    if($('#mguide',card)?.checked)notes.forEach(n=>R.osc.push(tone(n.m,(n.e-n.s)*0.9,lead+n.s,false,0.08)));
+    startMR(ex.id);btn.textContent='Ferma';btn.classList.add('stop');
+  }else notes.forEach(n=>R.osc.push(tone(n.m,(n.e-n.s)*0.9,lead+n.s)));
+  const mon=$('#mon').getBoundingClientRect();if(mon.top<0||mon.bottom>innerHeight)$('#mon').scrollIntoView({block:'start',behavior:'smooth'});
+  tick=now=>{
+    if(roll!==R)return;
+    const i=R.notes.findIndex(n=>now>=n.t0&&now<n.t1),n=R.notes[i];let m=null;
+    if(n){$('#ml',card).textContent=n.l;$('.timer',card).textContent=`${i+1}/${R.notes.length}`;
+      if(mode==='sing'&&live.f0>0){const c=foldC(live.f0,n.m);m=n.m+c/100;setNeedle(card,c)}else setNeedle(card,null);
+      if(mode==='sing'&&now-n.t0>Math.min(120,(n.t1-n.t0)*0.3)){n.f++;if(live.f0>0){n.v++;n.c.push(foldC(live.f0,n.m))}}}
+    else if(now<R.t0)$('#ml',card).textContent=mode==='sing'?String(Math.max(1,Math.ceil((R.t0-now)/1000/beat))):'Ascolta';
+    R.tr.push({t:now,m});
+    if(now>R.end+250)melEnd(card,ex);
+  };
+}
+function melAbort(card){
+  if(!roll)return;(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});if(roll.mode==='sing')stopMR();
+  roll=null;tick=null;const b=$('#act',card);if(b){b.textContent='Canta';b.classList.remove('stop')}
+  const l=$('#ml',card);if(l)l.textContent='–';$('.timer',card).textContent='';setNeedle(card,null);
+}
+function melEnd(card,ex){
+  const R=roll;tick=null;target=null;R.done=true;
+  const btn=$('#act',card);btn.classList.remove('stop');btn.textContent=R.mode==='sing'?'Canta di nuovo':'Canta';
+  $('#ml',card).textContent='–';$('.timer',card).textContent='';setNeedle(card,null);
+  if(R.mode!=='sing')return;
+  stopMR();
+  R.notes.forEach(n=>{const a=n.c.map(Math.abs).sort((x,y)=>x-y);n.med=a.length?a[a.length>>1]:null;n.ok=noteOk(n)});
+  const tot=R.notes.length,ok=R.notes.filter(n=>n.ok).length,sung=R.notes.filter(n=>n.med!=null&&n.v>=3);
+  const F=R.notes.reduce((s,n)=>s+n.f,0),V=R.notes.reduce((s,n)=>s+n.v,0),cov=F?V/F:0;
+  if(cov<0.1||!sung.length){$('.res',card).innerHTML='<p class="err">Non ho sentito la tua voce. Premi Canta, aspetta il conto alla rovescia e canta quando le barre arrivano alla linea bianca.</p>';return}
+  const prec=mean(sung.map(n=>n.med));
+  renderRes(card,ex,[
+    M('Note giuste',`${ok} su ${tot}`,Math.round(ok/tot*100),'Riascolta con "Ascolta", poi canta a mezza voce seguendo le barre. Prova il tempo lento.','Melodia centrata, nota dopo nota.'),
+    M('Intonazione',`${Math.round(prec)} cent di scarto medio`,band(prec,0,20,2),'Le note sono un po\' storte: guarda la linea azzurra e portala al centro delle barre.','Note ben intonate.'),
+    M('A tempo',`voce presente nel ${Math.round(cov*100)}% delle note`,band(cov*100,75,100,2),'Entra insieme alla barra e tieni ogni nota fino alla sua fine, senza staccare.','Segui bene il tempo.')],
+    '<p class="note">Nel grafico in alto vedi tutta la melodia: barre verdi giuste, rosse da rivedere.</p>');
+}
+function drawRoll(){
+  const R=roll,now=performance.now(),lo=R.lo-4,hi=R.hi+4,span=hi-lo,y=m=>(hi-m)/span*H,x0=44,mw=W-18,rh=Math.max(8,H/span*0.8);
+  let X,nx=0;
+  if(R.done){const a=R.t0-300,b=R.end+300,k=(mw-x0)/(b-a);X=t=>x0+(t-a)*k}
+  else{const k=(mw-x0)/6000;nx=x0+(mw-x0)*0.28;X=t=>nx+(t-now)*k}
+  g.clearRect(0,0,W,H);g.font='12px Inter,sans-serif';g.textBaseline='middle';g.textAlign='left';
+  for(let m=Math.ceil(lo);m<=hi;m++){const nat=[0,2,4,5,7,9,11].includes(((m%12)+12)%12);
+    g.strokeStyle=nat?'#ffffff1c':'#ffffff0b';g.beginPath();g.moveTo(x0,y(m));g.lineTo(mw,y(m));g.stroke();
+    if(nat){g.fillStyle='#bfadc4';g.fillText(noteName(m),6,y(m))}}
+  g.save();g.beginPath();g.rect(x0,0,mw-x0,H);g.clip();
+  for(const n of R.notes){const a=X(n.t0),b=X(n.t1)-2;if(b<x0||a>mw)continue;
+    const past=R.done||now>=n.t1,cur=!R.done&&now>=n.t0&&now<n.t1,sing=R.mode==='sing';
+    let bg,fg='#140e18';
+    if(cur){bg='#ff4545';fg='#fff'}
+    else if(past&&sing){const ok=R.done?n.ok:noteOk(n);bg=ok?'#7be0a1':'#ff454577';fg=ok?'#140e18':'#fff'}
+    else if(past){bg='#5fd8cb88'}
+    else{bg='#66527a';fg='#f6eef4'}
+    g.fillStyle=bg;g.beginPath();if(g.roundRect)g.roundRect(a,y(n.m)-rh/2,Math.max(2,b-a),rh,4);else g.rect(a,y(n.m)-rh/2,Math.max(2,b-a),rh);g.fill();
+    if(b-a>22&&rh>=12){g.fillStyle=fg;g.font=`600 ${Math.min(14,rh-2)}px Inter,sans-serif`;g.fillText(n.l,a+4,y(n.m),b-a-6)}}
+  g.strokeStyle='#5fd8cb';g.lineWidth=R.done?2:3;g.lineJoin='round';g.beginPath();let pen=false,pt=0;
+  for(const p of R.tr){const x=X(p.t);if(p.m==null||x<x0-10||p.t-pt>120){pen=false}if(p.m!=null&&x>=x0-10){if(!pen){g.moveTo(x,y(p.m));pen=true}else g.lineTo(x,y(p.m))}pt=p.t}
+  g.stroke();g.restore();
+  if(!R.done){g.fillStyle='#f6eef4';g.fillRect(nx-1,0,2,H)}
+  if(!R.done&&R.mode==='sing'&&now<R.t0){g.fillStyle='#f6eef4';g.font='800 56px Archivo,sans-serif';g.textAlign='center';g.fillText(String(Math.max(1,Math.ceil((R.t0-now)/1000/R.beat))),(x0+mw)/2,H/2);g.textAlign='left'}
+  const lv=clamp((live.db+70)/60,0,1);
+  g.fillStyle='#30243a';g.fillRect(W-10,0,10,H);
+  g.fillStyle=lv>0.9?'#ff4545':'#5fd8cb';g.fillRect(W-10,H*(1-lv),10,H*lv);
+}
+
+/* dizionario di pronuncia: è é ò ó = vocale accentata aperta o chiusa; ṡ ż = s e z sonore.
+   Nelle liste s e z, una s o una z senza punto è sorda. */
+const DICT_SRC={
+e:`bène bèllo tèmpo vènto fèsta tèsta sètte dièci piède cièlo tèrra guèrra fèrro èrba lèttera mèdico prèmio sècolo sèdia sèmpre tènda lènto mènte presènte momènto contènto argomènto mistèro pensièro camerière bicchière fratèllo cappèllo castèllo coltèllo ombrèllo uccèllo anèllo sorèlla prèsto rèsto bèstia fèbbre lèpre mèrlo pèrla vèrme invèrno modèrno etèrno infèrno quadèrno estèrno cèrto apèrto copèrto offèrta vèrso pèrso lètto mèglio pèggio vècchio spècchio orècchio pènso vèro schièna trèno adèsso succèsso procèsso pènna mènsa sènso dènte gènte niènte lèi sèi tè caffè collèga prèndere rèndere spèndere lèggere chièdere fièra cènto prète gèlo mièle ièri sièpe lièto pièno cièco
+pèsca~il_frutto pésca~lo_sport,_pescare vènti~plurale_di_vento vénti~il_numero_20 lègge~verbo_leggere légge~la_norma affètto~il_sentimento affétto~verbo_affettare,_salume accètta~verbo_accettare accétta~l'ascia
+né sé perché tré néve séra péra méla véla téla réte séte vérde stélla candéla trénta pésce créscere quéllo quésto stésso ésso fréddo fréccia frésco frétta néro céna véna péna férmo spésso bellézza grandézza certézza ricchézza tétto détto strétto avére vedére potére sapére tenére cadére scéndere véndere crédere méttere déntro parécchio vétro capéllo fémmina sécco bécco ségno légno régno vélo pélo méno séme paése`,
+o:`nòtte òrto còllo cuòre buòno fuòco nuòvo uòmo scuòla suòno luògo cuòco uòvo òcchio pòrta mòrte fòrte còrpo dònna nòve òtto tròppo pòco pòsto nòstro vòstro òro tesòro còro mòdo mòda nòta ròba tòpo fòglia vòglia mòglie pòpolo pòvero sòldi còsa pòi fòrse pòrto piòggia fòglio òlio òggi stòria glòria memòria vittòria nòdo figliòlo spòrco fòrbici pòrco còmodo mòto fòto nònno piòvere
+bòtte~i_colpi bótte~il_barile còlto~raccolto cólto~istruito vòlto~girato vólto~il_viso fòsse~le_buche fósse~verbo_essere
+sóle amóre fióre colóre dolóre signóre nóme vóce nóce cróce pónte mónte fónte gióvane cóme bósco tórre fórno giórno intórno rósso góla scópa sótto sópra tórta fórma dópo prónto cónto sórdo órso córso móndo ónda secóndo lóro mólto óra allóra lavóro nói vói bócca códa spósa mósca pólvere cólpa vólpe sólo tónno sónno dóno ógni bisógno sógno vergógna rómpere rispóndere nascóndere conóscere córrere dódici`,
+s:`ṡbaglio ṡvelto ṡdraio ṡlitta ṡmalto ṡnèllo ṡbadiglio ṡgabèllo ṡvéglia ṡradicare ròṡa viṡo eṡame eṡempio eṡercizio eṡatto criṡi analiṡi deciṡióne diviṡióne viṡióne esploṡióne ventéṡimo centéṡimo muṡica fraṡe baṡe
+casa così naso riso péso mése chiuso préso accéso famóso golóso curióso inglése francése cortése qualcòsa girasóle risalire`,
+z:`żèro żòna żaino żanżara żèbra romanżo pranżo ażżurro organiżżare realiżżare
+zio zucchero zitto zappa zucca pizza piazza pèzzo prèzzo grazie stazióne lezióne nazióne azióne paziènza fòrza marzo alzare calza`};
+const DFIL=[['all','Tutte'],['è','è aperta'],['é','é chiusa'],['ò','ò aperta'],['ó','ó chiusa'],['s','S sorda/sonora'],['z','Z sorda/sonora'],['pair','Stessa grafia']];
+let DICT=null;
+const dn=w=>w.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z' ]/g,'');
+function dictBuild(){
+  if(DICT)return DICT;const m=new Map();
+  for(const[c,src]of Object.entries(DICT_SRC))for(const tok of src.trim().split(/\s+/)){
+    const[w,g]=tok.split('~'),key=w+'|'+(g||'');let o=m.get(key);
+    if(!o){o={w,g:g?g.replace(/_/g,' '):'',k:dn(w),cats:new Set()};m.set(key,o)}o.cats.add(c)}
+  DICT=[...m.values()].sort((a,b)=>a.k.localeCompare(b.k,'it')||a.g.localeCompare(b.g,'it'));return DICT;
+}
+const dWord=w=>esc(w).replace(/[èéòó]/g,v=>`<span class="${'èò'.includes(v)?'op':'cl'}">${v}</span>`).replace(/ṡ/g,'<span class="son">s</span>').replace(/ż/g,'<span class="son">z</span>');
+const dPlain=w=>w.replace(/ṡ/g,'s').replace(/ż/g,'z');
+function dNotes(o){const r=[],w=o.w;
+  if(w.includes('è'))r.push('è aperta: bocca aperta in verticale');
+  if(w.includes('é'))r.push('é chiusa: bocca poco aperta, leggero sorriso');
+  if(w.includes('ò'))r.push('ò aperta: labbra rotonde, bocca ampia');
+  if(w.includes('ó'))r.push('ó chiusa: labbra strette in avanti');
+  if(w.includes('ṡ'))r.push('s sonora: vibra, come una zanzara');else if(o.cats.has('s'))r.push('s sorda: soffiata, senza vibrare');
+  if(w.includes('ż'))r.push('z sonora (dz), come in zero');else if(o.cats.has('z'))r.push('z sorda (ts), come in pizza');
+  return r.join(' · ')}
+function dictRender(card){
+  if(!card)return;const D=dictBuild(),q=dn($('#dq',card).value.trim()),f=card._df||'all';
+  const pairs=new Set(D.filter(o=>o.g).map(o=>o.k));
+  let l=D.map((o,i)=>[o,i]).filter(([o])=>f==='all'||(f==='s'||f==='z'?o.cats.has(f):f==='pair'?pairs.has(o.k):o.w.includes(f)));
+  if(q)l=l.filter(([o])=>o.k.includes(q)).sort((a,b)=>(b[0].k.startsWith(q)-a[0].k.startsWith(q))||(a[0].k.length-b[0].k.length));
+  const shown=l.slice(0,80);
+  $('#dcount',card).textContent=q&&!l.length?`Nessuna parola trovata per "${$('#dq',card).value.trim()}". Il dizionario contiene ${D.length} parole.`:`${l.length} ${l.length===1?'parola':'parole'}${l.length>shown.length?`, ne mostro ${shown.length}: scrivi per cercare`:''}.`;
+  $('#dl',card).innerHTML=shown.map(([o,i])=>`<div class="drow"><div><div class="dw">${dWord(o.w)}</div>${o.g?`<small>${esc(o.g)}</small>`:''}<div class="dnotes">${esc(dNotes(o))}</div><div class="dres"></div></div>${/[èéòó]/.test(o.w)?`<button class="sec" data-try="${i}">Prova</button>`:''}</div>`).join('');
+}
+async function dictTry(card,o,row){
+  if(!o||!row||tick)return;
+  const v=(o.w.match(/[èéòó]/)||[])[0],out=$('.dres',row),btn=$('[data-try]',row);if(!v)return;
+  if(!S.vow){out.innerHTML='Per provare a voce serve una calibrazione di pochi secondi. <button class="sec" data-go="dizione:d-vow">Vai al controllo vocali</button>';return}
+  if(!await initMic())return;
+  const said=dPlain(o.w).replace(v,v+v+v);
+  out.className='dres';out.textContent=`Di' «${said}», allungando la vocale accentata per 2 secondi.`;btn.textContent='Ascolto…';
+  wantF=true;const arr=[],t0=performance.now();let sv=null;
+  tick=now=>{
+    if(live.act&&live.f0>0&&live.f1>0){if(sv==null)sv=now;if(now-sv>250)arr.push([live.f1,live.f2])}
+    if((sv!=null&&now-sv>2100)||now-t0>8000){tick=null;wantF=false;btn.textContent='Prova';
+      if(arr.length<6){out.textContent='Non ho sentito una vocale tenuta. Avvicina il telefono e allunga bene la vocale.';return}
+      const r=vNorm(pct(arr.map(a=>a[0]),0.5),pct(arr.map(a=>a[1]),0.5)),got=vClass(r),open=v==='è'||v==='ò';
+      if(got===v){out.innerHTML=`<span class="up">Giusto: hai detto ${VNAME[v]}.</span>`;return}
+      const gOpen=got==='è'||got==='ò'||got==='a',gClosed=got==='é'||got==='ó'||got==='i'||got==='u';
+      out.innerHTML=`<span class="down">Ho sentito ${VNAME[got]}, serviva ${VNAME[v]}.</span> `+esc(open&&gClosed?'Apri di più: abbassa la mascella.':!open&&gOpen?'Chiudi di più: bocca meno aperta, labbra più tese.':'Controlla la forma delle labbra e riprova.');
+    }
+  };
+}
+
 /* corso */
 let WM=null,instEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(pane==='corso')renderCorso()});
@@ -876,11 +1096,10 @@ function installBox(){
 }
 function renderCorso(){
   const L=curLevel(),ids=LEVELS.flatMap(l=>l.ids),tot=ids.length,passed=ids.filter(id=>(best(id)??0)>=PASS).length;
-  const done=new Set(S.hist.filter(x=>dayKey(x.d)===dayKey(Date.now())).map(x=>x.id)),all=allEx();
-  $('#corso').innerHTML=`<h2>${L<LEVELS.length?`Livello ${L+1}: ${esc(LEVELS[L].n)}`:'Corso completato'}</h2>
+  const all=allEx();
+  $('#corso').innerHTML=goalHTML()+`<h2>${L<LEVELS.length?`Livello ${L+1}: ${esc(LEVELS[L].n)}`:'Corso completato'}</h2>
   <p class="info" style="margin-bottom:8px">${passed} esercizi superati su ${tot}. Un esercizio è superato quando arrivi almeno a ${PASS}/100; il livello successivo si sblocca quando li superi tutti.</p><div class="bar thick"><div style="width:${passed/tot*100}%"></div></div>
   <div id="warm"></div>
-  <h3>Allenamento di oggi</h3><div class="plan">${todayPlan().map(e=>`<button data-go="${e.p}:${e.id}"><span>${esc(e.t)}<br><small>${AREA_N[e.p]}</small></span><b class="${done.has(e.id)?'up':''}">${done.has(e.id)?'Fatto':'Vai'}</b></button>`).join('')}</div>
   <h3>I livelli</h3>${LEVELS.map((lv,i)=>{const lock=i>L,n=lv.ids.filter(id=>(best(id)??0)>=PASS).length;
     return`<details class="lvl${lock?' lock':''}"${i===L?' open':''}><summary><span>${i+1}. ${esc(lv.n)}</span><small>${lock?'Bloccato':n===lv.ids.length?'Completato':n+' su '+lv.ids.length}</small></summary><div class="plan">${lv.ids.map(id=>{const e=all.find(x=>x.id===id),bs=best(id);
       return`<button data-go="${e.p}:${id}"${lock?' disabled':''}><span>${esc(e.t)}<br><small>${AREA_N[e.p]}</small></span><b class="${bs>=PASS?'up':''}">${bs==null?(lock?'':'Da fare'):bs}</b></button>`}).join('')}</div></details>`}).join('')}
@@ -908,10 +1127,46 @@ function streak(){
   if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);
   while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n;
 }
-function todayPlan(){
+function dailyPlan(){
+  const tk=dayKey(Date.now()),all=allEx(),get=id=>all.find(e=>e.id===id);
+  if(S.plan&&S.plan.day===tk&&S.plan.items.every(it=>get(it.id)))return S.plan.items;
+  const items=[],has=id=>items.some(x=>x.id===id),L=curLevel();
+  const unlocked=id=>{const li=LEVELS.findIndex(l=>l.ids.includes(id));return li<0||li<=L};
+  const skip=e=>!e||e.custom||['dict','tuner','range','breath'].includes(e.k);
   const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*31+d.getDate();
-  const pick=(p,skip=[])=>{const l=EX[p].filter(e=>!skip.includes(e.k)&&e.id!=='c-tun'&&e.id!=='c-range');return l[seed%l.length]};
-  return[EX.radio.find(e=>e.id==='r-fiato'),pick('dizione',['vowel']),pick('radio',['breath','hum','siren']),pick('canto')];
+  const lastDone=id=>{let t=0;for(const h of S.hist)if(h.id===id)t=h.d;return t};
+  items.push({id:'r-fiato',why:'Per cominciare: il fiato regge tutto il resto.'});
+  const ne=nextCourseEx(null);
+  if(ne&&!has(ne.id))items.push({id:ne.id,why:`Corso, livello ${L+1}: il prossimo da superare.`});
+  const by={},low={};
+  S.hist.slice(-60).forEach(h=>{if(h.m)for(const[m,v]of Object.entries(h.m)){(by[m]=by[m]||[]).push(v);if(v<75)(low[m]=low[m]||[]).push(h.id)}});
+  const weak=Object.entries(by).filter(([,v])=>v.length>=2).map(([m,v])=>[m,mean(v.slice(-3))]).filter(x=>x[1]<75).sort((a,b)=>a[1]-b[1]);
+  for(const[m,avg]of weak){const ids=(low[m]||[]).slice().reverse().filter(id=>!skip(get(id))&&!has(id));
+    if(ids.length){items.push({id:ids[0],why:`Punto debole: ${m.toLowerCase()} (${Math.round(avg)}/100 negli ultimi tentativi).`});break}}
+  const wk=S.hist.filter(h=>Date.now()-h.d<7*864e5),cnt=p=>wk.filter(h=>h.p===p).length;
+  const ar=['dizione','radio','canto'],areas=ar.map((p,i)=>[p,cnt(p),(i+seed)%3]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
+  let first=true;
+  for(let pass=0;pass<2&&items.length<4;pass++)for(const p of areas){
+    if(items.length>=4)break;
+    const c=EX[p].filter(e=>!skip(e)&&unlocked(e.id)&&!has(e.id)).map((e,i,a)=>[e,lastDone(e.id),(i+seed)%a.length]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]);
+    if(!c.length)continue;
+    items.push({id:c[0][0].id,why:first?`Ripasso di ${AREA_N[p].toLowerCase()}: l'area che hai allenato meno questa settimana.`:`Varietà: un esercizio di ${AREA_N[p].toLowerCase()} che non fai da un po'.`});
+    first=false;
+  }
+  S.plan={day:tk,items};save();return items;
+}
+function actDays(){return new Set(S.hist.map(h=>dayKey(h.d)).concat(S.warm||[]))}
+function bestStreak(){
+  const ds=[...actDays()].map(k=>{const[y,m,d]=k.split('-');return new Date(+y,m-1,+d).getTime()}).sort((a,b)=>a-b);
+  let b=0,c=0,prev=null;for(const t of ds){c=prev!=null&&Math.round((t-prev)/864e5)===1?c+1:1;b=Math.max(b,c);prev=t}return b;
+}
+function goalHTML(){
+  const items=dailyPlan(),all=allEx(),tk=dayKey(Date.now()),td=new Set(S.hist.filter(x=>dayKey(x.d)===tk).map(x=>x.id));
+  const n=items.filter(it=>td.has(it.id)).length,st=streak(),bs=bestStreak(),ok=n>=items.length;
+  return`<div class="goalbox"><div class="gh"><div><small>Obiettivo del giorno · circa 10 minuti</small><h2 style="margin:4px 0 0;font-size:clamp(22px,5vw,28px)">${ok?'Obiettivo raggiunto!':`${n} di ${items.length} fatti`}</h2></div><div class="streak"><b>${st}</b><small>${st===1?'giorno':'giorni'} di fila${bs>st?`<br>record ${bs}`:''}</small></div></div>
+  <div class="bar thick"><div style="width:${n/items.length*100}%"></div></div>
+  ${ok?'<p class="goalok">Ottimo lavoro. Domani trovi un piano nuovo, costruito sui tuoi punti deboli.</p>':''}
+  <div class="plan">${items.map(it=>{const e=all.find(x=>x.id===it.id),d=td.has(it.id);return`<button data-go="${e.p}:${e.id}"><span>${esc(e.t)}<br><small>${esc(it.why)}</small></span><b class="${d?'up':''}">${d?'Fatto':'Vai'}</b></button>`}).join('')}</div></div>`;
 }
 const AREAS=[['dizione','Dizione','#5fd8cb'],['radio','Radio','#ff4545'],['canto','Canto','#f6eef4']];
 function trendSVG(w){
@@ -991,7 +1246,7 @@ document.addEventListener('click',e=>{
   if(b.id==='csave'){saveCustom(b.closest('.card'));return}
   if(b.id==='ccancel'){renderCard(p);return}
   if(b.id==='reset'){$('#rconf').innerHTML='Sicuro? <button class="sec" id="reset2">Sì, cancella tutto</button>';return}
-  if(b.id==='reset2'){S.hist=[];S.range=null;S.base=null;S.voice=null;S.warm=[];S.vow=null;save();recClear().then(renderProg);return}
+  if(b.id==='reset2'){S.hist=[];S.range=null;S.base=null;S.voice=null;S.warm=[];S.vow=null;S.plan=null;save();recClear().then(renderProg);return}
   const card=b.closest('.card');if(!card||!card.dataset.ex)return;
   const ex=allEx().find(x=>x.id===card.dataset.ex);if(!ex)return;
   if(b.id==='cedit'){renderEditor(card,ex.p,S.custom.find(c=>c.id===ex.id));return}
@@ -1007,13 +1262,20 @@ document.addEventListener('click',e=>{
     else if(ex.k==='note')singNote(card,ex);
     else if(ex.k==='scale')singScale(card,ex);
     else if(ex.k==='range')rangeRun(card);
+    else if(ex.k==='melody')melRun(card,ex,'sing');
     else toggleRec(card,ex);
   }
   if(b.id==='newn')newNote(card);
-  if(b.id==='listen')listenScale(card,ex);
+  if(b.id==='listen'){if(ex.k==='melody')melRun(card,ex,'listen');else listenScale(card,ex)}
+  if(b.dataset.df){card._df=b.dataset.df;card.querySelectorAll('.dchips button').forEach(x=>x.classList.toggle('cur',x===b));dictRender(card)}
+  if(b.dataset.try!=null)dictTry(card,dictBuild()[+b.dataset.try],b.closest('.drow'));
   if(b.id==='hint'&&ctx&&target!=null)tone(target,0.8);
   if(b.id==='rsave')rangeSave(card,ex);
 });
+document.addEventListener('input',e=>{if(e.target.id==='dq')dictRender(e.target.closest('.card'))});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='gob'){S.gob=t.checked;save()}else if(t.id==='gsp'){S.gsp=+t.value;save()}
+  else if(t.id==='msp'){S.msp=+t.value;save()}else if(t.id==='mguide'){S.mguide=t.checked;save()}});
 show(location.hash.slice(1)||'corso');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
