@@ -34,13 +34,32 @@ header h1{font-size:clamp(26px,6vw,36px);font-weight:800}
 #micbtn strong{font:800 22px Archivo,sans-serif;background:var(--red);color:#fff;padding:12px 22px;border-radius:999px}
 #micbtn small{color:#bfadc4;font-size:14px;max-width:34em}
 #micbtn[hidden]{display:none}
+#mon:not(.on){padding:10px}
+#mon:not(.on) #cv,#mon:not(.on) .reads{display:none}
+#mon:not(.on) #micbtn{position:static;height:auto;padding:6px;background:transparent;gap:8px;width:100%}
+#mon:not(.on) #micbtn strong{font-size:17px;padding:10px 16px;flex:none}
+#mon:not(.on) #micbtn small{font-size:13px}
+#mon.on #cv{height:clamp(120px,22vh,220px)}
+#mon.on .reads{margin-top:6px;gap:6px}#mon.on .reads div{padding:4px 10px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px}
+#mon.on .reads div>span:first-child{width:100%;font-size:12px}#mon.on .reads b{font-size:clamp(18px,5vw,26px)}#mon.on .reads span{font-size:12px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;text-decoration:none;color:var(--mute);font-weight:600;font-size:clamp(12px,3.4vw,15px);background:var(--panel);padding:0 2px}
 nav a.cur{background:var(--ink);color:var(--bg)}
 nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
-.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-size:15px}
-.chips button.cur{background:var(--cy);border-color:var(--cy);color:#10201e;font-weight:600}
+.chips{display:block;margin-bottom:10px}
+.pick{background:var(--panel);border-radius:16px}
+.pick>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;min-height:56px}
+.pick>summary::-webkit-details-marker{display:none}
+.pick>summary .pt{flex:1;min-width:0}.pick>summary small{display:block;color:var(--mute);font-size:13px}.pick>summary b{font-size:17px}
+.pick>summary .pc{flex:none;color:var(--cy);font-weight:600;font-size:15px}
+.pick[open]>summary .pc::after{content:' ▴'}.pick:not([open])>summary .pc::after{content:' ▾'}
+.pick .pg{padding:0 12px 12px}.pick h4{margin:12px 4px 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.pick .pl{display:flex;flex-wrap:wrap;gap:6px}
+.chips .pick .pl button{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:15px}
+.chips .pick .pl button.ok::before{content:'✓ ';color:var(--cy);font-weight:700}
+.chips .pick .pl button.cur{background:var(--cy);border-color:var(--cy);color:#10201e;font-weight:600}
+.chips .pick .pl button.cur.ok::before{color:#10201e}
+.pnav{display:flex;gap:8px;margin-top:8px}.pnav button{flex:1;min-height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-size:14px}
 .card{background:var(--panel);border-radius:18px;padding:clamp(16px,4vw,26px);margin-top:8px}
 .card h2{font-size:clamp(24px,5vw,32px);font-weight:800;margin-bottom:8px}
 .info{color:var(--mute);margin:0 0 14px}
@@ -139,6 +158,14 @@ select{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid v
 .dchips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
 .dchips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-size:14px}
 .dchips button.cur{background:var(--cy);border-color:var(--cy);color:#10201e;font-weight:600}
+.ptabs{position:sticky;top:var(--navh,110px);z-index:4;background:var(--panel);padding:8px 0;margin:6px 0 0}.ptabs button{flex:1}
+details.fold>summary{list-style:none;display:flex;align-items:baseline;gap:10px;cursor:pointer}details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h3{flex:1}details.fold>summary span{color:var(--cy);font-weight:600;font-size:14px}details.fold>summary span::after{content:' · mostra ▾'}details.fold[open]>summary span::after{content:' · nascondi ▴'}
+#tour{position:fixed;inset:0;z-index:50;background:#0c080ecc;display:flex;align-items:flex-end;justify-content:center;padding:16px}
+#tour .tbox{background:var(--panel);color:var(--ink);border-radius:22px;max-width:520px;width:100%;padding:24px 22px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 10px 40px #0008}
+#tour .tdots{display:flex;gap:6px;margin-bottom:14px}#tour .tdots i{width:28px;height:5px;border-radius:3px;background:var(--line)}#tour .tdots i.on{background:var(--cy)}
+#tour h2{font-size:28px;margin-bottom:10px}#tour p{font-size:17px;line-height:1.5;margin:0 0 10px;color:var(--ink)}#tour .row{margin-top:16px}
+@media(min-width:700px){#tour{align-items:center}}
 .drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
 .dw{font:800 24px/1.2 Archivo,sans-serif}
 .dw .op{color:var(--red)}.dw .cl{color:var(--cy)}.dw .son{text-decoration:underline wavy var(--cy);text-underline-offset:4px}
@@ -180,7 +207,7 @@ input[type=time]{font:inherit;color:var(--ink);background:var(--panel2);border:1
 
 <div id="mon">
   <canvas id="cv" aria-label="Grafico in tempo reale dell'altezza della voce"></canvas>
-  <button id="micbtn"><strong>Accendi il microfono</strong><small>Il telefono ascolta la tua voce e misura altezza, volume, ritmo e intonazione. Niente viene inviato: tutto resta sul tuo dispositivo.</small></button>
+  <button id="micbtn"><strong>Accendi il microfono</strong><small>Ascolto la tua voce per misurarla. Niente viene inviato: tutto resta sul telefono.</small></button>
   <div class="reads">
     <div><span>Nota</span><b id="rNote">–</b><span id="rCent">&nbsp;</span></div>
     <div><span>Frequenza</span><b id="rHz">–</b><span>Hz</span></div>
@@ -313,7 +340,7 @@ audiolibri:[
 canto:[
  {id:'c-base',t:'Canta sulla tua base',k:'karaoke',info:'Carica una base o una canzone dal telefono (mp3, m4a, wav) e cantaci sopra con le cuffie. Misuro l\'intonazione nota per nota e se le tue note stanno negli accordi della base. Alla fine riascolti e scarichi il mix di voce e base.'},
  {id:'c-armonia',t:'Canta in armonia',k:'harmony',info:'Il telefono canta la melodia e tu fai la seconda voce, una terza sopra o sotto. Le barre grigie sono la melodia, quelle colorate la tua parte. Con le cuffie: così il microfono sente solo te.'},
- {id:'c-voc',t:'Vocalizzi col pianoforte',k:'vocal',info:'Come a lezione di canto: il pianoforte suona il vocalizzo, poi l\'accordo, poi lo ripeti tu. A ogni giro sale di mezzo tono, e quando arrivi in alto scende. Si ferma da solo dopo due giri non riusciti.'},
+ {id:'c-piano',t:'Vocalizzi col pianoforte',k:'vocal',info:'Come a lezione di canto: il pianoforte suona il vocalizzo, poi l\'accordo, poi lo ripeti tu. A ogni giro sale di mezzo tono, e quando arrivi in alto scende. Si ferma da solo dopo due giri non riusciti.'},
  {id:'c-tun',t:'Accordatore',k:'tuner',info:'Canta una vocale aperta (aaa) e guarda la lancetta: al centro sei intonato. Verso sinistra sei calante, verso destra crescente.'},
  {id:'c-note',t:'Prendi la nota',k:'note',info:'Ascolta la nota, poi cantala su "aaa" per 4 secondi. Misuro quanto ti avvicini e quanto resti fermo.'},
  {id:'c-int',t:'Riconosci l\'intervallo',k:'ear',info:'Allena l\'orecchio: ascolta due note una dopo l\'altra e scegli la distanza tra loro. 10 domande. Non serve il microfono.'},
@@ -434,7 +461,7 @@ async function initMic(){
   an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;
   micSrc=ctx.createMediaStreamSource(stream);micSrc.connect(an);
   buf=new Float32Array(an.fftSize);spec=new Float32Array(an.frequencyBinCount);
-  $('#micbtn').hidden=true;$('#air').textContent='ON AIR';$('#air').classList.add('on');$('#err').hidden=true;
+  $('#micbtn').hidden=true;$('#mon').classList.add('on');$('#air').textContent='ON AIR';$('#air').classList.add('on');$('#err').hidden=true;
   requestAnimationFrame(loop);return true;
 }
 function showErr(h){const e=$('#err');e.innerHTML=h;e.hidden=false}
@@ -676,7 +703,7 @@ function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).for
 function renderCard(p){
   const list=exList(p),card=$(`#p-${p} .card`);
   if(sel[p]!=='new'&&!list.find(e=>e.id===sel[p]))sel[p]=list[0].id;
-  $(`#p-${p} .chips`).innerHTML=list.map(e=>`<button data-id="${e.id}" class="${e.id===sel[p]?'cur':''}">${esc(e.t)}</button>`).join('')+(p==='dizione'||p==='radio'||p==='audiolibri'?`<button data-id="new" class="${sel[p]==='new'?'cur':''}">+ Il tuo testo</button>`:'');
+  $(`#p-${p} .chips`).innerHTML=pickHTML(p,list);
   stopAll();freeUrls();
   if(sel[p]==='new'){renderEditor(card,p,null);return}
   const ex=list.find(e=>e.id===sel[p]);
@@ -1563,7 +1590,7 @@ const BADGES=[
  ['duetto','Spalla perfetta','Almeno 80 in un duetto',()=>EX.doppiaggio.some(e=>e.k==='duet'&&(best(e.id)??0)>=80)],
  ['stili','Mille voci','Leggi un testo radio in tutti e tre gli stili',()=>['Notiziario','Podcast','Spot'].every(n=>(S.styled||[]).includes(n))],
  ['spot','Al secondo','Almeno 85 in Spot a tempo',()=>(best('r-tempo')??0)>=85],
- ['vocalizzi','Lezione di canto','Almeno 70 nei Vocalizzi col pianoforte',()=>(best('c-voc')??0)>=70],
+ ['vocalizzi','Lezione di canto','Almeno 70 nei Vocalizzi col pianoforte',()=>(best('c-piano')??0)>=70],
  ['stanza','Studio di casa','Fai la prova della stanza',()=>!!S.room],
  ['podcast','In onda da casa','Almeno 70 in Il tuo podcast',()=>(best('r-pod')??0)>=70],
  ['sfida','Sfidante','Fai 3 sfide a due',()=>(S.duels||0)>=3],
@@ -2460,6 +2487,54 @@ function weekImage(){
   c.toBlob(b=>{const file=new File([b],'pagella-voce-in-onda.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:'La mia pagella'}).catch(()=>dlBlob(file,file.name));else dlBlob(file,file.name)},'image/png');
 }
 
+
+/* elenco esercizi a gruppi */
+const GROUPS={
+ dizione:[['Vocali',['d-e','d-o','d-vow','d-eo','d-voc']],['Consonanti',['d-dop','d-s','d-z','d-gn','d-r','d-gru','d-rad','d-tap']],['Accento e pronuncia',['d-acc','d-reg','d-nomi','d-dict']],['Scioglilingua',['d-sc']]],
+ radio:[['Base della voce',['r-nat','r-fiato','r-mmm','r-sir']],['Testi da leggere',['r-ape','r-news','r-lancio','r-spot','r-notte','r-meteo','r-traffico','r-ospite','r-tel','r-classifica','r-cronaca','r-racconto','r-podcast','r-chiusura','r-gen']],['Allenamenti speciali',['r-eco','r-tempo','r-braccio']],['In onda',['r-show','r-pod','r-duel']],['Strumenti',['r-room','r-file']]],
+ doppiaggio:[['Interpretazione',['b-calma','b-sorpresa','b-rabbia','b-cartone','b-trailer','b-veloce','b-spot']],['Emozioni',['b-emo']],['Duetti',['b-duo']],['Il tuo video',['b-video']]],
+ audiolibri:[['Narrazione',['a-narr','a-capitolo','a-tenuta']],['Voci dei personaggi',['a-voci']]],
+ canto:[['Primi passi',['c-range','c-note','c-sust','c-voc','c-scale']],['Vocalizzi e scale',['c-piano','c-ott','c-min','c-penta','c-terze','c-arp','c-salto','c-crom','c-eco','c-messa']],['Orecchio',['c-int']],['Melodie',['c-mel']],['Canta con…',['c-base','c-armonia']],['Strumenti',['c-tun']]]};
+function pickGroups(p,list){
+  const G=(GROUPS[p]||[]).map(([n,keys])=>({n,l:[]})),rest=[],mine=[];
+  const match=(id,k)=>id===k||(k.length<=5&&id.startsWith(k+'-'))||(k==='d-sc'&&/^d-sc\d/.test(id))||(k==='a-voci'&&/^a-voci\d/.test(id));
+  for(const e of list){if(e.custom){mine.push(e);continue}
+    let gi=-1;(GROUPS[p]||[]).forEach(([n,keys],i)=>{if(gi<0&&keys.some(k=>match(e.id,k)))gi=i});
+    if(gi<0)rest.push(e);else G[gi].l.push(e)}
+  G.forEach((g,i)=>{const keys=GROUPS[p][i][1];g.l.sort((a,b)=>{const ia=keys.findIndex(k=>match(a.id,k)),ib=keys.findIndex(k=>match(b.id,k));return ia-ib})});
+  if(rest.length)G.push({n:'Altri',l:rest});
+  const canNew=p==='dizione'||p==='radio'||p==='audiolibri';
+  if(mine.length||canNew)G.push({n:'I tuoi testi',l:mine,nw:canNew});
+  return G.filter(g=>g.l.length||g.nw);
+}
+const pickOrder=p=>pickGroups(p,exList(p)).flatMap(g=>g.l.map(e=>e.id));
+function pickHTML(p,list){
+  const G=pickGroups(p,list),cur=list.find(e=>e.id===sel[p]),gName=sel[p]==='new'?'I tuoi testi':(G.find(g=>g.l.some(e=>e.id===sel[p]))||{}).n||'',n=G.reduce((a,g)=>a+g.l.length,0);
+  const done=list.filter(e=>(best(e.id)??0)>=70).length;
+  return`<details class="pick"><summary><div class="pt"><small>${esc(gName)} · ${done} superati su ${n} · tocca per scegliere</small><b>${esc(cur?cur.t:sel[p]==='new'?'Nuovo testo':'')}</b></div><span class="pc">Esercizi</span></summary><div class="pg">
+  ${G.map(g=>`<h4>${esc(g.n)}</h4><div class="pl">${g.l.map(e=>`<button data-id="${e.id}" class="${e.id===sel[p]?'cur':''}${(best(e.id)??0)>=70?' ok':''}">${esc(e.t)}</button>`).join('')}${g.nw?`<button data-id="new" class="${sel[p]==='new'?'cur':''}">+ Scrivi il tuo testo</button>`:''}</div>`).join('')}
+  <p class="note" style="margin:12px 4px 0">✓ = superato (almeno 70/100).</p></div></details>
+  <div class="pnav"><button data-pn="-1" aria-label="Esercizio precedente">‹ Precedente</button><button data-pn="1" aria-label="Esercizio successivo">Successivo ›</button></div>`;
+}
+
+/* progressi a schede */
+let progTab='sum';
+function progTabSet(){document.querySelectorAll('#prog [data-tab]').forEach(d=>d.hidden=!d.dataset.tab.startsWith(progTab));document.querySelectorAll('#prog .ptabs button').forEach(b=>b.classList.toggle('cur',b.dataset.pt===progTab))}
+
+/* guida al primo avvio */
+const TOUR=[
+ ['Benvenuto in Voce in onda','<p>Qui alleni la <b>dizione</b>, la <b>voce da radio</b>, il <b>doppiaggio</b>, gli <b>audiolibri</b> e il <b>canto</b>.</p><p>Il telefono ascolta la tua voce, la misura e ti dice cosa migliorare. Niente viene inviato: tutto resta sul telefono.</p>'],
+ ['Accendi il microfono','<p>Tocca il pulsante rosso <b>Accendi il microfono</b> in alto e consenti l\'accesso.</p><p>Per misure più precise: stanza silenziosa, telefono a 20–30 cm dalla bocca. Per cantare e per gli esercizi con musica, usa le <b>cuffie</b>.</p>'],
+ ['Da dove partire','<p>Apri il <b>Corso</b>: ogni giorno l\'<b>Obiettivo del giorno</b> ti propone 4 esercizi, circa 10 minuti, scelti sui tuoi punti deboli.</p><p>Nelle altre sezioni tocca <b>Esercizi</b> per vedere tutto l\'elenco, diviso in gruppi. In <b>Progressi</b> trovi la pagella della settimana.</p>']];
+function tourShow(i){
+  let el=$('#tour');if(!el){el=document.createElement('div');el.id='tour';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
+  const [t,b]=TOUR[i],last=i===TOUR.length-1;
+  el.innerHTML=`<div class="tbox"><div class="tdots">${TOUR.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><h2>${t}</h2>${b}<div class="row"><button class="go" id="tnext">${last?'Inizia dal corso':'Avanti'}</button>${last?'':'<button class="sec" id="tskip">Salta</button>'}</div></div>`;
+  $('#tnext',el).onclick=()=>{if(last){tourEnd();location.hash='#corso';window.scrollTo(0,0)}else tourShow(i+1)};
+  const sk=$('#tskip',el);if(sk)sk.onclick=tourEnd;$('#tnext',el).focus();
+}
+function tourEnd(){const el=$('#tour');if(el)el.remove();S.tourDone=1;save()}
+
 /* corso */
 let WM=null,instEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(pane==='corso')renderCorso()});
@@ -2588,21 +2663,31 @@ function renderProg(){
   const area=p=>{const l=h.filter(x=>x.p===p).slice(-10);return l.length?Math.round(mean(l.map(x=>x.s))):null};
   const r=S.range;
   $('#prog').innerHTML=`<h2>I tuoi progressi</h2>
+  <div class="dchips ptabs" role="tablist">${[['sum','Riepilogo'],['rec','Registrazioni'],['set','Impostazioni']].map(([k,n])=>`<button data-pt="${k}" class="${(progTab)===k?'cur':''}" role="tab">${n}</button>`).join('')}</div>
+  <div data-tab="sum">
   <div class="kpis" style="margin-top:12px"><div><b>${streak()}</b><span>giorni di fila</span></div><div><b>${h.length}</b><span>esercizi fatti</span></div><div><b>${last7.length?Math.round(mean(last7.map(x=>x.s))):'–'}</b><span>media 7 giorni</span></div></div>
   <h3>Pagella della settimana</h3><div id="week">${weekHTML()}</div>
-  <h3>Medaglie</h3>${badgesHTML()}
+  <details class="fold"><summary><h3>Medaglie</h3><span>${(S.badges||[]).length} su ${BADGES.length}</span></summary>${badgesHTML()}</details>
+  </div><div data-tab="rec">
   <h3>Diario vocale</h3><p class="info" style="margin-bottom:8px">Una volta a settimana leggi sempre la stessa frase. Riascoltando la prima pagina accanto all'ultima senti quanto è cambiata la tua voce.</p><div id="diary"></div>
   <h3>Il tuo provino</h3><p class="info" style="margin-bottom:8px">Metti in fila le tue registrazioni migliori in un unico file audio da mandare a una radio, a uno studio di doppiaggio o a un insegnante. Ho già scelto la migliore di ogni area: cambia pure.</p><div id="demo"></div>
+  </div><div data-tab="sum2">
   <h3>Andamento dei voti</h3><div id="trend"></div>
   <h3>Le tue abilità</h3><p class="note" style="margin:0 0 4px">Media dei primi tre tentativi → media degli ultimi tre.</p>${metricRows()}
+  </div><div data-tab="rec2">
   <h3>Prima e dopo</h3><div id="pd"><p class="note">Carico le registrazioni…</p></div>
+  </div><div data-tab="sum3">
   <h3>Media per area</h3>${['dizione','radio','doppiaggio','audiolibri','canto'].map(p=>{const v=area(p);return`<div class="met"><div class="h">${AREA_N[p]}<i>${v==null?'nessun esercizio':v+'/100'}</i></div><div class="bar"><div class="${v!=null&&v<60?'lo':''}" style="width:${v||0}%"></div></div></div>`}).join('')}
   <h3>La tua voce</h3><div class="kpis"><div><span>Nota naturale</span><b style="font-size:24px">${S.base?noteName(S.base):'–'}</b></div><div><span>Estensione</span><b style="font-size:24px">${r?noteName(r.lo)+'–'+noteName(r.hi):'–'}</b></div><div><span>Tipo</span><b style="font-size:20px">${r?voiceType(r):'–'}</b></div></div>
-  <h3>Ultimi esercizi</h3>${h.length?h.slice(-15).reverse().map(x=>`<div class="hrow"><div class="t">${esc(x.n)} <small>· ${dShort(x.d)}</small><div class="bar"><div class="${x.s<60?'lo':''}" style="width:${x.s}%"></div></div></div><b>${x.s}</b></div>`).join(''):'<p class="info">Ancora nessun esercizio: inizia dal Corso.</p>'}
+  <details class="fold"><summary><h3>Ultimi esercizi</h3><span>${Math.min(15,h.length)}</span></summary>${h.length?h.slice(-15).reverse().map(x=>`<div class="hrow"><div class="t">${esc(x.n)} <small>· ${dShort(x.d)}</small><div class="bar"><div class="${x.s<60?'lo':''}" style="width:${x.s}%"></div></div></div><b>${x.s}</b></div>`).join(''):'<p class="info">Ancora nessun esercizio: inizia dal Corso.</p>'}
+  </details>
+  </div><div data-tab="set">
   <h3>Aspetto</h3><div class="row"><label class="chk">Tema <select id="theme">${[['dark','scuro'],['light','chiaro'],['auto','come il telefono']].map(([v,n])=>`<option value="${v}"${(S.theme||'dark')===v?' selected':''}>${n}</option>`).join('')}</select></label><label class="chk"><input type="checkbox" id="big"${S.big?' checked':''}> Testo grande</label></div>
   <h3>Promemoria</h3><p class="info" style="margin-bottom:8px">Aggiungi al calendario del telefono un appuntamento quotidiano con avviso, così non perdi la serie.</p><div class="row"><label class="chk">Ora <input type="time" id="rmt" value="${esc(S.rmt||'19:00')}"></label><button class="sec" id="ics">Aggiungi al calendario</button></div><p class="note" id="rmmsg"></p>
   <h3>Copia dei dati</h3><p class="info" style="margin-bottom:8px">Salva in un file risultati, livelli, testi e impostazioni, e ricaricali su un altro telefono o dopo aver cambiato browser. Le registrazioni audio non sono incluse.</p><div class="row"><button class="sec" id="exp">Salva una copia</button><label class="sec">Carica una copia<input type="file" id="imp" accept=".json,application/json" hidden></label></div><p class="note" id="impmsg"></p>
-  <div class="row" style="margin-top:18px"><button class="sec" id="reset">Azzera risultati e registrazioni</button><span id="rconf"></span></div>`;
+  <div class="row" style="margin-top:18px"><button class="sec" id="reset">Azzera risultati e registrazioni</button><span id="rconf"></span></div>
+  <h3>Guida</h3><div class="row"><button class="sec" id="tourAgain">Rivedi la guida iniziale</button></div></div>`;
+  progTabSet();
   trendObs.disconnect();trendObs.observe($('#trend'));renderPD().then(renderDiary).then(renderDemo);
 }
 
@@ -2622,7 +2707,8 @@ $('#micbtn').addEventListener('click',()=>initMic().then(ok=>{if(ok&&pane==='can
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const sec=b.closest('section');const p=sec?.id.slice(2);
-  if(b.closest('.chips')){sel[p]=b.dataset.id;renderCard(p);return}
+  if(b.dataset.pn){const o=pickOrder(p),i=o.indexOf(sel[p]),j=i<0?0:(i+(+b.dataset.pn)+o.length)%o.length;sel[p]=o[j];renderCard(p);return}
+  if(b.closest('.chips')&&b.dataset.id){sel[p]=b.dataset.id;renderCard(p);const sc=$(`#p-${p} .chips`);if(sc.getBoundingClientRect().top<0)sc.scrollIntoView({block:'start'});return}
   if(b.dataset.go){const[pp,id]=b.dataset.go.split(':');sel[pp]=id;if(location.hash==='#'+pp)show(pp);else location.hash=pp;scrollTo(0,0);return}
   if(b.id==='wgo'){warmStart();return}
   if(b.id==='wpause'){WM.paused=!WM.paused;renderWarm();return}
@@ -2635,6 +2721,8 @@ document.addEventListener('click',e=>{
   if(b.id==='reset2'){S.hist=[];S.range=null;S.base=null;S.voice=null;S.warm=[];S.vow=null;S.plan=null;S.badges=[];S.bd={};S.room=null;S.goalDays=[];S.diary=[];S.styled=[];demoSel=null;save();recClear().then(renderProg);return}
   if(b.id==='dgo'){diaryGo();return}
   if(b.id==='wkimg'){weekImage();return}
+  if(b.dataset.pt){progTab=b.dataset.pt;progTabSet();window.scrollTo({top:$('#prog').getBoundingClientRect().top+scrollY-($('nav').offsetHeight||0)-8});return}
+  if(b.id==='tourAgain'){tourShow(0);return}
   if(b.id==='dmake'){b.disabled=true;demoMake().finally(()=>{b.disabled=false});return}
   if(b.id==='ddl'){const f=$('#dout')._file;if(f)dlBlob(f,f.name);return}
   if(b.id==='dshare'){const f=$('#dout')._file;if(f)navigator.share({files:[f],title:'Il mio provino'}).catch(()=>{});return}
@@ -2736,6 +2824,8 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.id==='rmt'){S.rmt=t.value;save()}});
 applyLook();
 show(location.hash.slice(1)||'corso');
+document.documentElement.style.setProperty('--navh',($('nav').offsetHeight||100)+'px');
+if(!S.tourDone){if(S.hist.length){S.tourDone=1;save()}else tourShow(0)}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
