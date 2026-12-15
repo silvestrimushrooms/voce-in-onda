@@ -190,6 +190,8 @@ h1.brand{display:flex;align-items:center;gap:10px}.hlogo{width:clamp(30px,7vw,40
 #sess .srow{display:flex;align-items:center;gap:8px;max-width:900px;margin:0 auto}#sess .srow span{flex:1;display:flex;flex-direction:column;line-height:1.25}#sess small{color:var(--mute);font-size:12px}#sess b{font-size:15px}#sess button{min-height:44px;padding:0 14px;font-size:15px}#sess .sx{padding:0 12px}
 body.hassess{padding-bottom:calc(84px + env(safe-area-inset-bottom))}html:has(body.hassess){scroll-padding-bottom:100px}
 .search{margin:4px 0 14px}.search input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.search input:focus{outline:2px solid var(--cy);border-color:transparent}.search .plan{margin-top:6px}
+.fbk{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--panel2)}.fbk>span{font-size:14px;color:var(--mute)}.fbk .row{margin-top:6px}.fbk button{min-height:38px;padding:0 14px;font-size:14px}.fbk input{flex:1;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.nstep{background:var(--panel2);border-radius:12px;padding:10px 12px;margin-top:10px}.nstep textarea,#fbtxt{width:100%;font:12px ui-monospace,monospace;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:6px}.hidn{margin:8px 4px 0}.hidn button{min-height:36px;margin-top:6px}
 .bknote{background:var(--panel);border-radius:12px;padding:10px 12px}
 .toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);z-index:100;background:var(--ink);color:var(--bg);font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:0 8px 30px #0008;max-width:90vw;text-align:center;animation:tin .35s ease-out;transition:opacity .5s}.toast.out{opacity:0}
 @keyframes tin{from{transform:translate(-50%,-20px);opacity:0}}
@@ -651,7 +653,7 @@ function renderRes(card,ex,mets,extra=''){
   const sc=ms.length?Math.round(mean(ms.map(m=>m.score))):0;
   const verdict=sc>=85?'Ottimo, voce da onda.':sc>=70?'Buono: lavora sui punti in rosso.':sc>=50?'Ci sei quasi: ripeti con calma.':'Riprova seguendo i consigli.';
   $('.res',card).innerHTML=`<div class="score"><b>${sc}</b><span>/100 · ${verdict}</span></div>`+
-    ms.map(m=>`<div class="met"><div class="h">${esc(m.name)}<i>${esc(m.val)}</i></div><div class="bar"><div class="${m.score<60?'lo':''}" style="width:${m.score}%"></div></div>${m.tip?`<p class="${m.score>=80?'good':''}">${esc(m.tip)}</p>`:''}</div>`).join('')+extra+
+    ms.map(m=>`<div class="met"><div class="h">${esc(m.name)}<i>${esc(m.val)}</i></div><div class="bar"><div class="${m.score<60?'lo':''}" style="width:${m.score}%"></div></div>${m.tip?`<p class="${m.score>=80?'good':''}">${esc(m.tip)}</p>`:''}</div>`).join('')+extra+fbkHTML(ex)+
     `<audio id="pb" controls hidden></audio>${TTS?'<div class="row" style="margin-top:8px"><button class="sec" id="coachAgain">🔊 Riascolta il consiglio</button></div>':''}<div class="cmpbox"></div><div class="nextbox"></div>`;
   setPB();
   const before=curLevel(),tk=dayKey(Date.now()),plan=S.plan&&S.plan.day===tk?S.plan.items:null,doneB=new Set(S.hist.filter(x=>dayKey(x.d)===tk).map(x=>x.id)),leftB=plan?plan.filter(it=>!doneB.has(it.id)):[];
@@ -1709,7 +1711,7 @@ function checkBadges(silent){
   const got=new Set(S.badges||[]),neu=[];
   for(const[id,n,,f]of BADGES){let ok=false;try{ok=f()}catch(e){}if(ok&&!got.has(id)){got.add(id);neu.push(n);S.bd=S.bd||{};S.bd[id]=Date.now()}}
   if(neu.length){S.badges=[...got];save()}
-  if(!silent){if(neu.length)setTimeout(()=>party(),250);goalCheck()}
+  if(!silent){if(neu.length)setTimeout(()=>party(),250);goalCheck();stateSync()}
   return silent?[]:neu;
 }
 function badgesHTML(){
@@ -2595,6 +2597,7 @@ const GROUPS={
  audiolibri:[['Narrazione',['a-narr','a-capitolo','a-tenuta']],['Poesia',['a-poesia']],['Voci dei personaggi',['a-voci']]],
  canto:[['Primi passi',['c-range','c-note','c-sust','c-voc','c-scale']],['Vocalizzi e scale',['c-piano','c-ott','c-min','c-penta','c-terze','c-arp','c-salto','c-crom','c-eco','c-messa']],['Orecchio',['c-staff','c-int']],['Melodie',['c-mel']],['Canta con…',['c-base','c-armonia','c-canone']],['Giochi',['c-gioco']],['Strumenti',['c-tun']]]};
 function pickGroups(p,list){
+  list=list.filter(e=>exVisible(e)||e.id===sel[p]);
   const G=(GROUPS[p]||[]).map(([n,keys])=>({n,l:[]})),rest=[],mine=[];
   const match=(id,k)=>id===k||(k.length<=5&&id.startsWith(k+'-'))||(k==='d-sc'&&/^d-sc\d/.test(id))||(k==='a-voci'&&/^a-voci\d/.test(id));
   for(const e of list){if(e.custom){mine.push(e);continue}
@@ -2612,7 +2615,7 @@ function pickHTML(p,list){
   const done=list.filter(e=>(best(e.id)??0)>=70).length;
   return`<details class="pick"><summary><div class="pt"><small>${esc(gName)} · ${done} superati su ${n} · tocca per scegliere</small><b>${esc(cur?cur.t:sel[p]==='new'?'Nuovo testo':'')}</b></div><span class="pc">Esercizi</span></summary><div class="pg">
   ${G.map(g=>`<h4>${esc(g.n)}</h4><div class="pl">${g.l.map(e=>`<button data-id="${e.id}" class="${e.id===sel[p]?'cur':''}${(best(e.id)??0)>=70?' ok':''}">${esc(e.t)}</button>`).join('')}${g.nw?`<button data-id="new" class="${sel[p]==='new'?'cur':''}">+ Scrivi il tuo testo</button>`:''}</div>`).join('')}
-  <p class="note" style="margin:12px 4px 0">✓ = superato (almeno 70/100).</p></div></details>
+  <p class="note" style="margin:12px 4px 0">✓ = superato (almeno 70/100).</p>${(()=>{const h=list.filter(e=>!exVisible(e)&&e.id!==sel[p]).length;return h?`<p class="note hidn">Altri ${h} esercizi più avanzati compaiono man mano che vai avanti nel corso. <button class="sec" id="showall">Mostrali tutti adesso</button></p>`:''})()}</div></details>
   <div class="pnav"><button data-pn="-1" aria-label="Esercizio precedente">‹ Precedente</button><button data-pn="1" aria-label="Esercizio successivo">Successivo ›</button></div>`;
 }
 
@@ -3389,7 +3392,53 @@ function party(msg){
 function goalCheck(){const tk=dayKey(Date.now());if(S.gday===tk)return;const items=dailyPlan(),td=new Set(S.hist.filter(x=>dayKey(x.d)===tk).map(x=>x.id));if(items.length&&items.every(it=>td.has(it.id))){S.gday=tk;save();setTimeout(()=>party(`Obiettivo del giorno raggiunto! ${streak()} ${streak()===1?'giorno':'giorni'} di fila.`),400)}}
 
 document.addEventListener('input',e=>{if(e.target.id==='q')searchRun(e.target.value)});
+stateSync();
 (()=>{const sp=$('#splash');if(sp&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!sessionStorage.splashed){sessionStorage.splashed=1;sp.hidden=false;setTimeout(()=>sp.classList.add('out'),750);setTimeout(()=>sp.hidden=true,1250)}})();
+/* il voto ti sembra giusto? */
+function fbkHTML(ex){return ex.k==='quiz'?'':`<div class="fbk" data-fex="${ex.id}"><span>Il voto ti sembra giusto?</span><div class="row"><button class="sec" data-fbv="-1">Troppo basso</button><button class="sec" data-fbv="0">Giusto</button><button class="sec" data-fbv="1">Troppo alto</button></div></div>`}
+function fbkVote(box,v){
+  const id=box.dataset.fex,ex=allEx().find(e=>e.id===id),h=[...S.hist].reverse().find(x=>x.id===id);if(!ex||!h)return;
+  S.fb=(S.fb||[]).filter(f=>f.hd!==h.d);S.fb.push({hd:h.d,d:Date.now(),id,t:ex.t,s:h.s,v,m:h.m,note:''});if(S.fb.length>300)S.fb.shift();save();
+  box.innerHTML=`<span>${v===0?'Grazie! Lo segno.':'Grazie: lo segno per tarare meglio i voti.'}</span><div class="row"><input class="fbnote" maxlength="200" placeholder="Vuoi dire perché? (facoltativo)"><button class="sec" data-fbn="1">Salva</button></div>`;
+}
+function fbkNote(box){const t=$('.fbnote',box).value.trim(),f=(S.fb||[])[S.fb.length-1];if(f&&t){f.note=t;save()}box.innerHTML='<span>Nota salvata. Le trovi in Progressi → Impostazioni.</span>'}
+function fbkText(){
+  const F=S.fb||[];if(!F.length)return'';const V={'-1':'troppo basso','0':'giusto','1':'troppo alto'};
+  const by={};F.forEach(f=>(by[f.id]=by[f.id]||[]).push(f));
+  const head=`Note sui voti di Voce in onda (${F.length} ${F.length>1?'note':'nota'}, dal ${new Date(F[0].d).toLocaleDateString('it-IT')} al ${new Date(F[F.length-1].d).toLocaleDateString('it-IT')})\nVoce: ${S.voice==='f'?'acuta':S.voice==='m'?'grave':'non indicata'}${S.range?` · estensione ${noteName(S.range.lo)}–${noteName(S.range.hi)}`:''}${S.micCal?` · microfono calibrato ${S.micCal>0?'+':''}${Math.round(S.micCal)} dB`:''}\n`;
+  return head+Object.values(by).map(l=>{const c=[-1,0,1].map(v=>l.filter(f=>f.v===v).length);return`\n${l[0].t} (${l[0].id}): ${c[0]} troppo basso, ${c[1]} giusto, ${c[2]} troppo alto\n`+l.slice(-6).map(f=>`  - ${f.s}/100 → ${V[f.v]}${f.note?` · "${f.note}"`:''} · ${Object.entries(f.m||{}).map(([k,x])=>`${k} ${x}`).join(', ')}`).join('\n')}).join('\n');
+}
+async function fbkCopy(){const t=fbkText(),o=$('#fbmsg');if(!t){o.textContent='Non hai ancora note.';return}
+  try{await navigator.clipboard.writeText(t);o.textContent='Copiate! Incollale nella chat con Claude.'}catch(e){try{if(navigator.share){await navigator.share({text:t});o.textContent='Fatto.';return}}catch(x){}const ta=$('#fbtxt');ta.hidden=false;ta.value=t;ta.select();o.textContent='Seleziona il testo qui sotto e copialo.'}}
+
+/* modalità semplice */
+const ALWAYS=['c-tun','c-range','r-room','r-stanca','r-resp','d-rip','d-dict','d-quiz','c-gioco','c-staff','r-file'];
+const lvOf=id=>LEVELS.findIndex(l=>l.ids.includes(id));
+const firstOf=id=>Object.values(GROUPS).some(G=>G.some(([n,ks])=>ks[0]===id||(ks[0].length<=5&&id.startsWith(ks[0]+'-')&&!G.some(([,k2])=>k2.includes(id)))));
+function exVisible(e){if(S.simple===false||e.custom)return true;const L=curLevel(),li=lvOf(e.id);if(ALWAYS.includes(e.id)||best(e.id)!=null||firstOf(e.id))return true;return li>=0?li<=L:L>=2}
+
+/* notifiche */
+const VAPID='BNTSGpjptgZr48ZNWUbxbBAWoQWISeXubI_MS7SkKEC8pSMI1AMmgTLOY_iqCqaDvbfM9M4TNz2ZHtH4TmfurR8';
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+function notifHTML(){
+  if(!pushOk()||(!isApp()&&/iPhone|iPad/.test(navigator.userAgent)))return`<p class="info">Le notifiche funzionano solo aprendo l'app <b>dall'icona sulla schermata Home</b> (iPhone con iOS 16.4 o più recente). Aggiungila alla Home da Safari, aprila da lì e torna qui.</p>`;
+  const on=Notification.permission==='granted'&&S.push;
+  return`<p class="info" style="margin-bottom:8px">Ogni sera alle ${(S.nhour||19)}:00 ti arriva un promemoria. Se quel giorno hai già fatto allenamento, ti dice solo a che punto è la tua serie.</p>
+  <div class="row"><button class="${on?'sec':'go'}" id="nOn">${on?'Notifiche attive':'Attiva le notifiche'}</button>${on?'<button class="sec" id="nTest">Prova una notifica</button>':''}</div>
+  ${S.push&&!S.pushSent?`<div class="nstep"><p><b>Ultimo passo:</b> copia questo codice e incollalo nella chat con Claude, che lo collega al servizio dei promemoria.</p><button class="go" id="nCopy">Copia il codice</button><textarea id="nCode" readonly rows="3">${esc(JSON.stringify(S.push))}</textarea><label class="chk"><input type="checkbox" id="nSent"> L'ho già mandato</label></div>`:''}<p class="note" id="nmsg"></p>`;
+}
+async function notifOn(){
+  const o=$('#nmsg');
+  try{const p=await Notification.requestPermission();if(p!=='granted'){o.textContent='Permesso negato. Puoi riattivarlo in Impostazioni → Notifiche → Voce in onda.';return}
+    const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+    const j=sub.toJSON();if(!S.push||S.push.endpoint!==j.endpoint){S.push={endpoint:j.endpoint,keys:j.keys};S.pushSent=false}save();stateSync();renderProg();
+  }catch(e){o.textContent='Non sono riuscito ad attivarle: '+(e.message||e)}
+}
+async function notifTest(){const reg=await navigator.serviceWorker.ready;reg.showNotification('Voce in onda',{body:'Le notifiche funzionano! Ci sentiamo stasera.',icon:'icon-192.png',tag:'prova'})}
+async function stateSync(){try{if(!('caches' in window))return;const tk=dayKey(Date.now()),n=S.hist.filter(x=>dayKey(x.d)===tk).length,c=await caches.open('voce-in-onda-state');await c.put('./__state',new Response(JSON.stringify({day:new Date().toDateString(),done:n,streak:streak()}),{headers:{'Content-Type':'application/json'}}))}catch(e){}}
+
 /* corso */
 let WM=null,instEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(pane==='corso')renderCorso()});
@@ -3546,6 +3595,9 @@ function renderProg(){
   <h3>Microfono</h3><div id="micbox"></div>
   <h3>Allenatore che parla</h3><div class="row"><label class="chk"><input type="checkbox" id="coach"${S.coach!==false?' checked':''}> Dopo ogni esercizio leggi ad alta voce il voto e il consiglio</label><label class="chk">Velocità <select id="coachRate">${[[0.9,'calma'],[1,'normale'],[1.15,'svelta']].map(([v,n])=>`<option value="${v}"${(+S.coachRate||1)===v?' selected':''}>${n}</option>`).join('')}</select></label><button class="sec" id="coachTry">Prova</button></div>
   <h3>Copia di sicurezza</h3><p class="info" style="margin-bottom:8px">I progressi (voti, medaglie, serie, impostazioni) sono salvati solo su questo telefono. Salva ogni tanto una copia in File o iCloud Drive: se cambi telefono o cancelli i dati di Safari, la ripristini da qui. Le registrazioni audio si salvano a parte, con lo ZIP in Registrazioni.</p><div class="row"><button class="go" id="bksave">Salva i progressi</button><label class="sec" style="display:inline-flex;align-items:center;cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px">Ripristina da un file<input type="file" id="bkfile" accept="application/json,.json" hidden></label></div><p class="note"><span class="bkinfo">${bkInfo()}</span> <span id="bkmsg" class="down"></span></p>
+  <h3>Notifiche</h3>${notifHTML()}
+  <h3>Note sui voti</h3><p class="info" style="margin-bottom:8px">Dopo ogni esercizio puoi dire se il voto ti sembra giusto. ${(S.fb||[]).length?`Hai lasciato <b>${S.fb.length}</b> ${S.fb.length>1?'note':'nota'}: copiale e incollale nella chat con Claude, che le usa per tarare i voti sulla tua voce.`:'Per ora non hai lasciato note.'}</p>${(S.fb||[]).length?'<div class="row"><button class="go" id="fbcopy">Copia le note per Claude</button><button class="sec" id="fbclear">Cancella le note</button></div><p class="note" id="fbmsg"></p><textarea id="fbtxt" rows="6" hidden></textarea>':''}
+  <h3>Esercizi da mostrare</h3><label class="chk"><input type="checkbox" id="simple"${S.simple!==false?' checked':''}> Mostra solo gli esercizi adatti al mio livello (gli altri compaiono man mano che vai avanti; la ricerca li trova sempre tutti)</label>
   <h3>Suoni di festa</h3><label class="chk"><input type="checkbox" id="fx"${S.fx!==false?' checked':''}> Un piccolo suono e i coriandoli quando prendi una medaglia o finisci l'allenamento</label>
   <h3>Promemoria</h3><p class="info" style="margin-bottom:8px">Aggiungi al calendario del telefono un appuntamento quotidiano con avviso, così non perdi la serie.</p><div class="row"><label class="chk">Ora <input type="time" id="rmt" value="${esc(S.rmt||'19:00')}"></label><button class="sec" id="ics">Aggiungi al calendario</button></div><p class="note" id="rmmsg"></p>
   <h3>Copia dei dati</h3><p class="info" style="margin-bottom:8px">Salva in un file risultati, livelli, testi e impostazioni, e ricaricali su un altro telefono o dopo aver cambiato browser. Le registrazioni audio non sono incluse.</p><div class="row"><button class="sec" id="exp">Salva una copia</button><label class="sec">Carica una copia<input type="file" id="imp" accept=".json,application/json" hidden></label></div><p class="note" id="impmsg"></p>
@@ -3587,6 +3639,14 @@ document.addEventListener('click',e=>{
   if(b.id==='dgo'){diaryGo();return}
   if(b.id==='wkimg'){weekImage();return}
   if(b.id==='sessgo'){sessStart();return}
+  if(b.dataset.fbv){fbkVote(b.closest('.fbk'),+b.dataset.fbv);return}
+  if(b.dataset.fbn){fbkNote(b.closest('.fbk'));return}
+  if(b.id==='fbcopy'){fbkCopy();return}
+  if(b.id==='fbclear'){if(confirm('Cancellare tutte le note sui voti?')){S.fb=[];save();renderProg()}return}
+  if(b.id==='showall'){S.simple=false;save();show(pane);return}
+  if(b.id==='nOn'){notifOn();return}
+  if(b.id==='nTest'){notifTest();return}
+  if(b.id==='nCopy'){const t=$('#nCode');navigator.clipboard.writeText(t.value).then(()=>{$('#nmsg').textContent='Codice copiato: incollalo nella chat con Claude.'},()=>{t.select();$('#nmsg').textContent='Seleziona il codice e copialo.'});return}
   if(b.dataset.sess){const k=b.dataset.sess;if(k==='end')sessEnd(false);else sessNext();return}
   if(b.id==='bksave'){bkSave();return}
   if(b.dataset.mon){monOff=Math.min(0,monOff+(+b.dataset.mon));$('#month').innerHTML=monthHTML();return}
@@ -3686,6 +3746,8 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='ptitle'){S.pti
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='bkfile'&&t.files[0]){bkLoad(t.files[0]);t.value='';return}
   if(t.id==='fx'){S.fx=t.checked;save();return}
+  if(t.id==='simple'){S.simple=t.checked;save();return}
+  if(t.id==='nSent'){S.pushSent=t.checked;save();renderProg();return}
   if(t.id==='gob'){S.gob=t.checked;save()}else if(t.id==='gsp'){S.gsp=+t.value;save()}
   else if(t.id==='msp'){S.msp=+t.value;save()}else if(t.id==='mguide'){S.mguide=t.checked;save()}
   else if(t.id==='shp'){S.shp=+t.value;save();const c=t.closest('.card');if(c)showSteps(c)}
