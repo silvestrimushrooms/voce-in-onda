@@ -501,7 +501,8 @@ function formants(b,sr){
 }
 
 async function initMic(){
-  if(an){if(ctx.state!=='running')await ctx.resume();return true}
+  if(an){if(ctx.state!=='running')await ctx.resume().catch(()=>{});const tr=stream&&stream.getAudioTracks()[0];if(!tr||tr.readyState==='ended'||tr.muted){micFix=0;await recoverMic(false)}return true}
+  micAsked=true;try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}
   if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){showErr('Il microfono funziona solo se apri l\'app da un indirizzo https:// (oppure da localhost sul computer).');return false}
   const mb=$('#micbtn strong'),mbOld=mb.textContent;mb.textContent='In attesa del permesso…';
   const slow=setTimeout(()=>showErr('Sto ancora aspettando il permesso al microfono. Se non vedi nessuna richiesta, controlla che il browser possa usare il microfono nelle impostazioni del telefono, poi ricarica la pagina.'),8000);
@@ -509,19 +510,40 @@ async function initMic(){
   catch(e){clearTimeout(slow);mb.textContent=mbOld;showErr(e.name==='NotAllowedError'?'Permesso al microfono negato. Su iPhone: Impostazioni › Safari › Microfono › Consenti. Su Android: tocca il lucchetto accanto all\'indirizzo › Autorizzazioni › Microfono.':'Non riesco ad aprire il microfono ('+esc(e.message||e.name)+').');return false}
   clearTimeout(slow);mb.textContent=mbOld;
   if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
-  audioMode();await ctx.resume();
+  await ctx.resume();watchTrack();
   an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;
   micRaw=ctx.createMediaStreamSource(stream);micGain=ctx.createGain();micGain.gain.value=calGain();micRaw.connect(micGain);micSrc=micGain;micSrc.connect(an);
   buf=new Float32Array(an.fftSize);spec=new Float32Array(an.frequencyBinCount);
   $('#micbtn').hidden=true;$('#mon').classList.add('on');$('#air').textContent='ON AIR';$('#air').classList.add('on');$('#err').hidden=true;
   requestAnimationFrame(loop);micPanel();return true;
 }
+
+/* microfono che si ferma da solo (iPhone): lo riaccendo */
+let deadT=0,deadFails=0,micFix=0,micFixing=false;
+function watchTrack(){const tr=stream&&stream.getAudioTracks()[0];if(!tr)return;tr.onended=()=>{deadT=performance.now()-5000};tr.onmute=()=>{if(!deadT)deadT=performance.now()}}
+async function recoverMic(auto){
+  if(micFixing||(micFix&&performance.now()-micFix<6000))return;micFixing=true;micFix=performance.now();
+  const busy=!!(rec||(mr&&mr.state==='recording')),hadReco=!!recoOn,old=stream;if(auto)deadFails++;
+  try{
+    if(hadReco){try{await stopReco()}catch(e){}reco=null;S.asrBad=true;save();document.querySelectorAll('#asr,#dasr,#iasr,#ivasr').forEach(c=>c.checked=false)}
+    if(ctx&&ctx.state!=='running')await ctx.resume().catch(()=>{});
+    const ns=await navigator.mediaDevices.getUserMedia(micConstraints());
+    if(old)old.getTracks().forEach(t=>t.stop());stream=ns;watchTrack();
+    try{micRaw.disconnect()}catch(e){}micRaw=ctx.createMediaStreamSource(ns);micRaw.connect(micGain);deadT=0;
+    if(mr&&mr.state==='recording'&&mr.stream===old&&mr._ex){const ex=mr._ex;try{mr.onstop=null;mr.ondataavailable=null;mr.stop()}catch(e){}startMR(ex)}
+    if(auto&&busy)party0(hadReco?'Il microfono si era bloccato per il controllo parole: l\'ho riacceso e ho spento il controllo parole su questo telefono. Continua pure.':'Il microfono si era fermato: l\'ho riacceso. Continua pure (se serve, ripeti la frase).');
+  }catch(e){if(auto&&busy)party0('Il microfono si è fermato e non riesco a riaccenderlo. Chiudi l\'app e riaprila.')}
+  micFixing=false;
+}
+function party0(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),5200);setTimeout(()=>t.remove(),5800)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!an)return;const tr=stream&&stream.getAudioTracks()[0];if(!tr||tr.readyState==='ended'||tr.muted){micFix=0;recoverMic(false)}});
 function showErr(h){const e=$('#err');e.innerHTML=h;e.hidden=false}
 
 const f0hist=[];
 function loop(){
   requestAnimationFrame(loop);
   an.getFloatTimeDomainData(buf);
+  {let mx=0;for(let i=0;i<buf.length;i+=8){const v=Math.abs(buf[i]);if(v>mx)mx=v}const tn=performance.now();if(mx<1e-7){if(!deadT)deadT=tn;else if(tn-deadT>1800&&deadFails<2)recoverMic(true)}else{deadT=0;deadFails=0}}
   let[f0,r]=pitch(buf,ctx.sampleRate);
   const now=performance.now();
   if(now<muteUntil)f0=-1;
@@ -580,7 +602,7 @@ function reads(){
 
 /* ---------- registrazione, riascolto, riconoscimento ---------- */
 let mr=null,chunks=[],pbUrl=null,pend=null,lastBlob=null,cmpUrls=[];
-function startMR(exId,st=stream){pend=null;lastBlob=null;try{chunks=[];const m=mr=new MediaRecorder(st);m.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};m.onstop=()=>{const b=new Blob(chunks,{type:m.mimeType||'audio/webm'});if(pbUrl)URL.revokeObjectURL(pbUrl);pbUrl=URL.createObjectURL(b);setPB();lastBlob={ex:exId,b};lastRecBlob=b;trySave()};m.start()}catch(e){mr=null}}
+function startMR(exId,st=stream){pend=null;lastBlob=null;try{chunks=[];const m=mr=new MediaRecorder(st);m._ex=exId;m.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};m.onstop=()=>{const b=new Blob(chunks,{type:m.mimeType||'audio/webm'});if(pbUrl)URL.revokeObjectURL(pbUrl);pbUrl=URL.createObjectURL(b);setPB();lastBlob={ex:exId,b};lastRecBlob=b;trySave()};m.start()}catch(e){mr=null}}
 const DB=(()=>{let p=null;return()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('voceInOnda',1);r.onupgradeneeded=()=>{r.result.createObjectStore('rec',{keyPath:'k',autoIncrement:true}).createIndex('ex','ex')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))})();
 const idbReq=q=>new Promise((res,rej)=>{q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
 async function recList(ex){try{const db=await DB();return(await idbReq(db.transaction('rec').objectStore('rec').index('ex').getAll(ex))).sort((a,b)=>a.d-b.d)}catch(e){return[]}}
@@ -747,14 +769,15 @@ function outCtx(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext
    Al primo tocco: sessione audio da lettore, contesto attivo, voce sintetica sbloccata. */
 const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
 let audioUnlocked=false;
-function audioMode(){try{if(navigator.audioSession)navigator.audioSession.type=stream?'play-and-record':'playback'}catch(e){}}
+function audioMode(){try{if(navigator.audioSession)navigator.audioSession.type=(stream||micAsked)?'auto':'playback'}catch(e){}}
+let micAsked=false;
 function unlockAudio(e){
   audioMode();
   try{const c=outCtx(),b=c.createBuffer(1,1,22050),src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start(0)}catch(e){}
   if(audioUnlocked)return;audioUnlocked=true;
   try{if(!navigator.audioSession){const a=new Audio(SILENT);a.setAttribute('playsinline','');a.play().catch(()=>{})}}catch(e){}
-  const speaksNow=e&&e.target&&e.target.closest&&e.target.closest('#model,#coachAgain,#audiotest,#ivstop,.card #act');
-  try{if(TTS&&!TTS.speaking&&!speaksNow){const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='it-IT';TTS.speak(u)}}catch(e){}
+  const speaksNow=e&&e.target&&e.target.closest&&e.target.closest('#model,#coachAgain,#audiotest,#ivstop,.card #act,#micbtn,button');
+  try{if(TTS&&!TTS.speaking&&!speaksNow&&!stream){const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='it-IT';TTS.speak(u)}}catch(e){}
 }
 ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})});
@@ -788,7 +811,7 @@ function renderCard(p){
     if(ex.reg)h=h.replace(/<h2>.*?<\/h2>/,'<h2>Il tuo accento</h2>')+regHTML();
     if(ex.gen)h+=`<div class="row" style="margin-bottom:8px"><label class="chk">Tipo <select id="genk"><option value="">a sorpresa</option>${Object.entries(GEN).map(([k,v])=>`<option value="${k}"${S.genk===k?' selected':''}>${v.n}</option>`).join('')}</select></label><button class="sec" id="gennew">Nuovo testo</button></div>`;
     if(ex.radio&&!ex.base&&!ex.gen)h+=`<div class="row" style="margin-bottom:8px"><label class="chk">Stile <select id="sty"><option value="">come indicato</option>${Object.entries(STYLES).map(([k,v])=>`<option value="${k}"${S.style===k?' selected':''}>${v.n}</option>`).join('')}</select></label></div>${sx.style?`<p class="goal" style="margin-top:-4px"><b>${esc(sx.style)}</b>: ${esc(STYLES[S.style].d)}</p>`:''}`;
-    h+=`<p class="text">${esc(ex.text)}</p><p class="goal">Obiettivo ritmo: ${fmt(sx.rate[0])}–${fmt(sx.rate[1])} sillabe al secondo.</p><div class="row" style="margin:-6px 0 8px"><label class="chk"><input type="checkbox" id="gob"${S.gob!==false?' checked':''}> Gobbo che scorre</label><label class="chk">Velocità <select id="gsp">${[[0.85,'lenta'],[1,'giusta'],[1.15,'veloce']].map(([v,n])=>`<option value="${v}"${(+S.gsp||1)===v?' selected':''}>${n}</option>`).join('')}</select></label></div><div class="row"><button class="go" id="act">Registra</button>${TTS&&!ex.base?'<button class="sec" id="model">Ascolta il modello</button>':''}<span class="timer"></span>${SR&&ex.asr!==false?'<label class="chk"><input type="checkbox" id="asr" checked> Controllo parole</label>':''}</div>`;
+    h+=`<p class="text">${esc(ex.text)}</p><p class="goal">Obiettivo ritmo: ${fmt(sx.rate[0])}–${fmt(sx.rate[1])} sillabe al secondo.</p><div class="row" style="margin:-6px 0 8px"><label class="chk"><input type="checkbox" id="gob"${S.gob!==false?' checked':''}> Gobbo che scorre</label><label class="chk">Velocità <select id="gsp">${[[0.85,'lenta'],[1,'giusta'],[1.15,'veloce']].map(([v,n])=>`<option value="${v}"${(+S.gsp||1)===v?' selected':''}>${n}</option>`).join('')}</select></label></div><div class="row"><button class="go" id="act">Registra</button>${TTS&&!ex.base?'<button class="sec" id="model">Ascolta il modello</button>':''}<span class="timer"></span>${SR&&ex.asr!==false?'<label class="chk"><input type="checkbox" id="asr"'+(S.asrBad?'':' checked')+'> Controllo parole</label>':''}</div>`;
     if(ex.rip)h+=ripHTML();
     if(ex.custom)h+=`<div class="row" style="margin-top:10px"><button class="sec" id="cedit">Modifica</button><button class="sec" id="cdel">Elimina</button><span id="cdc"></span></div>`;
   }else if(ex.k==='melody'){
@@ -807,7 +830,7 @@ function renderCard(p){
   }else if(ex.k==='metro'){
     h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Sillabe <select id="msy">${Object.entries(MSYLN).map(([k,v])=>`<option value="${k}"${(S.msy||'ptk')===k?' selected':''}>${esc(v)}</option>`).join('')}</select></label><label class="chk">Velocità <select id="mbpm">${[60,80,100,120,140,160,180,200,220].map(v=>`<option value="${v}"${(+S.mbpm||100)===v?' selected':''}>${v} al minuto</option>`).join('')}</select></label></div><div class="msyl" id="msyl"></div><p class="note" id="mbest"></p><div class="row"><button class="go" id="act">Inizia</button><span class="timer"></span></div>`;
   }else if(ex.k==='interview'){
-    h+=`<p class="goal" id="ivn"></p><p class="text" id="ivq" style="font-size:20px">Premi Inizia: il conduttore ti fa la prima domanda.</p><div class="row"><button class="go" id="act">Inizia l'intervista</button><button class="sec" id="ivstop" hidden>Termina</button>${SR?'<label class="chk"><input type="checkbox" id="ivasr" checked> Conta le parole riempitive</label>':''}<span class="timer"></span></div>`;
+    h+=`<p class="goal" id="ivn"></p><p class="text" id="ivq" style="font-size:20px">Premi Inizia: il conduttore ti fa la prima domanda.</p><div class="row"><button class="go" id="act">Inizia l'intervista</button><button class="sec" id="ivstop" hidden>Termina</button>${SR?'<label class="chk"><input type="checkbox" id="ivasr"'+(S.asrBad?'':' checked')+'> Conta le parole riempitive</label>':''}<span class="timer"></span></div>`;
   }else if(ex.k==='fatigue'){
     const H=(S.fat||[]).slice(-7);
     h+=`<p class="big" id="fstep" style="font-size:22px;line-height:1.3;min-height:1.3em"></p><div class="row"><button class="go" id="act">Inizia il controllo</button><span class="timer"></span></div>${H.length?`<p class="note" style="margin-top:10px">Ultimi controlli: ${H.map(x=>`${dShort(x.d)} ${x.stab} cent`).join(' · ')}</p>`:''}`;
@@ -826,7 +849,7 @@ function renderCard(p){
   }else if(ex.k==='podcast'){
     h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Titolo <input id="ptitle" maxlength="40" value="${esc(S.ptitle||'')}" placeholder="Il mio podcast" style="min-width:10em"></label><label class="chk">Musica <select id="pmus">${Object.entries(PMUS).map(([k,v])=>`<option value="${k}"${(S.pmus||'morbido')===k?' selected':''}>${v.n}</option>`).join('')}</select></label></div><label class="chk"><input type="checkbox" id="pbed"${S.pbed!==false?' checked':''}> Musica di sottofondo mentre parli (si abbassa da sola quando parli)</label><textarea id="pnotes" rows="3" placeholder="Scaletta: scrivi qui i punti di cui vuoi parlare">${esc(S.pnotes||'')}</textarea><div class="row"><button class="go" id="act">Inizia la puntata</button><button class="sec" id="pjing" disabled>Stacco musicale</button><button class="sec" id="plisten">Ascolta la musica</button><span class="timer"></span></div>`;
   }else if(ex.k==='duel'){
-    h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Primo <input id="dn1" maxlength="16" value="${esc(S.dn1||'')}" placeholder="Giocatore 1" style="width:8em"></label><label class="chk">Secondo <input id="dn2" maxlength="16" value="${esc(S.dn2||'')}" placeholder="Giocatore 2" style="width:8em"></label></div><div class="row" style="margin-bottom:6px"><label class="chk">Sfida <select id="dtype">${Object.entries(DUEL).map(([k,v])=>`<option value="${k}"${(S.dtype||'lettura')===k?' selected':''}>${v.n}</option>`).join('')}</select></label>${SR?'<label class="chk"><input type="checkbox" id="dasr" checked> Controllo parole</label>':''}</div><p class="text"></p><p class="goal" id="dwho"></p><div class="row"><button class="go" id="act">Inizia</button><span class="timer"></span></div>`;
+    h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Primo <input id="dn1" maxlength="16" value="${esc(S.dn1||'')}" placeholder="Giocatore 1" style="width:8em"></label><label class="chk">Secondo <input id="dn2" maxlength="16" value="${esc(S.dn2||'')}" placeholder="Giocatore 2" style="width:8em"></label></div><div class="row" style="margin-bottom:6px"><label class="chk">Sfida <select id="dtype">${Object.entries(DUEL).map(([k,v])=>`<option value="${k}"${(S.dtype||'lettura')===k?' selected':''}>${v.n}</option>`).join('')}</select></label>${SR?'<label class="chk"><input type="checkbox" id="dasr"'+(S.asrBad?'':' checked')+'> Controllo parole</label>':''}</div><p class="text"></p><p class="goal" id="dwho"></p><div class="row"><button class="go" id="act">Inizia</button><span class="timer"></span></div>`;
   }else if(ex.k==='harmony'){
     h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Melodia <select id="hmel">${HMEL.map(id=>`<option value="${id}"${S.hmel===id?' selected':''}>${esc((EX.canto.find(e=>e.id===id)||{t:id}).t.replace(/^Melodia: /,''))}</option>`).join('')}</select></label><label class="chk">La tua parte <select id="hup"><option value="1"${S.hup!==false?' selected':''}>terza sopra</option><option value="0"${S.hup===false?' selected':''}>terza sotto</option></select></label></div><div class="big" id="ml" style="font-size:clamp(40px,11vw,64px)">–</div>${gauge}<div class="row"><button class="go" id="act">Canta la tua parte</button><button class="sec" id="hlisten">Ascolta le due voci</button><span class="timer"></span></div>`;
   }else if(ex.k==='vdub'){
@@ -838,7 +861,7 @@ function renderCard(p){
   }else if(ex.k==='names'){
     h+=`<input type="search" id="nq" placeholder="Cerca un nome, per esempio Mbappé" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cerca un nome"><div class="dchips">${NCAT.map(([k,n])=>`<button data-nc="${k}" class="${k==='all'?'cur':''}">${n}</button>`).join('')}</div><div id="nl"></div>`;
   }else if(ex.k==='impro'){
-    h+=`<p class="goal" style="margin-bottom:4px">Il tuo argomento:</p><p class="text"></p><div class="row" style="margin-bottom:8px"><label class="chk">Durata <select id="isec">${[[30,'30 secondi'],[60,'1 minuto'],[120,'2 minuti']].map(([v,n])=>`<option value="${v}"${(+S.isec||60)===v?' selected':''}>${n}</option>`).join('')}</select></label>${SR?'<label class="chk"><input type="checkbox" id="iasr" checked> Cerca le parole di riempimento</label>':''}</div><div class="row"><button class="go" id="act">Inizia</button><button class="sec" id="newt">Altro argomento</button><span class="timer"></span></div>`;
+    h+=`<p class="goal" style="margin-bottom:4px">Il tuo argomento:</p><p class="text"></p><div class="row" style="margin-bottom:8px"><label class="chk">Durata <select id="isec">${[[30,'30 secondi'],[60,'1 minuto'],[120,'2 minuti']].map(([v,n])=>`<option value="${v}"${(+S.isec||60)===v?' selected':''}>${n}</option>`).join('')}</select></label>${SR?'<label class="chk"><input type="checkbox" id="iasr"'+(S.asrBad?'':' checked')+'> Cerca le parole di riempimento</label>':''}</div><div class="row"><button class="go" id="act">Inizia</button><button class="sec" id="newt">Altro argomento</button><span class="timer"></span></div>`;
   }else if(ex.k==='voices'){
     h+=`<p class="text"></p><div class="row"><button class="go" id="act">Inizia a leggere</button><span class="timer"></span></div>`;
   }else if(ex.k==='echo'){
