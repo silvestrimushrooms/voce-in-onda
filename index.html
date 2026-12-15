@@ -190,6 +190,8 @@ h1.brand{display:flex;align-items:center;gap:10px}.hlogo{width:clamp(30px,7vw,40
 #sess .srow{display:flex;align-items:center;gap:8px;max-width:900px;margin:0 auto}#sess .srow span{flex:1;display:flex;flex-direction:column;line-height:1.25}#sess small{color:var(--mute);font-size:12px}#sess b{font-size:15px}#sess button{min-height:44px;padding:0 14px;font-size:15px}#sess .sx{padding:0 12px}
 body.hassess{padding-bottom:calc(84px + env(safe-area-inset-bottom))}html:has(body.hassess){scroll-padding-bottom:100px}
 .search{margin:4px 0 14px}.search input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.search input:focus{outline:2px solid var(--cy);border-color:transparent}.search .plan{margin-top:6px}
+.lyrbox{background:var(--panel2);border-radius:14px;padding:10px 14px;margin:0 0 10px;font:600 19px/1.5 Inter,sans-serif}.lyrbox .ll{margin:2px 0}.lyrbox span.past{color:var(--mute)}.lyrbox span.on,#lyr span.on{color:var(--cy);text-decoration:underline;text-underline-offset:4px}
+#lyr{position:absolute;left:12px;right:12px;top:12px;pointer-events:none;background:linear-gradient(#140e18f2 70%,transparent);border-radius:12px 12px 0 0;padding:8px 12px 18px;text-align:center}#lyr .lcur{font:800 clamp(20px,5.6vw,28px)/1.25 Archivo,sans-serif}#lyr .lcur span.past{color:#bfadc4}#lyr .lnext{font-size:14px;color:#bfadc4;margin-top:2px}#lyr .lmsg{font-size:14px;font-weight:700;color:#ffb4a8;margin-bottom:2px}
 .fbk{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--panel2)}.fbk>span{font-size:14px;color:var(--mute)}.fbk .row{margin-top:6px}.fbk button{min-height:38px;padding:0 14px;font-size:14px}.fbk input{flex:1;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .nstep{background:var(--panel2);border-radius:12px;padding:10px 12px;margin-top:10px}.nstep textarea,#fbtxt{width:100%;font:12px ui-monospace,monospace;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:6px}.hidn{margin:8px 4px 0}.hidn button{min-height:36px;margin-top:6px}
 .bknote{background:var(--panel);border-radius:12px;padding:10px 12px}
@@ -507,7 +509,7 @@ async function initMic(){
   catch(e){clearTimeout(slow);mb.textContent=mbOld;showErr(e.name==='NotAllowedError'?'Permesso al microfono negato. Su iPhone: Impostazioni › Safari › Microfono › Consenti. Su Android: tocca il lucchetto accanto all\'indirizzo › Autorizzazioni › Microfono.':'Non riesco ad aprire il microfono ('+esc(e.message||e.name)+').');return false}
   clearTimeout(slow);mb.textContent=mbOld;
   if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
-  await ctx.resume();
+  audioMode();await ctx.resume();
   an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;
   micRaw=ctx.createMediaStreamSource(stream);micGain=ctx.createGain();micGain.gain.value=calGain();micRaw.connect(micGain);micSrc=micGain;micSrc.connect(an);
   buf=new Float32Array(an.fftSize);spec=new Float32Array(an.frequencyBinCount);
@@ -741,6 +743,23 @@ function resSiren(card,ex,fr){
 
 /* ---------- toni di riferimento ---------- */
 function outCtx(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running')ctx.resume();return ctx}
+/* iPhone: l'audio parte solo dopo un tocco, e con l'interruttore silenzioso le app web tacciono.
+   Al primo tocco: sessione audio da lettore, contesto attivo, voce sintetica sbloccata. */
+const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+let audioUnlocked=false;
+function audioMode(){try{if(navigator.audioSession)navigator.audioSession.type=stream?'play-and-record':'playback'}catch(e){}}
+function unlockAudio(e){
+  audioMode();
+  try{const c=outCtx(),b=c.createBuffer(1,1,22050),src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start(0)}catch(e){}
+  if(audioUnlocked)return;audioUnlocked=true;
+  try{if(!navigator.audioSession){const a=new Audio(SILENT);a.setAttribute('playsinline','');a.play().catch(()=>{})}}catch(e){}
+  const speaksNow=e&&e.target&&e.target.closest&&e.target.closest('#model,#coachAgain,#audiotest,#ivstop,.card #act');
+  try{if(TTS&&!TTS.speaking&&!speaksNow){const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='it-IT';TTS.speak(u)}}catch(e){}
+}
+['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})});
+function audioTest(){audioMode();outCtx();[67,71,74].forEach((m,i)=>tone(m,0.35,i*0.3,false,0.3));
+  setTimeout(()=>{if(TTS){const u=new SpeechSynthesisUtterance('Prova audio: se mi senti, è tutto a posto.');u.lang='it-IT';if(itVoice)u.voice=itVoice;TTS.speak(u)}},1100)}
 function tone(m,dur,when=0,mute=true,vol=0.3){
   outCtx();
   const t=ctx.currentTime+when,o=ctx.createOscillator(),gn=ctx.createGain();
@@ -754,7 +773,7 @@ const setNeedle=(card,c)=>{const n=$('.needle',card);if(n)n.style.left=c==null?'
 const gauge='<div class="gauge"><div class="needle"></div></div><div class="gl"><span>calante −50</span><span>0</span><span>+50 crescente</span></div>';
 
 /* ---------- schede esercizio ---------- */
-function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});roll=null}if(showRun){showRun=null;cleanMix()}if(dub){if(!dub.done)stopMR();dub=null}if(duet||eco){duet=null;eco=null;muteUntil=0}voc=null;impro=null;emo=null;voz=null;tspot=null;game=null;staff=null;quiz=null;if(brz){clearInterval(brz.iv);brz=null}metro=null;if(ivw){ivw=null;if(TTS)TTS.cancel()}fat=null;if(pod){pod.mu.stop();try{micSrc.disconnect(pod.md)}catch(e){}stopMR();pod=null}if(kar){try{kar.src.onended=null;kar.src.stop();kar.gain.disconnect()}catch(e){}if(kar.md)try{micSrc.disconnect(kar.md)}catch(e){}kar=null}if(vd){try{vd.v.pause();vd.v.muted=true;if(vd.mr&&vd.mr.state!=='inactive')vd.mr.stop();if(vd.vs)vd.vs.getTracks().forEach(t=>t.stop())}catch(e){}vd=null}diaryRec=null;ttsStop();if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
+function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});roll=null}if(showRun){showRun=null;cleanMix()}if(dub){if(!dub.done)stopMR();dub=null}if(duet||eco){duet=null;eco=null;muteUntil=0}voc=null;impro=null;emo=null;voz=null;tspot=null;game=null;staff=null;quiz=null;lyrHide();if(brz){clearInterval(brz.iv);brz=null}metro=null;if(ivw){ivw=null;if(TTS)TTS.cancel()}fat=null;if(pod){pod.mu.stop();try{micSrc.disconnect(pod.md)}catch(e){}stopMR();pod=null}if(kar){try{kar.src.onended=null;kar.src.stop();kar.gain.disconnect()}catch(e){}if(kar.md)try{micSrc.disconnect(kar.md)}catch(e){}kar=null}if(vd){try{vd.v.pause();vd.v.muted=true;if(vd.mr&&vd.mr.state!=='inactive')vd.mr.stop();if(vd.vs)vd.vs.getTracks().forEach(t=>t.stop())}catch(e){}vd=null}diaryRec=null;ttsStop();if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
 
 function renderCard(p){
   const list=exList(p),card=$(`#p-${p} .card`);
@@ -797,7 +816,7 @@ function renderCard(p){
   }else if(ex.k==='poem'){
     h+=`<p class="goal" id="ptl"></p><p class="text ptext xtext"></p><div class="row"><button class="go" id="act">Registra</button><button class="sec" id="pnew">Altra poesia</button>${TTS?'<button class="sec" id="model">Ascolta il modello</button>':''}<span class="timer"></span></div>`;
   }else if(ex.k==='canon'){
-    h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Chi parte <select id="cfirst"><option value="0"${S.cfirst!==true?' selected':''}>parte il telefono, entri tu</option><option value="1"${S.cfirst===true?' selected':''}>parti tu, entra il telefono</option></select></label></div><div class="big" id="ml" style="font-size:clamp(34px,10vw,56px)">–</div>${gauge}<div class="row"><button class="go" id="act">Canta il canone</button><button class="sec" id="clisten">Ascolta il canone</button><span class="timer"></span></div>`;
+    h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Chi parte <select id="cfirst"><option value="0"${S.cfirst!==true?' selected':''}>parte il telefono, entri tu</option><option value="1"${S.cfirst===true?' selected':''}>parti tu, entra il telefono</option></select></label></div><p class="goal" id="ml" style="margin:0 0 4px">Il testo:</p><div class="lyrbox" id="clyr">${lyrHTML(-1)}</div>${gauge}<div class="row"><button class="go" id="act">Canta il canone</button><button class="sec" id="clisten">Ascolta il canone</button><span class="timer"></span></div>`;
   }else if(ex.k==='quiz'){
     h+=`<div class="row" style="margin-bottom:6px"><label class="chk">Argomento <select id="qzt">${QZT.map(([k,n])=>`<option value="${k}"${(S.qzt||'misto')===k?' selected':''}>${n}</option>`).join('')}</select></label>${S.qzBest?`<span class="note">Record: ${S.qzBest} punti</span>`:''}</div><p class="note" id="qzn" style="margin:0"></p><div id="qzq"></div><div class="row" id="qzo"></div><p id="qzf" style="min-height:1.4em"></p><div class="row"><button class="go" id="act">Inizia</button></div>`;
   }else if(ex.k==='expr'){
@@ -3220,6 +3239,19 @@ function resPoem(card,ex,fr){
     '<p class="note">Nel testo: / = pausa a fine verso (verde se l\'hai fatta, rossa se manca); ↵ = il verso continua nel successivo (enjambement): lì basta una sospensione leggera, senza fermarsi davvero.</p>');
 }
 
+/* testo del canone, leggibile mentre canti */
+const CTXT=[['Fra','Mar-ti-no','cam-pa-na-ro,'],['dor-mi','tu?','dor-mi','tu?'],['Suo-na','le','cam-pa-ne,','suo-na','le','cam-pa-ne:'],['din','don','dan,','din','don','dan!']];
+const CSYL=(()=>{const o=[];CTXT.forEach((ws,p)=>ws.forEach((w,wi)=>w.split('-').forEach((x,si)=>o.push({p,wi,si,x}))));return o})();
+function lyrLine(p,cur,cls){let k=CSYL.findIndex(o=>o.p===p);return`<div class="${cls}">${CTXT[p].map(w=>w.split('-').map(x=>{const j=k++;return`<span class="${j===cur?'on':j<cur?'past':''}">${esc(x)}</span>`}).join('')).join(' ')}</div>`}
+function lyrHTML(cur){return CTXT.map((ws,p)=>lyrLine(p,cur,'ll')).join('')}
+function lyrShow(card,i,msg){
+  const k=i<0?-1:i,p=k<0?(msg&&msg.end?3:0):CSYL[k].p,key=k+'|'+(msg?msg.t:'');
+  const box=$('#clyr',card);if(box&&box.dataset.k!==key){box.dataset.k=key;box.innerHTML=lyrHTML(msg&&msg.end?999:k)}
+  let ov=$('#lyr');if(!ov){ov=document.createElement('div');ov.id='lyr';$('#mon').appendChild(ov)}
+  if(ov.dataset.k===key)return;ov.dataset.k=key;
+  ov.innerHTML=(msg?`<div class="lmsg">${esc(msg.t)}</div>`:'')+(msg&&msg.end?'':lyrLine(p,k,'lcur')+(p<3?lyrLine(p+1,-1,'lnext'):''));
+}
+function lyrHide(){const ov=$('#lyr');if(ov)ov.remove()}
 /* canone a due voci */
 const CANON={mel:'c-mel-fra',entry:8,tail:24};
 async function canonRun(card,ex,mode){
@@ -3242,17 +3274,16 @@ async function canonRun(card,ex,mode){
   if(mode==='sing'){startMR(ex.id);btn.textContent='Ferma';btn.classList.add('stop')}
   const mon=$('#mon').getBoundingClientRect();if(mon.top<0||mon.bottom>innerHeight)$('#mon').scrollIntoView({block:'start',behavior:'smooth'});
   tick=now=>{if(roll!==R)return;const i=R.notes.findIndex(n=>now>=n.t0&&now<n.t1),n=R.notes[i];let m=null;
-    if(n){$('#ml',card).textContent=n.l;$('.timer',card).textContent=`${i+1}/${R.notes.length}`;
+    if(n){$('#ml',card).textContent='Canta!';$('.timer',card).textContent=`${i+1}/${R.notes.length}`;lyrShow(card,i,null);
       if(mode==='sing'&&live.f0>0){const c=foldC(live.f0,n.m);m=n.m+c/100;setNeedle(card,c)}else setNeedle(card,null);
       if(mode==='sing'&&now-n.t0>Math.min(120,(n.t1-n.t0)*0.3)){n.f++;if(live.f0>0){n.v++;n.c.push(foldC(live.f0,n.m));const g=R.ghost.find(x=>now>=x.t0&&now<x.t1);if(g&&((g.m-n.m)%12+12)%12)n.cm.push(foldC(live.f0,g.m))}}}
-    else if(now<R.t0)$('#ml',card).textContent=String(Math.max(1,Math.ceil((R.t0-now)/1000/beat)));
-    else if(now<R.t0+sec(R.uOff)){$('#ml',card).textContent='Aspetta…';$('.timer',card).textContent=`entri tra ${Math.ceil((R.t0+sec(R.uOff)-now)/1000/beat)}`}
-    else{$('#ml',card).textContent='–';$('.timer',card).textContent=''}
+    else if(now<R.t0+sec(R.uOff)){const left=Math.max(1,Math.ceil((R.t0+sec(R.uOff)-now)/1000/beat)),t=now<R.t0?`Attacco… tu entri tra ${left}`:`Canta il telefono: tu entri tra ${left}`;$('#ml',card).textContent=now<R.t0?String(Math.max(1,Math.ceil((R.t0-now)/1000/beat))):'Aspetta…';$('.timer',card).textContent=`entri tra ${left}`;lyrShow(card,-1,{t})}
+    else{$('#ml',card).textContent='Fine';$('.timer',card).textContent='';lyrShow(card,-1,{t:'Hai finito la tua parte: ascolta la chiusura',end:true})}
     R.tr.push({t:now,m});if(now>R.end+250)canonEnd(card,ex)};
 }
-function canonAbort(card){if(!roll)return;(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});if(roll.mode==='sing')stopMR();roll=null;tick=null;const b=$('#act',card);if(b){b.textContent='Canta il canone';b.classList.remove('stop')}const l=$('#ml',card);if(l)l.textContent='–';$('.timer',card).textContent='';setNeedle(card,null)}
+function canonAbort(card){lyrHide();if(!roll)return;(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});if(roll.mode==='sing')stopMR();roll=null;tick=null;const b=$('#act',card);if(b){b.textContent='Canta il canone';b.classList.remove('stop')}const l=$('#ml',card);if(l)l.textContent='–';$('.timer',card).textContent='';setNeedle(card,null)}
 function canonEnd(card,ex){
-  const R=roll;tick=null;target=null;R.done=true;const btn=$('#act',card);btn.classList.remove('stop');btn.textContent='Canta di nuovo';$('#ml',card).textContent='–';$('.timer',card).textContent='';setNeedle(card,null);
+  lyrHide();const R=roll;tick=null;target=null;R.done=true;const btn=$('#act',card);btn.classList.remove('stop');btn.textContent='Canta di nuovo';$('#ml',card).textContent='–';$('.timer',card).textContent='';setNeedle(card,null);
   if(R.mode!=='sing')return;stopMR();
   R.notes.forEach(n=>{const a=n.c.map(Math.abs).sort((x,y)=>x-y);n.med=a.length?a[a.length>>1]:null;n.ok=noteOk(n)});
   const tot=R.notes.length,ok=R.notes.filter(n=>n.ok).length,sung=R.notes.filter(n=>n.med!=null&&n.v>=3),F=R.notes.reduce((s,n)=>s+n.f,0),V=R.notes.reduce((s,n)=>s+n.v,0),cov=F?V/F:0;
@@ -3595,6 +3626,7 @@ function renderProg(){
   <h3>Microfono</h3><div id="micbox"></div>
   <h3>Allenatore che parla</h3><div class="row"><label class="chk"><input type="checkbox" id="coach"${S.coach!==false?' checked':''}> Dopo ogni esercizio leggi ad alta voce il voto e il consiglio</label><label class="chk">Velocità <select id="coachRate">${[[0.9,'calma'],[1,'normale'],[1.15,'svelta']].map(([v,n])=>`<option value="${v}"${(+S.coachRate||1)===v?' selected':''}>${n}</option>`).join('')}</select></label><button class="sec" id="coachTry">Prova</button></div>
   <h3>Copia di sicurezza</h3><p class="info" style="margin-bottom:8px">I progressi (voti, medaglie, serie, impostazioni) sono salvati solo su questo telefono. Salva ogni tanto una copia in File o iCloud Drive: se cambi telefono o cancelli i dati di Safari, la ripristini da qui. Le registrazioni audio si salvano a parte, con lo ZIP in Registrazioni.</p><div class="row"><button class="go" id="bksave">Salva i progressi</button><label class="sec" style="display:inline-flex;align-items:center;cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px">Ripristina da un file<input type="file" id="bkfile" accept="application/json,.json" hidden></label></div><p class="note"><span class="bkinfo">${bkInfo()}</span> <span id="bkmsg" class="down"></span></p>
+  <h3>Audio</h3><p class="info" style="margin-bottom:8px">Non senti i modelli, le note o la voce dell'allenatore? Controlla questi tre punti: <b>1.</b> l'interruttore silenzioso sul fianco dell'iPhone non deve mostrare l'arancione (o, con il tasto Azione, la modalità silenziosa deve essere spenta); <b>2.</b> alza il volume con i tasti laterali mentre l'app suona; <b>3.</b> se usi cuffie Bluetooth, controlla che siano collegate.</p><div class="row"><button class="go" id="audiotest">🔊 Prova l'audio</button></div>
   <h3>Notifiche</h3>${notifHTML()}
   <h3>Note sui voti</h3><p class="info" style="margin-bottom:8px">Dopo ogni esercizio puoi dire se il voto ti sembra giusto. ${(S.fb||[]).length?`Hai lasciato <b>${S.fb.length}</b> ${S.fb.length>1?'note':'nota'}: copiale e incollale nella chat con Claude, che le usa per tarare i voti sulla tua voce.`:'Per ora non hai lasciato note.'}</p>${(S.fb||[]).length?'<div class="row"><button class="go" id="fbcopy">Copia le note per Claude</button><button class="sec" id="fbclear">Cancella le note</button></div><p class="note" id="fbmsg"></p><textarea id="fbtxt" rows="6" hidden></textarea>':''}
   <h3>Esercizi da mostrare</h3><label class="chk"><input type="checkbox" id="simple"${S.simple!==false?' checked':''}> Mostra solo gli esercizi adatti al mio livello (gli altri compaiono man mano che vai avanti; la ricerca li trova sempre tutti)</label>
@@ -3639,6 +3671,7 @@ document.addEventListener('click',e=>{
   if(b.id==='dgo'){diaryGo();return}
   if(b.id==='wkimg'){weekImage();return}
   if(b.id==='sessgo'){sessStart();return}
+  if(b.id==='audiotest'){audioTest();return}
   if(b.dataset.fbv){fbkVote(b.closest('.fbk'),+b.dataset.fbv);return}
   if(b.dataset.fbn){fbkNote(b.closest('.fbk'));return}
   if(b.id==='fbcopy'){fbkCopy();return}
