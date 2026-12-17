@@ -1,8 +1,8 @@
-name: Promemoria serale
+name: Promemoria del mattino
 on:
   schedule:
-    - cron: '0 17 * * *'   # 19:00 in Italia con l'ora legale
-    - cron: '0 18 * * *'   # 19:00 in Italia con l'ora solare
+    - cron: '0 7 * * *'   # 9:00 in Italia con l'ora legale
+    - cron: '0 8 * * *'   # 9:00 in Italia con l'ora solare
   workflow_dispatch:
     inputs:
       force:
@@ -28,6 +28,6 @@ jobs:
           PUSH_SUBS: ${{ secrets.PUSH_SUBS }}
           VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
-          NOTIFY_HOUR: ${{ vars.NOTIFY_HOUR }}
+          NOTIFY_HOUR: 9
           FORCE: ${{ inputs.force }}
           SCHEDULE: ${{ github.event.schedule }}

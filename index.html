@@ -43,7 +43,7 @@ header h1{font-size:clamp(26px,6vw,36px);font-weight:800}
 #mon.on #cv{height:clamp(120px,22vh,220px)}
 #mon.on .reads{margin-top:6px;gap:6px}#mon.on .reads div{padding:4px 10px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px}
 #mon.on .reads div>span:first-child{width:100%;font-size:12px}#mon.on .reads b{font-size:clamp(18px,5vw,26px)}#mon.on .reads span{font-size:12px}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;text-decoration:none;color:var(--mute);font-weight:600;font-size:clamp(12px,3.4vw,15px);background:var(--panel);padding:0 2px}
 nav a.cur{background:var(--ink);color:var(--bg)}
 nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
@@ -192,6 +192,20 @@ body.hassess{padding-bottom:calc(84px + env(safe-area-inset-bottom))}html:has(bo
 .search{margin:4px 0 14px}.search input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.search input:focus{outline:2px solid var(--cy);border-color:transparent}.search .plan{margin-top:6px}
 .lyrbox{background:var(--panel2);border-radius:14px;padding:10px 14px;margin:0 0 10px;font:600 19px/1.5 Inter,sans-serif}.lyrbox .ll{margin:2px 0}.lyrbox span.past{color:var(--mute)}.lyrbox span.on,#lyr span.on{color:var(--cy);text-decoration:underline;text-underline-offset:4px}
 #lyr{position:absolute;left:12px;right:12px;top:12px;pointer-events:none;background:linear-gradient(#140e18f2 70%,transparent);border-radius:12px 12px 0 0;padding:8px 12px 18px;text-align:center}#lyr .lcur{font:800 clamp(20px,5.6vw,28px)/1.25 Archivo,sans-serif}#lyr .lcur span.past{color:#bfadc4}#lyr .lnext{font-size:14px;color:#bfadc4;margin-top:2px}#lyr .lmsg{font-size:14px;font-weight:700;color:#ffb4a8;margin-bottom:2px}
+.back{display:block;color:var(--mute);text-decoration:none;font-size:14px;padding:4px 2px 10px}.back b{color:var(--ink)}
+.oggi h2{font-size:clamp(28px,8vw,40px);margin:2px 0 6px}.odate{color:var(--mute);text-transform:capitalize}.ostreak{color:var(--mute);margin-bottom:12px}.ostreak b{color:var(--red);font:800 20px Archivo,sans-serif}
+.msteps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}.msteps li{display:flex;align-items:center;gap:12px;background:var(--panel2);border-radius:14px;padding:10px 12px}.msteps li>i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:800;flex:none}.msteps li span{flex:1;display:flex;flex-direction:column;line-height:1.3}.msteps small{color:var(--mute);font-size:13px}.msteps em{font:800 20px Archivo,sans-serif;font-style:normal}
+.msteps li.done>i{background:var(--cy);color:#10201e}.msteps li.cur{outline:2px solid var(--red)}.msteps li.cur>i{background:var(--red);color:#fff}
+.mgo{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;font-size:21px;margin:4px 0 10px}.mgo small{font:600 13px Inter,sans-serif;opacity:.9}
+.mset{margin:6px 0 4px;color:var(--mute)}.mset summary{cursor:pointer;font-size:14px}.mset .row{margin:8px 0}
+.mvote{text-align:center;padding:8px 0 4px}.mvote small{color:var(--mute)}.mvote b{display:block;font:800 clamp(64px,20vw,96px)/1 Archivo,sans-serif;margin:4px 0}.mvote span{font-weight:600}
+.mparts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}.mparts div{background:var(--panel2);border-radius:12px;padding:8px 12px;text-align:center;min-width:84px}.mparts b{display:block;font:800 22px Archivo,sans-serif}.mparts small{color:var(--mute);font-size:12px}
+.mtip{background:var(--panel2);border-left:4px solid var(--cy);border-radius:10px;padding:10px 12px;margin:10px 0}
+.mtrend{display:flex;gap:6px;align-items:flex-end;height:70px;margin:12px 0 0}.mtrend div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}.mtrend i{width:100%;max-width:28px;background:var(--cy);border-radius:6px 6px 2px 2px}.mtrend small{color:var(--mute);font-size:11px;text-transform:uppercase}
+.mdone{text-align:center;background:var(--panel2);border-radius:14px;padding:12px;margin-bottom:8px}.mdone b{display:block;font:800 22px Archivo,sans-serif}.mdone span{color:var(--mute)}
+.olib{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:16px;padding:14px 16px;margin:14px 0}.olib span{flex:1;display:flex;flex-direction:column}.olib small{color:var(--mute)}.olib>b{font-size:26px;color:var(--mute)}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.area{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--panel2);border-radius:14px;padding:12px}.area b{font:800 18px Archivo,sans-serif}.area small{color:var(--mute);font-size:13px;line-height:1.3}.area em{font-style:normal;font-size:12px;color:var(--cy);margin-top:4px}.area:last-child{grid-column:1/-1}
+.lsec{background:var(--panel2);border-radius:14px;padding:10px 12px;margin:8px 0}.lsec>summary{cursor:pointer;display:flex;flex-direction:column}.lsec>summary small{color:var(--mute)}
 .fbk{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--panel2)}.fbk>span{font-size:14px;color:var(--mute)}.fbk .row{margin-top:6px}.fbk button{min-height:38px;padding:0 14px;font-size:14px}.fbk input{flex:1;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .nstep{background:var(--panel2);border-radius:12px;padding:10px 12px;margin-top:10px}.nstep textarea,#fbtxt{width:100%;font:12px ui-monospace,monospace;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:6px}.hidn{margin:8px 4px 0}.hidn button{min-height:36px;margin-top:6px}
 .bknote{background:var(--panel);border-radius:12px;padding:10px 12px}
@@ -213,7 +227,7 @@ canvas.confetti{position:fixed;inset:0;z-index:98;pointer-events:none}
 .dres:empty{display:none}
 input[type=search]{width:100%;font:18px/1.4 Inter,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 @media(prefers-reduced-motion:reduce){.text .gw{transition:none}}
-@media(max-width:700px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav a{min-height:38px;font-size:clamp(11px,3.3vw,15px)}}
+@media(max-width:700px){nav a{min-height:44px;font-size:15px}}
 label.sec{display:inline-flex;align-items:center;cursor:pointer;color:var(--ink)}
 input[type=time]{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 8px}
 .lesson p{margin:0 0 10px}
@@ -257,21 +271,18 @@ input[type=time]{font:inherit;color:var(--ink);background:var(--panel2);border:1
 </div>
 
 <nav>
-  <a href="#corso" data-p="corso">Corso</a>
-  <a href="#dizione" data-p="dizione">Dizione</a>
-  <a href="#radio" data-p="radio">Radio</a>
-  <a href="#doppiaggio" data-p="doppiaggio">Doppiaggio</a>
-  <a href="#audiolibri" data-p="audiolibri">Audiolibri</a>
-  <a href="#canto" data-p="canto">Canto</a>
+  <a href="#corso" data-p="corso">☀︎ Oggi</a>
+  <a href="#esercizi" data-p="esercizi">Esercizi</a>
   <a href="#progressi" data-p="progressi">Progressi</a>
 </nav>
 
 <section id="p-corso"><div class="card" id="corso"></div></section>
-<section id="p-dizione" hidden><div class="chips"></div><div class="card"></div></section>
-<section id="p-radio" hidden><div class="chips"></div><div class="card"></div></section>
-<section id="p-doppiaggio" hidden><div class="chips"></div><div class="card"></div></section>
-<section id="p-audiolibri" hidden><div class="chips"></div><div class="card"></div></section>
-<section id="p-canto" hidden><div class="chips"></div><div class="card"></div></section>
+<section id="p-esercizi" hidden><div class="card" id="lib"></div></section>
+<section id="p-dizione" hidden><a class="back" href="#esercizi">‹ Tutti gli esercizi · <b>Dizione</b></a><div class="chips"></div><div class="card"></div></section>
+<section id="p-radio" hidden><a class="back" href="#esercizi">‹ Tutti gli esercizi · <b>Radio</b></a><div class="chips"></div><div class="card"></div></section>
+<section id="p-doppiaggio" hidden><a class="back" href="#esercizi">‹ Tutti gli esercizi · <b>Doppiaggio</b></a><div class="chips"></div><div class="card"></div></section>
+<section id="p-audiolibri" hidden><a class="back" href="#esercizi">‹ Tutti gli esercizi · <b>Audiolibri</b></a><div class="chips"></div><div class="card"></div></section>
+<section id="p-canto" hidden><a class="back" href="#esercizi">‹ Tutti gli esercizi · <b>Canto</b></a><div class="chips"></div><div class="card"></div></section>
 <section id="p-progressi" hidden><div class="card" id="prog"></div></section>
 
 <footer>Le misure sono stime fatte con il microfono del telefono: usale come guida per allenarti, non come diagnosi. Per risultati migliori usa le cuffie, stai in una stanza silenziosa e tieni il telefono a 20–30 cm dalla bocca.</footer>
@@ -681,7 +692,7 @@ function renderRes(card,ex,mets,extra=''){
     `<audio id="pb" controls hidden></audio>${TTS?'<div class="row" style="margin-top:8px"><button class="sec" id="coachAgain">🔊 Riascolta il consiglio</button></div>':''}<div class="cmpbox"></div><div class="nextbox"></div>`;
   setPB();
   const before=curLevel(),tk=dayKey(Date.now()),plan=S.plan&&S.plan.day===tk?S.plan.items:null,doneB=new Set(S.hist.filter(x=>dayKey(x.d)===tk).map(x=>x.id)),leftB=plan?plan.filter(it=>!doneB.has(it.id)):[];
-  S.hist.push({d:Date.now(),p:ex.p,id:ex.id,n:ex.t,s:sc,m:Object.fromEntries(ms.map(m=>[m.name,m.score]))});if(S.hist.length>800)S.hist.shift();save();
+  S.hist.push({d:Date.now(),p:ex.p,id:ex.id,n:ex.t,s:sc,m:Object.fromEntries(ms.map(m=>[m.name,m.score]))});if(S.hist.length>800)S.hist.shift();save();mornResult(ex,sc,ms);
   const after=curLevel();let nx='';const exm=examStep(ex,sc);
   if(after>before)nx+=`<div class="lvup"><b>Livello completato!</b> ${after<LEVELS.length?'Si sblocca il livello '+(after+1)+': '+esc(LEVELS[after].n)+'.':'Hai finito tutto il corso: ora sei pronto per andare in onda.'}</div>`;
   const leftA=leftB.filter(it=>it.id!==ex.id);let pn=null;
@@ -855,7 +866,7 @@ function renderCard(p){
   }else if(ex.k==='vdub'){
     h+=`<div class="row" style="margin-bottom:10px"><label class="go" style="display:inline-flex;align-items:center;cursor:pointer">Scegli un video<input type="file" id="vfile" accept="video/*" hidden></label></div><div id="vbox"></div><div class="row" style="margin-top:8px"><button class="go" id="act" disabled>Doppia</button><button class="sec" id="vprev" disabled>Guarda con l'audio</button><span class="timer"></span></div><label class="chk"><input type="checkbox" id="vguide"> Senti l'audio originale piano mentre doppi (solo con le cuffie)</label><div id="vout"></div>`;
   }else if(ex.k==='karaoke'){
-    h+=`<div class="row" style="margin-bottom:6px"><label class="go" style="display:inline-flex;align-items:center;cursor:pointer">Scegli una base<input type="file" id="kfile" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg" hidden></label></div><p class="note" id="kst" style="margin:4px 0 8px">${esc(karInfo())}</p><div class="row" style="margin-bottom:8px"><label class="chk"><input type="checkbox" id="kvoc"> Prova a togliere la voce del cantante</label><label class="chk">Volume base <select id="kvol">${[[0.5,'basso'],[0.8,'medio'],[1,'alto']].map(([v,n])=>`<option value="${v}"${(+S.kvol||0.8)===v?' selected':''}>${n}</option>`).join('')}</select></label></div><div class="row"><button class="go" id="act"${karB?'':' disabled'}>Canta</button><button class="sec" id="klisten"${karB?'':' disabled'}>Ascolta la base</button><span class="timer"></span></div><p class="note">Con le cuffie: senza, il microfono sente la base e la misura sbaglia. Togliere la voce funziona solo con le canzoni in cui il cantante è al centro.</p>`;
+    h+=`<div class="row" style="margin-bottom:6px"><label class="go" id="kpick" style="display:inline-flex;align-items:center;cursor:pointer">Scegli una base<input type="file" id="kfile" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg" hidden></label></div><p class="note" id="kst" style="margin:4px 0 8px">${esc(karInfo())}</p><div class="row" style="margin-bottom:8px"><label class="chk"><input type="checkbox" id="kvoc"> Prova a togliere la voce del cantante</label><label class="chk">Volume base <select id="kvol">${[[0.5,'basso'],[0.8,'medio'],[1,'alto']].map(([v,n])=>`<option value="${v}"${(+S.kvol||0.8)===v?' selected':''}>${n}</option>`).join('')}</select></label></div><div class="row"><button class="go" id="act"${karB?'':' disabled'}>Canta</button><button class="sec" id="klisten"${karB?'':' disabled'}>Ascolta la base</button><span class="timer"></span></div><p class="note">Con le cuffie: senza, il microfono sente la base e la misura sbaglia. Togliere la voce funziona solo con le canzoni in cui il cantante è al centro.</p>`;
   }else if(ex.k==='emo'){
     h+=`<div class="row" style="margin-bottom:4px"><label class="chk">Frase <select id="etxt">${EMO_TXT.map((t,i)=>`<option value="${i}"${(+S.emot||0)===i?' selected':''}>${esc(t.slice(0,34))}…</option>`).join('')}</select></label></div><div class="steps" id="esteps"></div><p class="text"></p><div class="row"><button class="go" id="act">Inizia</button><button class="sec" id="eguess"${S.emoProf?'':' disabled'}>Indovina la mia emozione</button><span class="timer"></span></div>`;
   }else if(ex.k==='names'){
@@ -914,6 +925,7 @@ function renderCard(p){
   if(ex.k==='staff')staffView(card);
   if(ex.k==='expr')exprView(card,ex);
   if(ex.k==='poem')poemView(card,ex);
+  if(ex.k==='karaoke')karRestore(card);
   if(ex.k==='metro')metroView(card);
   if(ex.k==='duel'){card._duel={i:0,res:[],first:0,seed:Math.floor(Math.random()*100)};duelView(card)}
   if(ex.k==='names'){card._nc='all';namesRender(card)}
@@ -2154,7 +2166,7 @@ async function karLoad(card,inp){
   const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
   const st=$('#kst',card);st.textContent='Leggo la base…';$('.res',card).innerHTML='';
   try{karB={buf:await outCtx().decodeAudioData(await f.arrayBuffer()),name:f.name}}catch(e){karB=null;st.textContent='Non riesco a leggere questo file. Prova con un mp3, m4a o wav.';return}
-  st.textContent=karInfo();
+  st.textContent=karInfo();karKeep(f).then(()=>karReady(card));
   $('#act',card).disabled=false;$('#klisten',card).disabled=false;
 }
 function karBuf(card){const b=karB.buf;if(!$('#kvoc',card)?.checked||b.numberOfChannels<2)return b;
@@ -2669,11 +2681,11 @@ function progTabSet(){document.querySelectorAll('#prog [data-tab]').forEach(d=>d
 const TOUR=[
  ['Benvenuto in Voce in onda','<p>Qui alleni la <b>dizione</b>, la <b>voce da radio</b>, il <b>doppiaggio</b>, gli <b>audiolibri</b> e il <b>canto</b>.</p><p>Il telefono ascolta la tua voce, la misura e ti dice cosa migliorare. Niente viene inviato: tutto resta sul telefono.</p>'],
  ['Accendi il microfono','<p>Tocca il pulsante rosso <b>Accendi il microfono</b> in alto e consenti l\'accesso.</p><p>Per misure più precise: stanza silenziosa, telefono a 20–30 cm dalla bocca. Per cantare e per gli esercizi con musica, usa le <b>cuffie</b>.</p>'],
- ['Da dove partire','<p>Apri il <b>Corso</b>: ogni giorno l\'<b>Obiettivo del giorno</b> ti propone 4 esercizi, circa 10 minuti, scelti sui tuoi punti deboli.</p><p>Nelle altre sezioni tocca <b>Esercizi</b> per vedere tutto l\'elenco, diviso in gruppi. In <b>Progressi</b> trovi la pagella della settimana.</p>']];
+ ['Da dove partire','<p>Ogni giorno apri <b>Oggi</b>: riscaldamento, lettura a impronta, il voto e per finire la tua canzone. Circa 10 minuti.</p><p>Tutti gli altri esercizi sono in <b>Esercizi</b>, con la ricerca. In <b>Progressi</b> trovi voti, medaglie e impostazioni.</p>']];
 function tourShow(i){
   let el=$('#tour');if(!el){el=document.createElement('div');el.id='tour';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
   const [t,b]=TOUR[i],last=i===TOUR.length-1;
-  el.innerHTML=`<div class="tbox"><div class="tdots">${TOUR.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><h2>${t}</h2>${b}${last?`<p><b>Qual è il tuo obiettivo?</b> Puoi cambiarlo quando vuoi nel Corso.</p><div class="dchips">${Object.entries(PATHS).map(([k,v])=>`<button data-path="${k}" class="${(S.path||'tutto')===k?'cur':''}">${esc(v.n)}</button>`).join('')}</div>`:''}<div class="row"><button class="go" id="tnext">${last?'Inizia dal corso':'Avanti'}</button>${last?'':'<button class="sec" id="tskip">Salta</button>'}</div></div>`;
+  el.innerHTML=`<div class="tbox"><div class="tdots">${TOUR.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><h2>${t}</h2>${b}${last?`<p><b>Qual è il tuo obiettivo?</b> Puoi cambiarlo quando vuoi in Esercizi.</p><div class="dchips">${Object.entries(PATHS).map(([k,v])=>`<button data-path="${k}" class="${(S.path||'tutto')===k?'cur':''}">${esc(v.n)}</button>`).join('')}</div>`:''}<div class="row"><button class="go" id="tnext">${last?'Inizia dal corso':'Avanti'}</button>${last?'':'<button class="sec" id="tskip">Salta</button>'}</div></div>`;
   $('#tnext',el).onclick=()=>{if(last){tourEnd();if(location.hash==='#corso'||!location.hash)show('corso');location.hash='#corso';window.scrollTo(0,0)}else tourShow(i+1)};
   const sk=$('#tskip',el);if(sk)sk.onclick=tourEnd;$('#tnext',el).focus();
 }
@@ -3466,7 +3478,7 @@ async function fbkCopy(){const t=fbkText(),o=$('#fbmsg');if(!t){o.textContent='N
   try{await navigator.clipboard.writeText(t);o.textContent='Copiate! Incollale nella chat con Claude.'}catch(e){try{if(navigator.share){await navigator.share({text:t});o.textContent='Fatto.';return}}catch(x){}const ta=$('#fbtxt');ta.hidden=false;ta.value=t;ta.select();o.textContent='Seleziona il testo qui sotto e copialo.'}}
 
 /* modalità semplice */
-const ALWAYS=['c-tun','c-range','r-room','r-stanca','r-resp','d-rip','d-dict','d-quiz','c-gioco','c-staff','r-file'];
+const ALWAYS=['r-vista','c-base','c-tun','c-range','r-room','r-stanca','r-resp','d-rip','d-dict','d-quiz','c-gioco','c-staff','r-file'];
 const lvOf=id=>LEVELS.findIndex(l=>l.ids.includes(id));
 const firstOf=id=>Object.values(GROUPS).some(G=>G.some(([n,ks])=>ks[0]===id||(ks[0].length<=5&&id.startsWith(ks[0]+'-')&&!G.some(([,k2])=>k2.includes(id)))));
 function exVisible(e){if(S.simple===false||e.custom)return true;const L=curLevel(),li=lvOf(e.id);if(ALWAYS.includes(e.id)||best(e.id)!=null||firstOf(e.id))return true;return li>=0?li<=L:L>=2}
@@ -3479,7 +3491,7 @@ function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,
 function notifHTML(){
   if(!pushOk()||(!isApp()&&/iPhone|iPad/.test(navigator.userAgent)))return`<p class="info">Le notifiche funzionano solo aprendo l'app <b>dall'icona sulla schermata Home</b> (iPhone con iOS 16.4 o più recente). Aggiungila alla Home da Safari, aprila da lì e torna qui.</p>`;
   const on=Notification.permission==='granted'&&S.push;
-  return`<p class="info" style="margin-bottom:8px">Ogni sera alle ${(S.nhour||19)}:00 ti arriva un promemoria. Se quel giorno hai già fatto allenamento, ti dice solo a che punto è la tua serie.</p>
+  return`<p class="info" style="margin-bottom:8px">Ogni mattina alle ${(S.nhour||9)}:00 ti arriva un promemoria: lo tocchi e l'app si apre sulla tua mattina.</p>
   <div class="row"><button class="${on?'sec':'go'}" id="nOn">${on?'Notifiche attive':'Attiva le notifiche'}</button>${on?'<button class="sec" id="nTest">Prova una notifica</button>':''}</div>
   ${S.push&&!S.pushSent?`<div class="nstep"><p><b>Ultimo passo:</b> copia questo codice e incollalo nella chat con Claude, che lo collega al servizio dei promemoria.</p><button class="go" id="nCopy">Copia il codice</button><textarea id="nCode" readonly rows="3">${esc(JSON.stringify(S.push))}</textarea><label class="chk"><input type="checkbox" id="nSent"> L'ho già mandato</label></div>`:''}<p class="note" id="nmsg"></p>`;
 }
@@ -3491,7 +3503,97 @@ async function notifOn(){
   }catch(e){o.textContent='Non sono riuscito ad attivarle: '+(e.message||e)}
 }
 async function notifTest(){const reg=await navigator.serviceWorker.ready;reg.showNotification('Voce in onda',{body:'Le notifiche funzionano! Ci sentiamo stasera.',icon:'icon-192.png',tag:'prova'})}
-async function stateSync(){try{if(!('caches' in window))return;const tk=dayKey(Date.now()),n=S.hist.filter(x=>dayKey(x.d)===tk).length,c=await caches.open('voce-in-onda-state');await c.put('./__state',new Response(JSON.stringify({day:new Date().toDateString(),done:n,streak:streak()}),{headers:{'Content-Type':'application/json'}}))}catch(e){}}
+async function stateSync(){try{if(!('caches' in window))return;const tk=dayKey(Date.now()),n=S.morning&&S.morning.day===tk&&S.morning.step>=5?1:0,c=await caches.open('voce-in-onda-state');await c.put('./__state',new Response(JSON.stringify({day:new Date().toDateString(),done:n,streak:streak()}),{headers:{'Content-Type':'application/json'}}))}catch(e){}}
+
+/* la mattina: riscaldamento, lettura a impronta, voto, canzone */
+const MSTEPS=[['Riscaldamento','la voce si sveglia'],['Lettura a impronta','un testo mai visto'],['Il voto','come è andata'],['La tua canzone','per finire cantando']];
+function morn(){const tk=dayKey(Date.now());if(!S.morning||S.morning.day!==tk)S.morning={day:tk,step:0,warm:null,read:null,song:null,tip:''};return S.morning}
+const mornVote=M=>{const x=[M.warm,M.read].filter(v=>v!=null);return x.length?Math.round(mean(x)):null};
+const mornOn=()=>{const M=morn();return M.step>=1&&M.step<=4};
+function mornLog(){const M=morn(),v=mornVote(M);S.mhist=(S.mhist||[]).filter(h=>h.day!==M.day).concat({day:M.day,d:Date.now(),v,warm:M.warm,read:M.read,song:M.song}).slice(-120);save();stateSync()}
+function greet(){const h=new Date().getHours();return h<12?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera'}
+function mornStepsHTML(M){return`<ol class="msteps">${MSTEPS.map(([t,d],i)=>{const n=i+1,done=M.step>n||(n===4&&M.song!=null),cur=M.step===n&&!done,val=n===1?M.warm:n===2?M.read:n===3?mornVote(M):M.song;
+  return`<li class="${done?'done':''}${cur?' cur':''}"><i>${done?'✓':n}</i><span><b>${t}</b><small>${d}</small></span>${done&&val!=null?`<em>${val}</em>`:''}</li>`}).join('')}</ol>`}
+function mornTrend(){const H=(S.mhist||[]).filter(h=>h.v!=null).slice(-7);if(H.length<2)return'';
+  return`<div class="mtrend">${H.map(h=>`<div><i style="height:${Math.max(6,h.v)}%"></i><small>${new Date(h.d).toLocaleDateString('it-IT',{weekday:'narrow'})}</small></div>`).join('')}</div><p class="note" style="text-align:center;margin:2px 0 0">Il voto delle ultime mattine</p>`}
+function mornVoteHTML(M){
+  const v=mornVote(M),H=(S.mhist||[]).filter(h=>h.day!==M.day&&h.v!=null),prev=H[H.length-1],wk=H.slice(-7).map(h=>h.v),avg=wk.length?Math.round(mean(wk)):null;
+  const verdict=v==null?'':v>=85?'Mattina da professionista.':v>=70?'Bella mattina: c\'è ancora un margine.':v>=50?'Ci sei: domani un po\' meglio.':'Mattina in salita: domani si riparte.';
+  return`<div class="mvote"><small>Il voto di questa mattina</small><b>${v??'–'}</b><span>${verdict}</span></div>
+  <div class="mparts">${M.warm!=null?`<div><b>${M.warm}</b><small>Riscaldamento</small></div>`:''}<div><b>${M.read??'–'}</b><small>Lettura a impronta</small></div>${prev?`<div><b class="${v>=prev.v?'up':'down'}">${v>=prev.v?'+':''}${v-prev.v}</b><small>rispetto a ieri</small></div>`:''}${avg!=null?`<div><b>${avg}</b><small>media 7 giorni</small></div>`:''}</div>
+  ${M.tip?`<p class="mtip"><b>Il consiglio di oggi:</b> ${esc(M.tip)}</p>`:''}${mornTrend()}`;
+}
+function renderOggi(){
+  const M=morn(),el=$('#corso'),hasBase=!!(karB||S.kbase);
+  let main='';
+  if(M.step===0)main=`<button class="go mgo" id="mstart">▶ Inizia la mattina<small>circa 10 minuti · servono le cuffie per la canzone</small></button>
+    <details class="mset"><summary>Impostazioni della mattina</summary><div class="row"><label class="chk">Riscaldamento <select id="wr">${Object.entries(WROUT).map(([k,v])=>`<option value="${k}"${(S.wr||'completo')===k?' selected':''}>${esc(v.n)}</option>`).join('')}</select></label></div><label class="chk"><input type="checkbox" id="wmic"${S.wmic!==false?' checked':''}> Ascolta la mia voce durante il riscaldamento</label><p class="note">La canzone: ${hasBase?`base salvata (${esc(S.kbase||karB.name)}). La cambi nel passo 4.`:'al passo 4 scegli la base della tua canzone; poi resta salvata.'}</p></details>`;
+  else if(M.step===1)main=`<div id="warm"></div><p class="note" style="text-align:center"><button class="sec" id="mskip">Salta il riscaldamento ›</button></p>`;
+  else if(M.step===2)main=`<p class="info">Ora la lettura a impronta: un testo nuovo che scopri mentre leggi.</p><button class="go mgo" id="mnext">Vai alla lettura ›</button>`;
+  else if(M.step===3)main=mornVoteHTML(M)+`<button class="go mgo" id="mnext">🎵 Ora la tua canzone ›</button>`;
+  else if(M.step===4)main=mornVoteHTML(M)+`<button class="go mgo" id="mnext">🎵 Vai alla canzone ›</button>`;
+  else main=`<div class="mdone"><b>Mattina completata 🎉</b><span>${M.song!=null?`Canzone: ${M.song}/100 · `:''}${(S.notif&&S.push)?'domani alle 9 ti chiamo io.':'a domani!'}</span></div>`+mornVoteHTML(M)+`<div class="row" style="justify-content:center"><button class="sec" id="mredo" data-s="2">Rifai la lettura</button><button class="sec" id="mredo4" data-s="4">Ricanta la canzone</button></div>`;
+  el.innerHTML=`<div class="oggi"><small class="odate">${new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</small><h2>${greet()}!</h2>
+    <div class="ostreak"><b>${streak()}</b> ${streak()===1?'giorno':'giorni'} di fila</div>
+    ${mornStepsHTML(M)}${main}</div>
+    ${bkNeed()?`<p class="note bknote">Non perdere i tuoi progressi: <button class="sec" id="bksave">Salva una copia</button> <span class="bkinfo">${bkInfo()}</span></p>`:''}
+    <a class="olib" href="#esercizi"><span><b>Tutti gli esercizi</b><small>dizione, radio, doppiaggio, audiolibri, canto e il corso a livelli</small></span><b>›</b></a>
+    ${installBox()}`;
+  if(M.step===1)renderWarm();
+}
+function mornGo(){const M=morn();
+  if(M.step===2){goEx('radio','r-vista')}
+  else if(M.step===4){goEx('canto','c-base')}
+  else{location.hash='corso';show('corso');scrollTo(0,0)}
+  mornBar();
+}
+function mornBar(){
+  const b=$('#sess');if(sess)return;const M=S.morning&&S.morning.day===dayKey(Date.now())?S.morning:null;
+  if(!M||pane==='corso'||!(M.step===2||M.step===3||M.step===4||(M.step===5&&pane==='canto'&&M.song!=null&&M.justSang))){b.hidden=true;document.body.classList.remove('hassess');return}
+  const n=M.step===5?4:M.step===3?2:M.step,name=MSTEPS[n-1][0],done=M.step===3||M.step===5;
+  b.hidden=false;document.body.classList.add('hassess');
+  b.innerHTML=`<div class="sbar"><div style="width:${(n-(done?0:1))/4*100}%"></div></div><div class="srow"><span><small>La mattina · ${n} di 4</small><b>${name}</b></span><button class="${done?'go':'sec'}" data-morn="next">${M.step===3?'Vedi il voto ›':M.step===5?'Fine ›':'Salta ›'}</button><button class="sec sx" data-morn="pause" aria-label="Metti in pausa la mattina">✕</button></div>`;
+}
+function mornNext(){const M=morn();
+  if(M.step===1){M.step=2}
+  else if(M.step===2){M.step=3;if(M.read==null)M.tip=M.tip||''}
+  else if(M.step===3){M.step=4}
+  else if(M.step===4){M.step=5}
+  else if(M.step===5){M.justSang=false}
+  save();mornLog();
+  if(M.step===3||M.step===5){location.hash='corso';show('corso');scrollTo(0,0);mornBar();if(M.step===5&&M.song!=null)party('Mattina completata! A domani.');return}
+  mornGo();
+}
+function mornWarmDone(sc){const M=morn();if(M.step!==1)return;M.warm=sc;M.step=2;save();mornLog();setTimeout(()=>{if(morn().step===2&&pane==='corso')mornGo()},1500)}
+function mornResult(ex,sc,ms){
+  const M=S.morning;if(!M||M.day!==dayKey(Date.now()))return;
+  if(ex.id==='r-vista'&&M.step===2){M.read=sc;const w=ms.filter(m=>m.tip).sort((a,b)=>a.score-b.score)[0];M.tip=w&&w.score<80?w.tip:'';M.step=3;save();mornLog();mornBar()}
+  else if(ex.id==='c-base'&&M.step===4){M.song=sc;M.step=5;M.justSang=true;save();mornLog();mornBar()}
+}
+function warmScore(){let n=0,ok=0;wSteps().forEach((w,i)=>{if(!w.v)return;n++;const m=WM.res[i];if(m&&m.vs>=2)ok++});return n?Math.round(ok/n*100):null}
+
+/* la tua base resta salvata */
+async function karKeep(f){try{const c=await caches.open('voce-in-onda-state');await c.put('./__base',new Response(f,{headers:{'Content-Type':f.type||'audio/mpeg'}}));S.kbase=f.name;save()}catch(e){}}
+async function karRestore(card){
+  if(karB){karReady(card);return}if(!S.kbase)return;
+  try{const c=await caches.open('voce-in-onda-state'),r=await c.match('./__base');if(!r)return;const st=$('#kst',card);if(st)st.textContent='Carico la tua base…';
+    karB={buf:await outCtx().decodeAudioData(await r.arrayBuffer()),name:S.kbase};karReady(card)}catch(e){}
+}
+function karReady(card){if(!card.isConnected||!$('#kst',card))return;$('#kst',card).textContent=karInfo()+' · salvata';$('#act',card).disabled=false;$('#klisten',card).disabled=false;const l=$('#kpick',card);if(l)l.firstChild.textContent='Cambia base'}
+
+/* la libreria degli esercizi */
+const AREA_D={dizione:'vocali, consonanti, accenti, scioglilingua',radio:'voce da speaker, letture, in onda',doppiaggio:'emozioni, interpretazione, il tuo video',audiolibri:'narrazione, personaggi, poesia',canto:'intonazione, vocalizzi, melodie, la tua base'};
+function renderLib(){
+  const L=curLevel(),all=allEx(),ids=LEVELS.flatMap(l=>l.ids),passed=ids.filter(id=>(best(id)??0)>=PASS).length;
+  $('#lib').innerHTML=`<h2>Tutti gli esercizi</h2><div class="search"><input id="q" type="search" placeholder="🔍  Cerca un esercizio…" aria-label="Cerca un esercizio" autocomplete="off"><div class="plan" id="qres"></div></div>
+  <div class="areas">${['dizione','radio','doppiaggio','audiolibri','canto'].map(p=>{const l=exList(p),d=l.filter(e=>(best(e.id)??0)>=PASS).length;return`<a href="#${p}" class="area"><b>${AREA_T[p]}</b><small>${AREA_D[p]}</small><em>${d} superati su ${l.length}</em></a>`}).join('')}</div>
+  <details class="lsec"><summary><b>Il corso a livelli</b><small>${L<LEVELS.length?`livello ${L+1}: ${esc(LEVELS[L].n)}`:'completato'} · ${passed} su ${ids.length}</small></summary>
+  ${LEVELS.map((lv,i)=>{const lock=i>L,n=lv.ids.filter(id=>(best(id)??0)>=PASS).length;
+    return`<details class="lvl${lock?' lock':''}"${i===L?' open':''}><summary><span>${i+1}. ${esc(lv.n)}</span><small>${lock?'Bloccato':n===lv.ids.length?'Completato':n+' su '+lv.ids.length}</small></summary><div class="plan">${lv.ids.map(id=>{const e=all.find(x=>x.id===id),bs=best(id);
+      return`<button data-go="${e.p}:${id}"${lock?' disabled':''}><span>${esc(e.t)}<br><small>${AREA_N[e.p]}</small></span><b class="${bs>=PASS?'up':''}">${bs==null?(lock?'':'Da fare'):bs}</b></button>`}).join('')}</div></details>`}).join('')}${examsHTML()}</details>
+  <details class="lsec"><summary><b>Il tuo obiettivo</b><small>${esc((PATHS[S.path]||PATHS.tutto).n||'')}</small></summary>${pathHTML()}</details>
+  <details class="lsec"><summary><b>Le lezioni</b><small>teoria breve, da leggere</small></summary>${lessonsHTML()}</details>`;
+}
 
 /* corso */
 let WM=null,instEvt=null;
@@ -3502,20 +3604,7 @@ function installBox(){
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   return`<h3>Installa l'app</h3><p class="info" style="margin-bottom:10px">Avrai l'icona sulla schermata Home e l'app funzionerà anche senza internet.</p>${instEvt?'<button class="go" id="inst">Installa</button>':`<p class="info">${ios?'Su iPhone: tocca Condividi in Safari, poi "Aggiungi alla schermata Home".':'Apri il menu del browser e scegli "Installa app" oppure "Aggiungi a schermata Home".'}</p>`}`;
 }
-function renderCorso(){
-  const L=curLevel(),ids=LEVELS.flatMap(l=>l.ids),tot=ids.length,passed=ids.filter(id=>(best(id)??0)>=PASS).length;
-  const all=allEx();
-  $('#corso').innerHTML=`<div class="search"><input id="q" type="search" placeholder="🔍  Cerca un esercizio…" aria-label="Cerca un esercizio" autocomplete="off"><div class="plan" id="qres"></div></div>`+goalHTML()+(bkNeed()?`<p class="note bknote">Non perdere i tuoi progressi: <button class="sec" id="bksave">Salva una copia</button> <span class="bkinfo">${bkInfo()}</span></p>`:'')+pathHTML()+`<h2>${L<LEVELS.length?`Livello ${L+1}: ${esc(LEVELS[L].n)}`:'Corso completato'}</h2>
-  <p class="info" style="margin-bottom:8px">${passed} esercizi superati su ${tot}. Un esercizio è superato quando arrivi almeno a ${PASS}/100; il livello successivo si sblocca quando li superi tutti.</p><div class="bar thick"><div style="width:${passed/tot*100}%"></div></div>
-  <div id="warm"></div>
-  ${examsHTML()}
-  <h3>I livelli</h3>${LEVELS.map((lv,i)=>{const lock=i>L,n=lv.ids.filter(id=>(best(id)??0)>=PASS).length;
-    return`<details class="lvl${lock?' lock':''}"${i===L?' open':''}><summary><span>${i+1}. ${esc(lv.n)}</span><small>${lock?'Bloccato':n===lv.ids.length?'Completato':n+' su '+lv.ids.length}</small></summary><div class="plan">${lv.ids.map(id=>{const e=all.find(x=>x.id===id),bs=best(id);
-      return`<button data-go="${e.p}:${id}"${lock?' disabled':''}><span>${esc(e.t)}<br><small>${AREA_N[e.p]}</small></span><b class="${bs>=PASS?'up':''}">${bs==null?(lock?'':'Da fare'):bs}</b></button>`}).join('')}</div></details>`}).join('')}
-  ${lessonsHTML()}
-  ${installBox()}`;
-  renderWarm();
-}
+function renderCorso(){renderOggi()}
 function renderWarm(){
   const el=$('#warm');if(!el)return;
   if(wDone){el.innerHTML=`<div class="warm on"><b>Riscaldamento finito: la voce è pronta.</b>${wDone.length?`<ul style="margin:8px 0;padding-left:20px">${wDone.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<button class="sec" id="wdone">Chiudi</button></div>`;return}
@@ -3530,7 +3619,7 @@ let wDone=null;
 async function warmStart(){warmStop();wDone=null;const mic=S.wmic!==false&&wSteps().some(w=>w.v)?await initMic():false;if(pane!=='corso')return;WM={i:0,left:0,paused:false,last:Date.now(),mic,res:[]};WM.iv=setInterval(warmTick,250);warmStepGo()}
 function warmTick(){if(!WM)return;const now=Date.now();if(!WM.paused&&!WM.talk)WM.left-=(now-WM.last)/1000;WM.last=now;if(WM.left<=0&&!WM.talk){warmNext();return}const t=$('#wt');if(t&&!WM.talk){t.textContent=Math.ceil(WM.left);$('#wb').style.width=(1-WM.left/wSteps()[WM.i].d)*100+'%'}}
 function warmNext(){if(!WM)return;WM.res[WM.i]=WM.mon;WM.i++;try{tone(81,0.18)}catch(e){}
-  if(WM.i>=wSteps().length){const sum=WM.mic?warmSum():[];warmStop();wDone=sum;const k=dayKey(Date.now());S.warm=(S.warm||[]).filter(x=>x!==k).concat(k).slice(-400);save();renderCorso();return}
+  if(WM.i>=wSteps().length){const sum=WM.mic?warmSum():[],wsc=WM.mic?warmScore():null;warmStop();wDone=sum;const k=dayKey(Date.now());S.warm=(S.warm||[]).filter(x=>x!==k).concat(k).slice(-400);save();if(morn().step===1){wDone=null;mornWarmDone(wsc)}renderCorso();return}
   warmStepGo()}
 
 /* ---------- progressi ---------- */
@@ -3664,13 +3753,14 @@ function renderProg(){
 
 /* ---------- navigazione ---------- */
 let pane='corso';
-const PANES=['corso','dizione','radio','doppiaggio','audiolibri','canto','progressi'];
+const PANES=['corso','esercizi','dizione','radio','doppiaggio','audiolibri','canto','progressi'];
 function show(p){
   if(!PANES.includes(p))p='corso';
   pane=p;stopAll();freeUrls();if(p!=='corso')warmStop();
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.dataset.p===p));
+  const np=['dizione','radio','doppiaggio','audiolibri','canto'].includes(p)?'esercizi':p;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.dataset.p===np));
   document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=='p-'+p);
-  if(p==='progressi')renderProg();else if(p==='corso')renderCorso();else renderCard(p);
+  if(p==='progressi')renderProg();else if(p==='corso')renderCorso();else if(p==='esercizi')renderLib();else renderCard(p);
+  mornBar();
 }
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 $('#micbtn').addEventListener('click',()=>initMic().then(ok=>{if(ok&&pane==='canto')renderCard('canto')}));
@@ -3694,6 +3784,11 @@ document.addEventListener('click',e=>{
   if(b.id==='dgo'){diaryGo();return}
   if(b.id==='wkimg'){weekImage();return}
   if(b.id==='sessgo'){sessStart();return}
+  if(b.id==='mstart'){const M=morn();M.step=1;save();renderCorso();warmStart();return}
+  if(b.id==='mskip'){warmStop();mornNext();return}
+  if(b.id==='mnext'){const M=morn();if(M.step===3)mornNext();else mornGo();return}
+  if(b.id==='mredo'||b.id==='mredo4'){const M=morn();M.step=+b.dataset.s;if(M.step===2)M.read=null;else M.song=null;save();mornGo();return}
+  if(b.dataset.morn){if(b.dataset.morn==='next'&&morn().step!==3)mornNext();else{location.hash='corso';scrollTo(0,0)}return}
   if(b.id==='audiotest'){audioTest();return}
   if(b.dataset.fbv){fbkVote(b.closest('.fbk'),+b.dataset.fbv);return}
   if(b.dataset.fbn){fbkNote(b.closest('.fbk'));return}

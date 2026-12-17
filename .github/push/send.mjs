@@ -1,9 +1,9 @@
-// Invia il promemoria serale di Voce in onda a tutti i telefoni registrati.
+// Invia il promemoria del mattino di Voce in onda a tutti i telefoni registrati.
 // Le iscrizioni e la chiave privata arrivano dai segreti del repository, mai dal codice.
 import webpush from 'web-push';
 
 const subs = JSON.parse(process.env.PUSH_SUBS || '[]');
-const hour = Number(process.env.NOTIFY_HOUR || 19);
+const hour = Number(process.env.NOTIFY_HOUR || 9);
 const force = process.env.FORCE === 'true';
 const sched = process.env.SCHEDULE || '';
 
@@ -17,7 +17,7 @@ if (!force && sched) {
 if (!subs.length) { console.log('Nessun telefono registrato.'); process.exit(0); }
 
 webpush.setVapidDetails('https://github.com/silvestrimushrooms/voce-in-onda', process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
-const lines = ['10 minuti per la tua voce? Tocca e parti con Allenati adesso.', 'La tua voce ti aspetta: un esercizio e sei in onda.', 'Riscaldamento, obiettivo del giorno e via: 10 minuti.'];
+const lines = ['Buongiorno! Riscaldamento, lettura e la tua canzone: tocca e parti.', 'La tua voce si sveglia con te: 10 minuti e sei in onda.', 'Buongiorno! Oggi che voto prendi? Tocca e scoprilo.'];
 const body = lines[new Date().getDate() % lines.length];
 let ok = 0;
 for (const s of subs) {

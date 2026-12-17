@@ -1,4 +1,4 @@
-const C='voce-in-onda-v4';
+const C='voce-in-onda-v5';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 const FONTS='https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(async c=>{await c.addAll(CORE);try{const r=await fetch(FONTS,{mode:'no-cors'});await c.put(FONTS,r)}catch(err){}}));self.skipWaiting()});
@@ -18,13 +18,13 @@ self.addEventListener('fetch',e=>{
   }));
 });
 
-// promemoria della sera: il testo cambia se oggi l'allenamento è già fatto
+// promemoria del mattino: apre la routine di oggi
 self.addEventListener('push',e=>{
   let d={};try{d=e.data?e.data.json():{}}catch(err){}
   e.waitUntil((async()=>{
     let st=null;try{const c=await caches.open('voce-in-onda-state');const r=await c.match('./__state');if(r)st=await r.json()}catch(err){}
     const today=new Date().toDateString(),done=st&&st.day===today&&st.done>0,sk=st?st.streak||0:0;
-    const body=done?(sk>1?`Allenamento di oggi fatto: serie di ${sk} giorni. A domani!`:'Allenamento di oggi fatto. A domani!'):(sk>0?`Non perdere la serie di ${sk} ${sk>1?'giorni':'giorno'}: bastano 10 minuti.`:(d.body||'10 minuti per la tua voce? Tocca e parti con Allenati adesso.'));
+    const body=done?'La mattina di oggi è già fatta. Ottimo lavoro!':(sk>0?`Buongiorno! Serie di ${sk} ${sk>1?'giorni':'giorno'}: tocca e fai la tua mattina.`:(d.body||'Buongiorno! Riscaldamento, lettura e la tua canzone: tocca e parti.'));
     await self.registration.showNotification(d.title||'Voce in onda',{body,icon:'icon-192.png',badge:'icon-192.png',tag:'promemoria',data:{url:'./#corso'}});
   })());
 });
