@@ -43,7 +43,7 @@ header h1{font-size:clamp(26px,6vw,36px);font-weight:800}
 #mon.on #cv{height:clamp(120px,22vh,220px)}
 #mon.on .reads{margin-top:6px;gap:6px}#mon.on .reads div{padding:4px 10px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px}
 #mon.on .reads div>span:first-child{width:100%;font-size:12px}#mon.on .reads b{font-size:clamp(18px,5vw,26px)}#mon.on .reads span{font-size:12px}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;text-decoration:none;color:var(--mute);font-weight:600;font-size:clamp(12px,3.4vw,15px);background:var(--panel);padding:0 2px}
 nav a.cur{background:var(--ink);color:var(--bg)}
 nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
@@ -206,6 +206,9 @@ body.hassess{padding-bottom:calc(84px + env(safe-area-inset-bottom))}html:has(bo
 .olib{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:16px;padding:14px 16px;margin:14px 0}.olib span{flex:1;display:flex;flex-direction:column}.olib small{color:var(--mute)}.olib>b{font-size:26px;color:var(--mute)}
 .areas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.area{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--panel2);border-radius:14px;padding:12px}.area b{font:800 18px Archivo,sans-serif}.area small{color:var(--mute);font-size:13px;line-height:1.3}.area em{font-style:normal;font-size:12px;color:var(--cy);margin-top:4px}.area:last-child{grid-column:1/-1}
 .lsec{background:var(--panel2);border-radius:14px;padding:10px 12px;margin:8px 0}.lsec>summary{cursor:pointer;display:flex;flex-direction:column}.lsec>summary small{color:var(--mute)}
+.goal2{background:var(--panel2);border-radius:16px;margin:8px 0;padding:0}.goal2>summary{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px;cursor:pointer}.goal2>summary::-webkit-details-marker{display:none}.goal2>summary>i{font-style:normal;font-size:26px;line-height:1}.goal2>summary>span{display:flex;flex-direction:column;gap:2px;flex:1}.goal2 b{font:800 17px Archivo,sans-serif}.goal2 small{color:var(--mute);font-size:13px;line-height:1.35}.goal2 em{font-style:normal;font-size:12px;color:var(--cy);display:flex;align-items:center;gap:8px;margin-top:4px}.goal2[open]>summary{border-bottom:1px solid var(--line)}.goal2 .plan{padding:8px}
+.gbar{display:inline-block;width:70px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.gbar span{display:block;height:100%;background:var(--cy)}
+.olinks{margin:14px 0}.olinks .olib{margin:6px 0}
 .fbk{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--panel2)}.fbk>span{font-size:14px;color:var(--mute)}.fbk .row{margin-top:6px}.fbk button{min-height:38px;padding:0 14px;font-size:14px}.fbk input{flex:1;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .nstep{background:var(--panel2);border-radius:12px;padding:10px 12px;margin-top:10px}.nstep textarea,#fbtxt{width:100%;font:12px ui-monospace,monospace;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:6px}.hidn{margin:8px 4px 0}.hidn button{min-height:36px;margin-top:6px}
 .bknote{background:var(--panel);border-radius:12px;padding:10px 12px}
@@ -227,7 +230,7 @@ canvas.confetti{position:fixed;inset:0;z-index:98;pointer-events:none}
 .dres:empty{display:none}
 input[type=search]{width:100%;font:18px/1.4 Inter,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 @media(prefers-reduced-motion:reduce){.text .gw{transition:none}}
-@media(max-width:700px){nav a{min-height:44px;font-size:15px}}
+@media(max-width:700px){nav a{min-height:44px;font-size:clamp(11px,3.3vw,15px);padding:0 2px}}
 label.sec{display:inline-flex;align-items:center;cursor:pointer;color:var(--ink)}
 input[type=time]{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 8px}
 .lesson p{margin:0 0 10px}
@@ -271,18 +274,22 @@ input[type=time]{font:inherit;color:var(--ink);background:var(--panel2);border:1
 </div>
 
 <nav>
-  <a href="#corso" data-p="corso">☀︎ Oggi</a>
-  <a href="#esercizi" data-p="esercizi">Esercizi</a>
+  <a href="#corso" data-p="corso">Oggi</a>
+  <a href="#scuola" data-p="scuola">Scuola</a>
+  <a href="#lettura" data-p="lettura">Lettura</a>
+  <a href="#canti" data-p="canti">Canto</a>
   <a href="#progressi" data-p="progressi">Progressi</a>
 </nav>
 
 <section id="p-corso"><div class="card" id="corso"></div></section>
-<section id="p-esercizi" hidden><div class="card" id="lib"></div></section>
-<section id="p-dizione" hidden><a class="back" href="#esercizi">‹ Tutti gli esercizi · <b>Dizione</b></a><div class="chips"></div><div class="card"></div></section>
-<section id="p-radio" hidden><a class="back" href="#esercizi">‹ Tutti gli esercizi · <b>Radio</b></a><div class="chips"></div><div class="card"></div></section>
-<section id="p-doppiaggio" hidden><a class="back" href="#esercizi">‹ Tutti gli esercizi · <b>Doppiaggio</b></a><div class="chips"></div><div class="card"></div></section>
-<section id="p-audiolibri" hidden><a class="back" href="#esercizi">‹ Tutti gli esercizi · <b>Audiolibri</b></a><div class="chips"></div><div class="card"></div></section>
-<section id="p-canto" hidden><a class="back" href="#esercizi">‹ Tutti gli esercizi · <b>Canto</b></a><div class="chips"></div><div class="card"></div></section>
+<section id="p-scuola" hidden><div class="card gcard" id="g-scuola"></div></section>
+<section id="p-lettura" hidden><div class="card gcard" id="g-lettura"></div></section>
+<section id="p-canti" hidden><div class="card gcard" id="g-canti"></div></section>
+<section id="p-dizione" hidden><a class="back" href="#scuola"></a><div class="chips"></div><div class="card"></div></section>
+<section id="p-radio" hidden><a class="back" href="#scuola"></a><div class="chips"></div><div class="card"></div></section>
+<section id="p-doppiaggio" hidden><a class="back" href="#scuola"></a><div class="chips"></div><div class="card"></div></section>
+<section id="p-audiolibri" hidden><a class="back" href="#scuola"></a><div class="chips"></div><div class="card"></div></section>
+<section id="p-canto" hidden><a class="back" href="#scuola"></a><div class="chips"></div><div class="card"></div></section>
 <section id="p-progressi" hidden><div class="card" id="prog"></div></section>
 
 <footer>Le misure sono stime fatte con il microfono del telefono: usale come guida per allenarti, non come diagnosi. Per risultati migliori usa le cuffie, stai in una stanza silenziosa e tieni il telefono a 20–30 cm dalla bocca.</footer>
@@ -388,6 +395,7 @@ doppiaggio:[
  {id:'b-spot',t:'Spot doppiato',k:'dub',mood:'da spot',rate:5,pv:[2,5.5],info:'Lo spot di un prodotto inventato, da doppiare sul labiale dell\'attore. Sorridi sull\'ultima frase.',text:'Fresco, leggero, irresistibile. / Il nuovo gelato al limone. / Provalo, e sarà estate tutto l\'anno.'}
 ],
 audiolibri:[
+ {id:'a-libero',t:'Lettura a piacere',k:'free',info:'Apri un tuo libro, scegli quanto tempo leggere e parti. Non conosco il testo, quindi non controllo le parole: ascolto ritmo, pause, scorrevolezza, espressività, volume e se tieni il passo fino alla fine.'},
  {id:'a-narr',t:'Narrazione: il faro',k:'read',book:true,rate:[4,5.2],pv:[1.8,4.2],info:'La voce dell\'audiolibro è calma e vicina: ritmo lento, pause che lasciano immaginare, finali morbidi ma chiari. Leggi come se raccontassi a una persona sola.',text:'Sull\'isola c\'era un faro bianco, alto e un po\' storto, che il vento aveva piegato in cent\'anni di tempeste. Il guardiano si chiamava Elia. Ogni sera saliva i centododici gradini, uno alla volta, contandoli a bassa voce. In cima puliva il vetro con un panno di lana, accendeva la luce e restava a guardare il mare. Non passava quasi mai nessuno. Ma Elia diceva che un faro non si accende per chi passa: si accende per chi potrebbe passare.'},
  {id:'a-poesia',t:'Poesia e metrica',k:'poem',info:'Leggi una poesia famosa: Dante, Leopardi, Carducci, Pascoli, Petrarca, Foscolo. Ti dico se fai la pausa alla fine dei versi, se li leggi interi senza spezzarli e se l\'ultima parola del verso si sente bene. Leggi con calma: la poesia vuole un ritmo più lento della prosa.'},
  {id:'a-voci1',t:'Voci: la volpe e il corvo',k:'voices',info:'Narratore e due personaggi. Dai a ciascuno una voce diversa: il narratore con la tua voce naturale, la volpe più acuta e furba, il corvo più grave e vanitoso. Dopo ogni battuta fermati un attimo: passo alla successiva quando smetti di parlare.',
@@ -807,7 +815,7 @@ const setNeedle=(card,c)=>{const n=$('.needle',card);if(n)n.style.left=c==null?'
 const gauge='<div class="gauge"><div class="needle"></div></div><div class="gl"><span>calante −50</span><span>0</span><span>+50 crescente</span></div>';
 
 /* ---------- schede esercizio ---------- */
-function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});roll=null}if(showRun){showRun=null;cleanMix()}if(dub){if(!dub.done)stopMR();dub=null}if(duet||eco){duet=null;eco=null;muteUntil=0}voc=null;impro=null;emo=null;voz=null;tspot=null;game=null;staff=null;quiz=null;lyrHide();if(brz){clearInterval(brz.iv);brz=null}metro=null;if(ivw){ivw=null;if(TTS)TTS.cancel()}fat=null;if(pod){pod.mu.stop();try{micSrc.disconnect(pod.md)}catch(e){}stopMR();pod=null}if(kar){try{kar.src.onended=null;kar.src.stop();kar.gain.disconnect()}catch(e){}if(kar.md)try{micSrc.disconnect(kar.md)}catch(e){}kar=null}if(vd){try{vd.v.pause();vd.v.muted=true;if(vd.mr&&vd.mr.state!=='inactive')vd.mr.stop();if(vd.vs)vd.vs.getTracks().forEach(t=>t.stop())}catch(e){}vd=null}diaryRec=null;ttsStop();if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
+function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});roll=null}if(showRun){showRun=null;cleanMix()}if(dub){if(!dub.done)stopMR();dub=null}if(duet||eco){duet=null;eco=null;muteUntil=0}voc=null;impro=null;freeR=null;emo=null;voz=null;tspot=null;game=null;staff=null;quiz=null;lyrHide();if(brz){clearInterval(brz.iv);brz=null}metro=null;if(ivw){ivw=null;if(TTS)TTS.cancel()}fat=null;if(pod){pod.mu.stop();try{micSrc.disconnect(pod.md)}catch(e){}stopMR();pod=null}if(kar){try{kar.src.onended=null;kar.src.stop();kar.gain.disconnect()}catch(e){}if(kar.md)try{micSrc.disconnect(kar.md)}catch(e){}kar=null}if(vd){try{vd.v.pause();vd.v.muted=true;if(vd.mr&&vd.mr.state!=='inactive')vd.mr.stop();if(vd.vs)vd.vs.getTracks().forEach(t=>t.stop())}catch(e){}vd=null}diaryRec=null;ttsStop();if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
 
 function renderCard(p){
   const list=exList(p),card=$(`#p-${p} .card`);
@@ -871,6 +879,8 @@ function renderCard(p){
     h+=`<div class="row" style="margin-bottom:4px"><label class="chk">Frase <select id="etxt">${EMO_TXT.map((t,i)=>`<option value="${i}"${(+S.emot||0)===i?' selected':''}>${esc(t.slice(0,34))}…</option>`).join('')}</select></label></div><div class="steps" id="esteps"></div><p class="text"></p><div class="row"><button class="go" id="act">Inizia</button><button class="sec" id="eguess"${S.emoProf?'':' disabled'}>Indovina la mia emozione</button><span class="timer"></span></div>`;
   }else if(ex.k==='names'){
     h+=`<input type="search" id="nq" placeholder="Cerca un nome, per esempio Mbappé" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cerca un nome"><div class="dchips">${NCAT.map(([k,n])=>`<button data-nc="${k}" class="${k==='all'?'cur':''}">${n}</button>`).join('')}</div><div id="nl"></div>`;
+  }else if(ex.k==='free'){
+    h+=`<p class="goal" style="margin-bottom:6px">Prendi il libro che vuoi, mettiti comodo e leggi ad alta voce.</p><div class="row" style="margin-bottom:8px"><label class="chk">Durata <select id="fmin">${[1,3,5].map(v=>`<option value="${v}"${(+S.fmin||3)===v?' selected':''}>${v} ${v>1?'minuti':'minuto'}</option>`).join('')}</select></label></div><div class="bar" style="margin-bottom:10px"><div id="fbar" style="width:0"></div></div><div class="row"><button class="go" id="act">Inizia a leggere</button><span class="timer"></span></div>`;
   }else if(ex.k==='impro'){
     h+=`<p class="goal" style="margin-bottom:4px">Il tuo argomento:</p><p class="text"></p><div class="row" style="margin-bottom:8px"><label class="chk">Durata <select id="isec">${[[30,'30 secondi'],[60,'1 minuto'],[120,'2 minuti']].map(([v,n])=>`<option value="${v}"${(+S.isec||60)===v?' selected':''}>${n}</option>`).join('')}</select></label>${SR?'<label class="chk"><input type="checkbox" id="iasr"'+(S.asrBad?'':' checked')+'> Cerca le parole di riempimento</label>':''}</div><div class="row"><button class="go" id="act">Inizia</button><button class="sec" id="newt">Altro argomento</button><span class="timer"></span></div>`;
   }else if(ex.k==='voices'){
@@ -2648,7 +2658,7 @@ const GROUPS={
  dizione:[['Il tuo ripasso',['d-rip']],['Vocali',['d-e','d-o','d-vow','d-eo','d-voc']],['Consonanti',['d-dop','d-s','d-z','d-gn','d-r','d-gru','d-rad','d-tap']],['Accento e pronuncia',['d-acc','d-reg','d-nomi','d-dict']],['Scioglilingua',['d-sc']],['Quiz',['d-quiz']]],
  radio:[['Benessere della voce',['r-stanca','r-resp']],['Base della voce',['r-nat','r-fiato','r-mmm','r-sir']],['Testi da leggere',['r-ape','r-news','r-lancio','r-spot','r-notte','r-meteo','r-traffico','r-ospite','r-tel','r-classifica','r-cronaca','r-racconto','r-podcast','r-chiusura','r-gen']],['Allenamenti speciali',['r-vista','r-espr','r-metro','r-eco','r-tempo','r-braccio']],['In onda',['r-intervista','r-show','r-pod','r-duel']],['Strumenti',['r-room','r-file']]],
  doppiaggio:[['Interpretazione',['b-calma','b-sorpresa','b-rabbia','b-cartone','b-trailer','b-veloce','b-spot']],['Emozioni',['b-emo']],['Duetti',['b-duo']],['Il tuo video',['b-video']]],
- audiolibri:[['Narrazione',['a-narr','a-capitolo','a-tenuta']],['Poesia',['a-poesia']],['Voci dei personaggi',['a-voci']]],
+ audiolibri:[['Narrazione',['a-libero','a-narr','a-capitolo','a-tenuta']],['Poesia',['a-poesia']],['Voci dei personaggi',['a-voci']]],
  canto:[['Primi passi',['c-range','c-note','c-sust','c-voc','c-scale']],['Vocalizzi e scale',['c-piano','c-ott','c-min','c-penta','c-terze','c-arp','c-salto','c-crom','c-eco','c-messa']],['Orecchio',['c-staff','c-int']],['Melodie',['c-mel']],['Canta con…',['c-base','c-armonia','c-canone']],['Giochi',['c-gioco']],['Strumenti',['c-tun']]]};
 function pickGroups(p,list){
   list=list.filter(e=>exVisible(e)||e.id===sel[p]);
@@ -2681,11 +2691,11 @@ function progTabSet(){document.querySelectorAll('#prog [data-tab]').forEach(d=>d
 const TOUR=[
  ['Benvenuto in Voce in onda','<p>Qui alleni la <b>dizione</b>, la <b>voce da radio</b>, il <b>doppiaggio</b>, gli <b>audiolibri</b> e il <b>canto</b>.</p><p>Il telefono ascolta la tua voce, la misura e ti dice cosa migliorare. Niente viene inviato: tutto resta sul telefono.</p>'],
  ['Accendi il microfono','<p>Tocca il pulsante rosso <b>Accendi il microfono</b> in alto e consenti l\'accesso.</p><p>Per misure più precise: stanza silenziosa, telefono a 20–30 cm dalla bocca. Per cantare e per gli esercizi con musica, usa le <b>cuffie</b>.</p>'],
- ['Da dove partire','<p>Ogni giorno apri <b>Oggi</b>: riscaldamento, lettura a impronta, il voto e per finire la tua canzone. Circa 10 minuti.</p><p>Tutti gli altri esercizi sono in <b>Esercizi</b>, con la ricerca. In <b>Progressi</b> trovi voti, medaglie e impostazioni.</p>']];
+ ['Da dove partire','<p>Ogni giorno apri <b>Oggi</b>: riscaldamento, lettura a impronta, il voto e per finire la tua canzone. Circa 10 minuti.</p><p>Poi scegli un obiettivo in <b>Scuola</b>, <b>Lettura</b> o <b>Canto</b>. In <b>Progressi</b> trovi voti, medaglie e impostazioni.</p>']];
 function tourShow(i){
   let el=$('#tour');if(!el){el=document.createElement('div');el.id='tour';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
   const [t,b]=TOUR[i],last=i===TOUR.length-1;
-  el.innerHTML=`<div class="tbox"><div class="tdots">${TOUR.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><h2>${t}</h2>${b}${last?`<p><b>Qual è il tuo obiettivo?</b> Puoi cambiarlo quando vuoi in Esercizi.</p><div class="dchips">${Object.entries(PATHS).map(([k,v])=>`<button data-path="${k}" class="${(S.path||'tutto')===k?'cur':''}">${esc(v.n)}</button>`).join('')}</div>`:''}<div class="row"><button class="go" id="tnext">${last?'Inizia dal corso':'Avanti'}</button>${last?'':'<button class="sec" id="tskip">Salta</button>'}</div></div>`;
+  el.innerHTML=`<div class="tbox"><div class="tdots">${TOUR.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><h2>${t}</h2>${b}${last?`<p><b>Qual è il tuo obiettivo?</b> Puoi cambiarlo quando vuoi nel corso a livelli, in Scuola.</p><div class="dchips">${Object.entries(PATHS).map(([k,v])=>`<button data-path="${k}" class="${(S.path||'tutto')===k?'cur':''}">${esc(v.n)}</button>`).join('')}</div>`:''}<div class="row"><button class="go" id="tnext">${last?'Inizia dal corso':'Avanti'}</button>${last?'':'<button class="sec" id="tskip">Salta</button>'}</div></div>`;
   $('#tnext',el).onclick=()=>{if(last){tourEnd();if(location.hash==='#corso'||!location.hash)show('corso');location.hash='#corso';window.scrollTo(0,0)}else tourShow(i+1)};
   const sk=$('#tskip',el);if(sk)sk.onclick=tourEnd;$('#tnext',el).focus();
 }
@@ -3537,7 +3547,7 @@ function renderOggi(){
     <div class="ostreak"><b>${streak()}</b> ${streak()===1?'giorno':'giorni'} di fila</div>
     ${mornStepsHTML(M)}${main}</div>
     ${bkNeed()?`<p class="note bknote">Non perdere i tuoi progressi: <button class="sec" id="bksave">Salva una copia</button> <span class="bkinfo">${bkInfo()}</span></p>`:''}
-    <a class="olib" href="#esercizi"><span><b>Tutti gli esercizi</b><small>dizione, radio, doppiaggio, audiolibri, canto e il corso a livelli</small></span><b>›</b></a>
+    <div class="olinks">${Object.entries(GOALS).map(([c,C])=>`<a class="olib" href="#${gHash(c)}"><span><b>${C.t}</b><small>${C.g.map(g=>esc(g.t)).join(' · ')}</small></span><b>›</b></a>`).join('')}</div>
     ${installBox()}`;
   if(M.step===1)renderWarm();
 }
@@ -3581,18 +3591,71 @@ async function karRestore(card){
 }
 function karReady(card){if(!card.isConnected||!$('#kst',card))return;$('#kst',card).textContent=karInfo()+' · salvata';$('#act',card).disabled=false;$('#klisten',card).disabled=false;const l=$('#kpick',card);if(l)l.firstChild.textContent='Cambia base'}
 
-/* la libreria degli esercizi */
-const AREA_D={dizione:'vocali, consonanti, accenti, scioglilingua',radio:'voce da speaker, letture, in onda',doppiaggio:'emozioni, interpretazione, il tuo video',audiolibri:'narrazione, personaggi, poesia',canto:'intonazione, vocalizzi, melodie, la tua base'};
-function renderLib(){
-  const L=curLevel(),all=allEx(),ids=LEVELS.flatMap(l=>l.ids),passed=ids.filter(id=>(best(id)??0)>=PASS).length;
-  $('#lib').innerHTML=`<h2>Tutti gli esercizi</h2><div class="search"><input id="q" type="search" placeholder="🔍  Cerca un esercizio…" aria-label="Cerca un esercizio" autocomplete="off"><div class="plan" id="qres"></div></div>
-  <div class="areas">${['dizione','radio','doppiaggio','audiolibri','canto'].map(p=>{const l=exList(p),d=l.filter(e=>(best(e.id)??0)>=PASS).length;return`<a href="#${p}" class="area"><b>${AREA_T[p]}</b><small>${AREA_D[p]}</small><em>${d} superati su ${l.length}</em></a>`}).join('')}</div>
-  <details class="lsec"><summary><b>Il corso a livelli</b><small>${L<LEVELS.length?`livello ${L+1}: ${esc(LEVELS[L].n)}`:'completato'} · ${passed} su ${ids.length}</small></summary>
-  ${LEVELS.map((lv,i)=>{const lock=i>L,n=lv.ids.filter(id=>(best(id)??0)>=PASS).length;
-    return`<details class="lvl${lock?' lock':''}"${i===L?' open':''}><summary><span>${i+1}. ${esc(lv.n)}</span><small>${lock?'Bloccato':n===lv.ids.length?'Completato':n+' su '+lv.ids.length}</small></summary><div class="plan">${lv.ids.map(id=>{const e=all.find(x=>x.id===id),bs=best(id);
-      return`<button data-go="${e.p}:${id}"${lock?' disabled':''}><span>${esc(e.t)}<br><small>${AREA_N[e.p]}</small></span><b class="${bs>=PASS?'up':''}">${bs==null?(lock?'':'Da fare'):bs}</b></button>`}).join('')}</div></details>`}).join('')}${examsHTML()}</details>
-  <details class="lsec"><summary><b>Il tuo obiettivo</b><small>${esc((PATHS[S.path]||PATHS.tutto).n||'')}</small></summary>${pathHTML()}</details>
-  <details class="lsec"><summary><b>Le lezioni</b><small>teoria breve, da leggere</small></summary>${lessonsHTML()}</details>`;
+/* obiettivi: Scuola, Lettura, Canto */
+const GOALS={
+ scuola:{t:'Scuola',d:'Costruisci la tua voce, un obiettivo alla volta.',g:[
+  {k:'profonda',i:'🌙',t:'Voce più profonda e seducente',d:'Respiro basso, risonanza, voce calda e lenta.',ids:['r-resp','r-fiato','r-mmm','r-nat','r-notte','b-calma','b-trailer','r-spot']},
+  {k:'pulita',i:'✨',t:'Voce più pulita',d:'Suono fermo, senza "ehm", senza aria né fatica.',ids:['c-sust','c-messa','r-sir','r-braccio','r-eco','r-metro','r-stanca','r-room','r-file']},
+  {k:'dizione',i:'🗣️',t:'Voce in dizione',d:'Vocali aperte e chiuse, consonanti, accenti, scioglilingua.',ids:['d-voc','d-e','d-o','d-vow','d-eo','d-acc','d-dop','d-rad','d-s','d-z','d-gn','d-r','d-gru','d-tap','d-sc1','d-sc2','d-sc3','d-sc4','d-sc5','d-sc6','d-sc7','d-nomi','d-dict','d-quiz']},
+  {k:'interpreta',i:'🎭',t:'Voce più interpretativa',d:'Emozioni, intenzioni, personaggi.',ids:['b-emo','r-espr','b-sorpresa','b-rabbia','b-cartone','b-veloce','a-voci1','a-voci2','b-duo-ritorno','r-intervista','r-duel']}]},
+ lettura:{t:'Lettura',d:'Leggi ad alta voce: io ascolto, do il voto e ti dico cosa migliorare.',g:[
+  {k:'poesia',i:'🪶',t:'Leggi poesia',d:'Dante, Leopardi, Pascoli e altri: pause, versi e ritmo.',ids:['a-poesia']},
+  {k:'copione',i:'🎬',t:'Leggi un copione',d:'Radio, doppiaggio e dialoghi a due voci.',ids:['r-ape','r-news','r-lancio','r-meteo','r-traffico','r-ospite','r-tel','r-classifica','r-cronaca','r-podcast','r-chiusura','r-tempo','b-spot','b-duo-giallo','b-duo-pirati','b-video','r-show','r-pod']},
+  {k:'testo',i:'📄',t:'Leggi un testo',d:'Narrativa e testi mai visti, a prima vista.',ids:['r-vista','r-gen','a-narr','a-capitolo','r-racconto','a-tenuta']},
+  {k:'libero',i:'📖',t:'Lettura a piacere',d:'Apri un tuo libro e leggi: ti ascolto per 1, 3 o 5 minuti.',ids:['a-libero']}]},
+ canto:{t:'Canto',d:'Scalda, gioca e canta le tue canzoni.',g:[
+  {k:'vocalizzi',i:'🎼',t:'Vocalizzi',d:'Scale, arpeggi, note tenute ed estensione.',ids:['c-piano','c-voc','c-scale','c-ott','c-min','c-penta','c-terze','c-arp','c-salto','c-crom','c-sust','c-messa','c-range','c-tun']},
+  {k:'giochi',i:'🎯',t:'Giochi',d:'Intonazione, orecchio, note sul pentagramma, canone.',ids:['c-gioco','c-note','c-int','c-eco','c-staff','c-canone','c-armonia']},
+  {k:'karaoke',i:'🎤',t:'Karaoke',d:'La tua base e le melodie guidate.',ids:['c-base','c-mel-brilla','c-mel-fra','c-mel-gioia','c-mel-auguri','c-mel-scala']}]}};
+const GPANES=['scuola','lettura','canti'],GKEY={scuola:'scuola',lettura:'lettura',canti:'canto'};
+const goalOf=id=>{const L=S.lastGoal;if(L&&GOALS[L.c]?.g.find(g=>g.k===L.k)?.ids.includes(id))return L;for(const[c,C]of Object.entries(GOALS))for(const g of C.g)if(g.ids.includes(id))return{c,k:g.k};return null};
+const gHash=c=>c==='canto'?'canti':c;
+function renderGoals(pp){
+  const c=GKEY[pp],C=GOALS[c],all=allEx(),el=$('#g-'+pp);if(!el)return;
+  document.querySelectorAll('.gcard').forEach(x=>{if(x!==el)x.innerHTML=''});
+  const open=S.lastGoal&&S.lastGoal.c===c?S.lastGoal.k:null;
+  el.innerHTML=`<h2>${C.t}</h2><p class="info" style="margin:-4px 0 12px">${C.d}</p>${C.g.map((g,n)=>{const L=g.ids.map(id=>all.find(e=>e.id===id)).filter(Boolean),done=L.filter(e=>(best(e.id)??0)>=PASS).length,bs=L.map(e=>best(e.id)).filter(v=>v!=null);
+    return`<details class="goal2" data-gk="${g.k}"${open===g.k?' open':''}><summary><i>${g.i}</i><span><b>${n+1}. ${esc(g.t)}</b><small>${esc(g.d)}</small>${L.length>1?`<em><span class="gbar"><span style="width:${done/L.length*100}%"></span></span>${done} su ${L.length} superati</em>`:bs.length?`<em>migliore ${Math.max(...bs)}</em>`:''}</span></summary>
+    <div class="plan">${L.map(e=>{const b=best(e.id);return`<button data-go="${e.p}:${e.id}" data-goal="${c}:${g.k}"><span>${esc(e.t)}</span><b class="${b>=PASS?'up':''}">${b==null?'Da fare':b}</b></button>`}).join('')}</div></details>`}).join('')}
+  <div class="search" style="margin-top:16px"><input id="q" type="search" placeholder="🔍  Cerca un esercizio…" aria-label="Cerca un esercizio" autocomplete="off"><div class="plan" id="qres"></div></div>
+  ${c==='scuola'?`<details class="lsec"><summary><b>Il corso a livelli</b><small>tutti gli esercizi in ordine, dal più facile</small></summary>${levelsHTML()}${examsHTML()}</details><details class="lsec"><summary><b>Le lezioni</b><small>teoria breve, da leggere</small></summary>${lessonsHTML()}</details>`:''}`;
+}
+function levelsHTML(){const L=curLevel(),all=allEx();return LEVELS.map((lv,i)=>{const lock=i>L,n=lv.ids.filter(id=>(best(id)??0)>=PASS).length;
+  return`<details class="lvl${lock?' lock':''}"${i===L?' open':''}><summary><span>${i+1}. ${esc(lv.n)}</span><small>${lock?'Bloccato':n===lv.ids.length?'Completato':n+' su '+lv.ids.length}</small></summary><div class="plan">${lv.ids.map(id=>{const e=all.find(x=>x.id===id),bs=best(id);
+    return`<button data-go="${e.p}:${id}"${lock?' disabled':''}><span>${esc(e.t)}<br><small>${AREA_N[e.p]}</small></span><b class="${bs>=PASS?'up':''}">${bs==null?(lock?'':'Da fare'):bs}</b></button>`}).join('')}</div></details>`}).join('')}
+function backLink(p){const sec=$('#p-'+p);if(!sec)return;const a=$('.back',sec),id=sel[p],G=id?goalOf(id):null;
+  if(G){const C=GOALS[G.c],g=C.g.find(x=>x.k===G.k);a.href='#'+gHash(G.c);a.innerHTML=`‹ ${C.t} · <b>${esc(g.t)}</b>`}else{a.href='#scuola';a.innerHTML=`‹ <b>${AREA_T[p]}</b>`}}
+const navOf=p=>{if(GPANES.includes(p))return p;if(['dizione','radio','doppiaggio','audiolibri','canto'].includes(p)){const G=sel[p]&&goalOf(sel[p]);return G?gHash(G.c):p==='canto'?'canti':p==='dizione'?'scuola':'lettura'}return p};
+
+/* lettura a piacere */
+let freeR=null;
+async function freeRun(card,ex){
+  if(freeR){freeEnd(card,ex);return}
+  if(!await initMic())return;
+  stopAll();$('.res',card).innerHTML='';const sec=(+S.fmin||3)*60,R=freeR={t0:performance.now()+3000,sec};rec={frames:[],t0:R.t0};
+  const btn=$('#act',card);btn.textContent='Ho finito';btn.classList.add('stop');$('#fmin',card).disabled=true;
+  tick=now=>{if(freeR!==R)return;if(now<R.t0){rec.frames.length=0;$('.timer',card).textContent='Pronti… '+Math.ceil((R.t0-now)/1000);return}
+    if(!R.started){R.started=true;startMR(ex.id);try{tone(81,0.12,0,false,0.15)}catch(e){}}
+    const left=sec-(now-R.t0)/1000;$('.timer',card).textContent='Leggi! '+fmt(Math.max(0,Math.floor(left/60)),0)+':'+String(Math.max(0,Math.ceil(left%60))%60).padStart(2,'0');
+    const b=$('#fbar',card);if(b)b.style.width=Math.min(100,(1-left/sec)*100)+'%';if(left<=0)freeEnd(card,ex)};
+}
+function freeEnd(card,ex){
+  const R=freeR;if(!R)return;freeR=null;const fr=rec?rec.frames:[];rec=null;tick=null;stopMR();
+  const btn=$('#act',card);btn.textContent='Leggi ancora';btn.classList.remove('stop');$('#fmin',card).disabled=false;$('.timer',card).textContent='';const b=$('#fbar',card);if(b)b.style.width='0';
+  const st=speech(fr);
+  if(!st||st.total<15){$('.res',card).innerHTML='<p class="err">Ho sentito troppo poco: leggi ad alta voce, con il telefono a 20–30 cm.</p>';return}
+  const sec=(fr.length?(fr[fr.length-1].t-fr[0].t):0)/1000,rate=sylEst(fr)/st.speak,ems=ehms(fr),epm=ems.length/(sec/60),flu=st.speak/Math.max(1,sec),ppm=st.pauses/(sec/60);
+  const vol=fr.filter(f=>f.f0>0).map(f=>f.db),vsd=vol.length>20?std(vol):0,ms=fr.filter(f=>f.f0>0).map(f=>midiOf(f.f0)),med=ms.length?pct(ms,0.5):0;
+  // tenuta: confronto il primo e l'ultimo terzo
+  const third=Math.floor(fr.length/3),sp=a=>{const s=speech(a);return s&&s.speak>3?sylEst(a)/s.speak:null},r1=sp(fr.slice(0,third)),r3=sp(fr.slice(-third)),drift=r1&&r3?(r3-r1)/r1*100:0;
+  const ms2=[
+    M('Ritmo',`circa ${fmt(rate)} sillabe al secondo`,band(rate,4.2,5.8,30),rate>5.8?'Vai veloce: chi ascolta un libro ha bisogno di tempo per vedere le immagini. Rallenta e lascia finire le frasi.':'Un po\' lento: tieni un passo più sciolto, senza fermarti su ogni parola.','Ritmo da narratore: chiaro e piacevole.'),
+    M('Pause',`${fmt(ppm,1)} pause al minuto`,band(ppm,8,22,6),ppm<8?'Poche pause: respira alle virgole e ai punti, è lì che chi ascolta capisce.':'Ti fermi spesso: guarda avanti con gli occhi e leggi per frasi intere.','Pause al posto giusto, si respira con te.'),
+    M('Scorrevolezza',`${ems.length} "ehm", leggi per il ${Math.round(flu*100)}% del tempo`,Math.max(0,band(epm,0,1,20)-st.longP*6),'Qualche inciampo: se sbagli una parola non ripeterla, vai avanti con calma.','Lettura scorrevole, senza inciampi.'),
+    st.voiced>15?M('Espressività',`${fmt(st.pv)} semitoni di variazione`,band(st.pv,2.2,5.5,35),'Voce un po\' piatta: sottolinea le parole importanti e cambia tono nei dialoghi.','Voce viva: il racconto si sente.'):null,
+    vol.length>20?M('Volume costante',`${fmt(vsd,1)} dB di oscillazione`,band(vsd,0,7,6),'Il volume va su e giù: tieni la voce appoggiata, soprattutto a fine frase.','Volume stabile e piacevole.'):null,
+    sec>90&&r1&&r3?M('Tenuta nel tempo',drift>0?`acceleri del ${Math.round(drift)}% verso la fine`:`rallenti del ${Math.round(-drift)}% verso la fine`,band(Math.abs(drift),0,10,4),drift>0?'Verso la fine acceleri: è stanchezza o fretta. Ogni tanto controlla il passo.':'Verso la fine rallenti e ti spegni: tieni l\'energia fino all\'ultima riga.','Passo uguale dall\'inizio alla fine.'):null];
+  renderRes(card,ex,ms2,`<p class="note">${fmt(sec/60,1)} minuti di lettura · voce media su ${noteName(med)}. Il testo non lo conosco, quindi non controllo le parole: ascolto come leggi.</p>`);
 }
 
 /* corso */
@@ -3753,13 +3816,13 @@ function renderProg(){
 
 /* ---------- navigazione ---------- */
 let pane='corso';
-const PANES=['corso','esercizi','dizione','radio','doppiaggio','audiolibri','canto','progressi'];
+const PANES=['corso','scuola','lettura','canti','dizione','radio','doppiaggio','audiolibri','canto','progressi'];
 function show(p){
-  if(!PANES.includes(p))p='corso';
+  if(p==='esercizi')p='scuola';if(!PANES.includes(p))p='corso';
   pane=p;stopAll();freeUrls();if(p!=='corso')warmStop();
-  const np=['dizione','radio','doppiaggio','audiolibri','canto'].includes(p)?'esercizi':p;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.dataset.p===np));
+  if(p==='esercizi')p='scuola';const np=navOf(p);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.dataset.p===np));
   document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=='p-'+p);
-  if(p==='progressi')renderProg();else if(p==='corso')renderCorso();else if(p==='esercizi')renderLib();else renderCard(p);
+  if(p==='progressi')renderProg();else if(p==='corso')renderCorso();else if(GPANES.includes(p))renderGoals(p);else{renderCard(p);backLink(p)}
   mornBar();
 }
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -3771,7 +3834,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.path){S.path=b.dataset.path;S.plan=null;save();document.querySelectorAll('[data-path]').forEach(x=>x.classList.toggle('cur',x.dataset.path===S.path));if(pane==='corso'&&!$('#tour'))renderCorso();return}
   if(b.dataset.pn){const o=pickOrder(p),i=o.indexOf(sel[p]),j=i<0?0:(i+(+b.dataset.pn)+o.length)%o.length;sel[p]=o[j];renderCard(p);return}
   if(b.closest('.chips')&&b.dataset.id){sel[p]=b.dataset.id;renderCard(p);const sc=$(`#p-${p} .chips`);if(sc.getBoundingClientRect().top<0)sc.scrollIntoView({block:'start'});return}
-  if(b.dataset.go){const[pp,id]=b.dataset.go.split(':');sel[pp]=id;if(location.hash==='#'+pp)show(pp);else location.hash=pp;scrollTo(0,0);return}
+  if(b.dataset.go){const[pp,id]=b.dataset.go.split(':');if(b.dataset.goal){const[c,k]=b.dataset.goal.split(':');S.lastGoal={c,k};save()}sel[pp]=id;if(location.hash==='#'+pp)show(pp);else location.hash=pp;scrollTo(0,0);return}
   if(b.id==='wgo'){warmStart();return}
   if(b.id==='wpause'){WM.paused=!WM.paused;renderWarm();return}
   if(b.id==='wnext'){warmNext();return}
@@ -3841,6 +3904,7 @@ document.addEventListener('click',e=>{
     else if(ex.k==='duet')duetRun(card,ex);
     else if(ex.k==='voices')vocRun(card,ex);
     else if(ex.k==='impro')improRun(card,ex);
+    else if(ex.k==='free')freeRun(card,ex);
     else if(ex.k==='vdub')vdRun(card,ex);
     else if(ex.k==='podcast')podRun(card,ex);
     else if(ex.k==='timed')tsRun(card,ex);
@@ -3933,6 +3997,7 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.id==='wr'){S.wr=t.value;save();renderWarm()}
   else if(t.id==='wvoice'){S.wvoice=t.checked;save()}
   else if(t.id==='wmic'){S.wmic=t.checked;save()}
+  else if(t.id==='fmin'){S.fmin=+t.value;save()}
   else if(t.dataset.demo){demoSel=demoSel||new Set();t.checked?demoSel.add(t.dataset.demo):demoSel.delete(t.dataset.demo)}
   else if(t.id==='dchime'){S.dchime=t.checked;save()}
   else if(t.id==='big'){S.big=t.checked;save();applyLook()}
