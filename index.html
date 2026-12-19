@@ -209,6 +209,17 @@ body.hassess{padding-bottom:calc(84px + env(safe-area-inset-bottom))}html:has(bo
 .goal2{background:var(--panel2);border-radius:16px;margin:8px 0;padding:0}.goal2>summary{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px;cursor:pointer}.goal2>summary::-webkit-details-marker{display:none}.goal2>summary>i{font-style:normal;font-size:26px;line-height:1}.goal2>summary>span{display:flex;flex-direction:column;gap:2px;flex:1}.goal2 b{font:800 17px Archivo,sans-serif}.goal2 small{color:var(--mute);font-size:13px;line-height:1.35}.goal2 em{font-style:normal;font-size:12px;color:var(--cy);display:flex;align-items:center;gap:8px;margin-top:4px}.goal2[open]>summary{border-bottom:1px solid var(--line)}.goal2 .plan{padding:8px}
 .gbar{display:inline-block;width:70px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.gbar span{display:block;height:100%;background:var(--cy)}
 .olinks{margin:14px 0}.olinks .olib{margin:6px 0}
+.pcard{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:var(--panel2);border-radius:16px;padding:12px 14px;margin:0 0 12px;border:1px solid var(--line)}.pcard span{flex:1;display:flex;flex-direction:column}.pcard small{color:var(--mute);font-size:13px}.pcard>b{font-size:24px;color:var(--mute)}.pcard b{font:800 18px Archivo,sans-serif}.pcard.new{flex-direction:column;align-items:flex-start;border-color:var(--red)}
+.vtbox{text-align:center;background:var(--panel2);border-radius:16px;padding:14px;margin:8px 0 6px}.vtbox small{color:var(--mute)}.vtbox b{display:block;font:800 clamp(36px,11vw,52px)/1.1 Archivo,sans-serif;margin:2px 0}.vtbox span{display:block;font-weight:600}.vtbox em{display:block;font-style:normal;color:var(--mute);font-size:12px;margin-top:6px}
+.lvbars{display:grid;gap:8px;margin:8px 0}.lvbars div{display:grid;grid-template-columns:120px 1fr 34px;align-items:center;gap:8px}.lvbars span{font-size:14px}.lvbars>div>i{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.lvbars>div>i>i{display:block;height:100%;background:var(--cy)}.lvbars b{text-align:right}
+.gpick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.gpick button{text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:10px;font:600 14px Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;gap:2px}.gpick button small{color:var(--mute);font-weight:400;font-size:12px}.gpick button.cur{background:var(--cy);color:#10201e;border-color:var(--cy)}.gpick button.cur small{color:#10201e}
+.tlist{padding-left:20px;margin:6px 0 12px}.tlist li{margin:4px 0}
+.ksong{display:flex;align-items:center;gap:10px;background:var(--panel2);border-radius:14px;padding:10px 12px;margin-bottom:8px}.ksong>div{flex:1;display:flex;flex-direction:column}.ksong small{color:var(--mute);font-size:12px}.ksong b{font:800 18px Archivo,sans-serif}.ksong span{color:var(--mute);font-size:13px}
+.ktip{background:var(--panel2);border-left:4px solid var(--cy);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px}
+.kpick{background:var(--panel2);border-radius:14px;padding:12px;margin-bottom:10px}.kpick>b{font:800 18px Archivo,sans-serif}.kpick .sx{float:right}.kpick input[type=search]{width:100%;margin:8px 0 4px}.klist{max-height:360px;overflow:auto}.klist b{color:var(--mute);font-size:11px;letter-spacing:1px}.kdif{color:var(--mute)!important;font:600 12px Inter,sans-serif!important}
+.kadd{margin:8px 0}.kadd summary{cursor:pointer;color:var(--cy);font-size:14px}.kadd input{flex:1;min-width:120px}
+.klyrd summary{cursor:pointer;font-size:14px;color:var(--mute);margin:6px 0}.klyrd textarea{width:100%;box-sizing:border-box;border-radius:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px;font:16px Inter,sans-serif}
+.klyrv{max-height:170px;overflow:hidden;background:var(--bg);border-radius:14px;padding:12px 14px;margin:8px 0;font:600 20px/1.5 Inter,sans-serif}
 .fbk{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--panel2)}.fbk>span{font-size:14px;color:var(--mute)}.fbk .row{margin-top:6px}.fbk button{min-height:38px;padding:0 14px;font-size:14px}.fbk input{flex:1;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .nstep{background:var(--panel2);border-radius:12px;padding:10px 12px;margin-top:10px}.nstep textarea,#fbtxt{width:100%;font:12px ui-monospace,monospace;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:6px}.hidn{margin:8px 4px 0}.hidn button{min-height:36px;margin-top:6px}
 .bknote{background:var(--panel);border-radius:12px;padding:10px 12px}
@@ -282,6 +293,7 @@ input[type=time]{font:inherit;color:var(--ink);background:var(--panel2);border:1
 </nav>
 
 <section id="p-corso"><div class="card" id="corso"></div></section>
+<section id="p-scheda" hidden><div class="card" id="scheda"></div></section>
 <section id="p-scuola" hidden><div class="card gcard" id="g-scuola"></div></section>
 <section id="p-lettura" hidden><div class="card gcard" id="g-lettura"></div></section>
 <section id="p-canti" hidden><div class="card gcard" id="g-canti"></div></section>
@@ -817,7 +829,7 @@ const gauge='<div class="gauge"><div class="needle"></div></div><div class="gl">
 /* ---------- schede esercizio ---------- */
 function stopAll(){tick=null;target=null;wantF=false;if(roll){(roll.osc||[]).forEach(o=>{try{o.stop()}catch(e){}});roll=null}if(showRun){showRun=null;cleanMix()}if(dub){if(!dub.done)stopMR();dub=null}if(duet||eco){duet=null;eco=null;muteUntil=0}voc=null;impro=null;freeR=null;emo=null;voz=null;tspot=null;game=null;staff=null;quiz=null;lyrHide();if(brz){clearInterval(brz.iv);brz=null}metro=null;if(ivw){ivw=null;if(TTS)TTS.cancel()}fat=null;if(pod){pod.mu.stop();try{micSrc.disconnect(pod.md)}catch(e){}stopMR();pod=null}if(kar){try{kar.src.onended=null;kar.src.stop();kar.gain.disconnect()}catch(e){}if(kar.md)try{micSrc.disconnect(kar.md)}catch(e){}kar=null}if(vd){try{vd.v.pause();vd.v.muted=true;if(vd.mr&&vd.mr.state!=='inactive')vd.mr.stop();if(vd.vs)vd.vs.getTracks().forEach(t=>t.stop())}catch(e){}vd=null}diaryRec=null;ttsStop();if(rec){rec=null;stopMR();if(recoOn)stopReco()}}
 
-function renderCard(p){
+function renderCard(p){setTimeout(()=>backLink(p));
   const list=exList(p),card=$(`#p-${p} .card`);
   if(sel[p]!=='new'&&!list.find(e=>e.id===sel[p]))sel[p]=list[0].id;
   $(`#p-${p} .chips`).innerHTML=pickHTML(p,list);
@@ -874,7 +886,7 @@ function renderCard(p){
   }else if(ex.k==='vdub'){
     h+=`<div class="row" style="margin-bottom:10px"><label class="go" style="display:inline-flex;align-items:center;cursor:pointer">Scegli un video<input type="file" id="vfile" accept="video/*" hidden></label></div><div id="vbox"></div><div class="row" style="margin-top:8px"><button class="go" id="act" disabled>Doppia</button><button class="sec" id="vprev" disabled>Guarda con l'audio</button><span class="timer"></span></div><label class="chk"><input type="checkbox" id="vguide"> Senti l'audio originale piano mentre doppi (solo con le cuffie)</label><div id="vout"></div>`;
   }else if(ex.k==='karaoke'){
-    h+=`<div class="row" style="margin-bottom:6px"><label class="go" id="kpick" style="display:inline-flex;align-items:center;cursor:pointer">Scegli una base<input type="file" id="kfile" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg" hidden></label></div><p class="note" id="kst" style="margin:4px 0 8px">${esc(karInfo())}</p><div class="row" style="margin-bottom:8px"><label class="chk"><input type="checkbox" id="kvoc"> Prova a togliere la voce del cantante</label><label class="chk">Volume base <select id="kvol">${[[0.5,'basso'],[0.8,'medio'],[1,'alto']].map(([v,n])=>`<option value="${v}"${(+S.kvol||0.8)===v?' selected':''}>${n}</option>`).join('')}</select></label></div><div class="row"><button class="go" id="act"${karB?'':' disabled'}>Canta</button><button class="sec" id="klisten"${karB?'':' disabled'}>Ascolta la base</button><span class="timer"></span></div><p class="note">Con le cuffie: senza, il microfono sente la base e la misura sbaglia. Togliere la voce funziona solo con le canzoni in cui il cantante è al centro.</p>`;
+    kMigrate();h+=`<div id="ksong">${ksongHTML()}</div><div class="row" style="margin-bottom:6px"><label class="go" id="kpick" style="display:inline-flex;align-items:center;cursor:pointer">Scegli la base<input type="file" id="kfile" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg" hidden></label></div><p class="note" id="kst" style="margin:4px 0 8px">${esc(karInfo())}</p><div class="row" style="margin-bottom:8px"><label class="chk"><input type="checkbox" id="kvoc"> Prova a togliere la voce del cantante</label><label class="chk">Volume base <select id="kvol">${[[0.5,'basso'],[0.8,'medio'],[1,'alto']].map(([v,n])=>`<option value="${v}"${(+S.kvol||0.8)===v?' selected':''}>${n}</option>`).join('')}</select></label></div><div class="row"><button class="go" id="act"${karB?'':' disabled'}>Canta</button><button class="sec" id="klisten"${karB?'':' disabled'}>Ascolta la base</button><span class="timer"></span></div><p class="note">Con le cuffie: senza, il microfono sente la base e la misura sbaglia. Togliere la voce funziona solo con le canzoni in cui il cantante è al centro.</p>`;
   }else if(ex.k==='emo'){
     h+=`<div class="row" style="margin-bottom:4px"><label class="chk">Frase <select id="etxt">${EMO_TXT.map((t,i)=>`<option value="${i}"${(+S.emot||0)===i?' selected':''}>${esc(t.slice(0,34))}…</option>`).join('')}</select></label></div><div class="steps" id="esteps"></div><p class="text"></p><div class="row"><button class="go" id="act">Inizia</button><button class="sec" id="eguess"${S.emoProf?'':' disabled'}>Indovina la mia emozione</button><span class="timer"></span></div>`;
   }else if(ex.k==='names'){
@@ -1091,7 +1103,7 @@ async function rangeRun(card){
 }
 function rangeSave(card,ex){
   const rg=card._rg;if(!rg||rg.lo==null||rg.hi-rg.lo<7){$('.res',card).innerHTML='<p class="err">Servono almeno 7 semitoni tra la nota più grave e la più acuta. Premi Inizia e canta dal grave all\'acuto.</p>';return}
-  tick=null;S.range={lo:rg.lo,hi:rg.hi};save();
+  tick=null;S.range={lo:rg.lo,hi:rg.hi};S.rangeT=Date.now();save();
   $('.res',card).innerHTML=`<div class="score"><b>${rg.hi-rg.lo}</b><span>semitoni di estensione · ${voiceType(S.range)} (indicativo)</span></div><p class="note">Salvata: gli esercizi di canto ora usano le tue note.</p>`;
   const b=$('#act',card);b.textContent='Ricomincia';b.classList.remove('stop');
 }
@@ -2174,26 +2186,27 @@ let kar=null,karB=null;
 const karInfo=()=>karB?`${karB.name} · ${Math.floor(karB.buf.duration/60)}:${String(Math.round(karB.buf.duration%60)).padStart(2,'0')}${karB.buf.numberOfChannels<2?' · mono: non posso togliere la voce':''}`:'Nessuna base scelta.';
 async function karLoad(card,inp){
   const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+  if(!curSong()){const id='mia-'+Date.now().toString(36);S.kmine=[{id,a:'',t:f.name.replace(/\.[^.]+$/,'')}].concat(S.kmine||[]);S.ksong=id;S.kpick=false;save();ksongRender(card)}
   const st=$('#kst',card);st.textContent='Leggo la base…';$('.res',card).innerHTML='';
-  try{karB={buf:await outCtx().decodeAudioData(await f.arrayBuffer()),name:f.name}}catch(e){karB=null;st.textContent='Non riesco a leggere questo file. Prova con un mp3, m4a o wav.';return}
+  try{karB={buf:await outCtx().decodeAudioData(await f.arrayBuffer()),name:f.name,song:S.ksong}}catch(e){karB=null;st.textContent='Non riesco a leggere questo file. Prova con un mp3, m4a o wav.';return}
   st.textContent=karInfo();karKeep(f).then(()=>karReady(card));
   $('#act',card).disabled=false;$('#klisten',card).disabled=false;
 }
-function karBuf(card){const b=karB.buf;if(!$('#kvoc',card)?.checked||b.numberOfChannels<2)return b;
+function karBuf(card){const b=karSrcBuf();if(!$('#kvoc',card)?.checked||b.numberOfChannels<2)return b;
   const L=b.getChannelData(0),R=b.getChannelData(1),o=outCtx().createBuffer(1,b.length,b.sampleRate),d=o.getChannelData(0);for(let i=0;i<b.length;i++)d[i]=(L[i]-R[i])*0.9;return o}
 async function karRun(card,ex,listen){
   if(kar){karStop(card,ex);return}
   if(!karB)return;
   if(!listen&&!await initMic())return;
   stopAll();ttsStop();const c=outCtx();$('.res',card).innerHTML='';
-  const src=c.createBufferSource();src.buffer=karBuf(card);const gain=c.createGain();gain.gain.value=+S.kvol||0.8;src.connect(gain).connect(c.destination);
+  const src=c.createBufferSource();src.buffer=karBuf(card);src.playbackRate.value=karRate();const gain=c.createGain();gain.gain.value=+S.kvol||0.8;src.connect(gain).connect(c.destination);
   const an2=c.createAnalyser();an2.fftSize=8192;an2.smoothingTimeConstant=0.6;gain.connect(an2);
   const K=kar={src,gain,an2,listen,chroma:[],fd:new Float32Array(an2.frequencyBinCount),n:0,md:null};
   if(!listen){K.md=c.createMediaStreamDestination();micSrc.connect(K.md);gain.connect(K.md);startMR(ex.id,K.md.stream);rec={frames:[],t0:performance.now()}}
   const b1=$('#act',card),b2=$('#klisten',card);(listen?b2:b1).textContent='Ferma';(listen?b2:b1).classList.add('stop');(listen?b1:b2).disabled=true;
-  src.onended=()=>{if(kar===K)karStop(card,ex)};src.start();K.t0=performance.now();
+  src.onended=()=>{if(kar===K)karStop(card,ex)};src.start();K.t0=performance.now();klyrShow(card,true,src.buffer.duration/src.playbackRate.value);
   const hz=c.sampleRate/an2.fftSize;
-  tick=now=>{if(kar!==K)return;$('.timer',card).textContent=fmt((now-K.t0)/1000,0)+' / '+fmt(src.buffer.duration,0)+' s'+(live.f0>0&&!listen?' · '+noteName(midiOf(live.f0)):'');
+  tick=now=>{if(kar!==K)return;$('.timer',card).textContent=fmt((now-K.t0)/1000,0)+' / '+fmt(src.buffer.duration/src.playbackRate.value,0)+' s'+(live.f0>0&&!listen?' · '+noteName(midiOf(live.f0)):'');
     if(listen||(K.n++%3))return;an2.getFloatFrequencyData(K.fd);const ch=new Float32Array(12);
     for(let i=Math.ceil(80/hz),e=Math.floor(1600/hz);i<e;i++){const p=10**(K.fd[i]/10),m=69+12*Math.log2(i*hz/440);ch[((Math.round(m)%12)+12)%12]+=p}
     K.chroma.push({t:now,ch})};
@@ -2201,7 +2214,7 @@ async function karRun(card,ex,listen){
 function karStop(card,ex){
   const K=kar;if(!K)return;kar=null;tick=null;try{K.src.onended=null;K.src.stop()}catch(e){}try{K.gain.disconnect()}catch(e){}if(K.md){try{micSrc.disconnect(K.md)}catch(e){}}
   const b1=$('#act',card),b2=$('#klisten',card);b1.textContent='Canta';b2.textContent='Ascolta la base';b1.classList.remove('stop');b2.classList.remove('stop');b1.disabled=false;b2.disabled=false;$('.timer',card).textContent='';
-  if(K.listen)return;
+  klyrShow(card,false);if(K.listen)return;
   const fr=rec?rec.frames:[];rec=null;stopMR();karScore(card,ex,fr,K);
 }
 function karScore(card,ex,fr,K){
@@ -2222,7 +2235,7 @@ function karScore(card,ex,fr,K){
     M('Stabilità delle note',`${Math.round(sd)} cent di oscillazione`,band(sd,0,22,2),'Le note tremano: canta meno forte e sostieni il suono con la pancia.','Note ferme e sostenute.'),
     tot>2000?M('In armonia con la base',`${Math.round(hit/tot*100)}% delle note`,band(hit/tot*100,65,100,1.5),'Spesso le tue note non stanno nell\'accordo della base: ascolta prima la canzone e canta più piano per sentirla.','Canti dentro gli accordi della base.'):null,
     M('Note cantate',`${fmt(sung,0)} secondi di canto`,Math.round(clamp(sung/30,0,1)*100),'Canta tutta la strofa e il ritornello, non solo qualche frase.','Hai cantato abbastanza per una buona misura.')],
-    `<p class="note">Estensione usata: ${noteName(pct(ms,0.05))}–${noteName(pct(ms,0.95))}. ${Math.abs(off)>0.15?`La base è accordata ${off>0?'un po\' più alta':'un po\' più bassa'} del La a 440 Hz: ne ho tenuto conto.`:''} Qui sotto c'è il mix di voce e base.</p><div class="row"><button class="sec" id="kdl">Scarica il mix</button></div>`);
+    `<p class="note">Estensione usata: ${noteName(pct(ms,0.05))}–${noteName(pct(ms,0.95))}. ${Math.abs(off)>0.15?`La base è accordata ${off>0?'un po\' più alta':'un po\' più bassa'} del La a 440 Hz: ne ho tenuto conto.`:''} Qui sotto c'è il mix di voce e base.</p>${karTon(ms)}<div class="row"><button class="sec" id="kdl">Scarica il mix</button></div>`);
 }
 
 /* le emozioni nella voce */
@@ -3424,23 +3437,24 @@ const bkNeed=()=>S.hist.length>=15&&(!S.bkd||Date.now()-S.bkd>30*864e5);
 
 /* allenati adesso */
 let sess=null,sessIv=null;
-function sessStart(){
+function sessStart(ids0,test){
   const tk=dayKey(Date.now()),td=new Set(S.hist.filter(x=>dayKey(x.d)===tk).map(x=>x.id)),items=dailyPlan().map(it=>it.id);
-  let ids=items.filter(id=>!td.has(id));if(!ids.length)ids=items;
-  sess={ids,i:0,t0:Date.now(),done:new Set()};document.body.classList.add('hassess');sessGo();
+  let ids=items.filter(id=>!td.has(id));if(!ids.length)ids=items;if(ids0)ids=ids0;
+  sess={ids,i:0,t0:Date.now(),done:new Set(),test:!!test};document.body.classList.add('hassess');sessGo();
   clearInterval(sessIv);sessIv=setInterval(sessBar,800);
 }
 function sessGo(){const e=allEx().find(x=>x.id===sess.ids[sess.i]);if(!e){sessNext();return}goEx(e.p,e.id);sessBar();setTimeout(()=>{const c=document.querySelector(`#p-${e.p} .card`);if(c)scrollTo({top:c.getBoundingClientRect().top+scrollY-(($('nav')||{}).offsetHeight||0)-8,behavior:'smooth'})},120)}
 function sessBar(){
   const b=$('#sess');if(!sess){b.hidden=true;return}
   const id=sess.ids[sess.i],e=allEx().find(x=>x.id===id);if(!e)return;
-  if(!sess.done.has(id)&&S.hist.some(h=>h.id===id&&h.d>=sess.t0))sess.done.add(id);
+  if(!sess.done.has(id)&&(S.hist.some(h=>h.id===id&&h.d>=sess.t0)||(id==='c-range'&&S.rangeT>=sess.t0)))sess.done.add(id);
   const ok=sess.done.has(id),last=sess.i>=sess.ids.length-1;
-  b.hidden=false;b.innerHTML=`<div class="sbar"><div style="width:${(sess.i+(ok?1:0))/sess.ids.length*100}%"></div></div><div class="srow"><span><small>Allenamento · ${sess.i+1} di ${sess.ids.length}</small><b>${esc(e.t)}</b></span>${ok?'':'<button class="sec" data-sess="skip">Salta</button>'}<button class="${ok?'go':'sec'}" data-sess="next">${ok?(last?'Fine 🎉':'Fatto · Avanti ›'):(last?'Fine':'Avanti ›')}</button><button class="sec sx" data-sess="end" aria-label="Chiudi l'allenamento">✕</button></div>`;
+  b.hidden=false;b.innerHTML=`<div class="sbar"><div style="width:${(sess.i+(ok?1:0))/sess.ids.length*100}%"></div></div><div class="srow"><span><small>${sess.test?'Test iniziale':'Allenamento'} · ${sess.i+1} di ${sess.ids.length}</small><b>${esc(e.t)}</b></span>${ok?'':'<button class="sec" data-sess="skip">Salta</button>'}<button class="${ok?'go':'sec'}" data-sess="next">${ok?(last?'Fine 🎉':'Fatto · Avanti ›'):(last?'Fine':'Avanti ›')}</button><button class="sec sx" data-sess="end" aria-label="Chiudi l'allenamento">✕</button></div>`;
 }
 function sessNext(){if(!sess)return;if(sess.i>=sess.ids.length-1){sessEnd(true);return}sess.i++;sessGo()}
 function sessEnd(fin){
   const s=sess;sess=null;clearInterval(sessIv);document.body.classList.remove('hassess');$('#sess').hidden=true;
+  if(s&&s.test){stopAll();if(fin){S.profT=Date.now();save();party('Test finito: ecco la tua scheda!')}location.hash='scheda';setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),60);return}
   if(fin&&s&&s.done.size){stopAll();party(`Allenamento finito: ${s.done.size} ${s.done.size>1?'esercizi':'esercizio'} su ${s.ids.length}. Ottimo lavoro!`);location.hash='corso';setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),60)}
 }
 
@@ -3467,7 +3481,9 @@ function party(msg){
 }
 function goalCheck(){const tk=dayKey(Date.now());if(S.gday===tk)return;const items=dailyPlan(),td=new Set(S.hist.filter(x=>dayKey(x.d)===tk).map(x=>x.id));if(items.length&&items.every(it=>td.has(it.id))){S.gday=tk;save();setTimeout(()=>party(`Obiettivo del giorno raggiunto! ${streak()} ${streak()===1?'giorno':'giorni'} di fila.`),400)}}
 
-document.addEventListener('input',e=>{if(e.target.id==='q')searchRun(e.target.value)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q')searchRun(t.value);
+  if(t.id==='ksq'){S.kq=t.value;const c=t.closest('.card'),pos=t.selectionStart;ksongRender(c);const n=$('#ksq',c);n.focus();try{n.setSelectionRange(pos,pos)}catch(err){}}
+  if(t.id==='klyr'&&S.ksong){S.klyr=S.klyr||{};S.klyr[S.ksong]=t.value;save()}});
 stateSync();
 (()=>{const sp=$('#splash');if(sp&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!sessionStorage.splashed){sessionStorage.splashed=1;sp.hidden=false;setTimeout(()=>sp.classList.add('out'),750);setTimeout(()=>sp.hidden=true,1250)}})();
 /* il voto ti sembra giusto? */
@@ -3534,17 +3550,17 @@ function mornVoteHTML(M){
   ${M.tip?`<p class="mtip"><b>Il consiglio di oggi:</b> ${esc(M.tip)}</p>`:''}${mornTrend()}`;
 }
 function renderOggi(){
-  const M=morn(),el=$('#corso'),hasBase=!!(karB||S.kbase);
+  const M=morn(),el=$('#corso'),hasBase=!!(karB||S.kbase||(S.kbases&&Object.keys(S.kbases).length));
   let main='';
   if(M.step===0)main=`<button class="go mgo" id="mstart">▶ Inizia la mattina<small>circa 10 minuti · servono le cuffie per la canzone</small></button>
-    <details class="mset"><summary>Impostazioni della mattina</summary><div class="row"><label class="chk">Riscaldamento <select id="wr">${Object.entries(WROUT).map(([k,v])=>`<option value="${k}"${(S.wr||'completo')===k?' selected':''}>${esc(v.n)}</option>`).join('')}</select></label></div><label class="chk"><input type="checkbox" id="wmic"${S.wmic!==false?' checked':''}> Ascolta la mia voce durante il riscaldamento</label><p class="note">La canzone: ${hasBase?`base salvata (${esc(S.kbase||karB.name)}). La cambi nel passo 4.`:'al passo 4 scegli la base della tua canzone; poi resta salvata.'}</p></details>`;
+    <details class="mset"><summary>Impostazioni della mattina</summary><div class="row"><label class="chk">Riscaldamento <select id="wr">${Object.entries(WROUT).map(([k,v])=>`<option value="${k}"${(S.wr||'completo')===k?' selected':''}>${esc(v.n)}</option>`).join('')}</select></label></div><label class="chk"><input type="checkbox" id="wmic"${S.wmic!==false?' checked':''}> Ascolta la mia voce durante il riscaldamento</label><p class="note">La canzone: ${hasBase?`${esc((curSong()||{t:'la tua base'}).t)}. La cambi nel passo 4.`:'al passo 4 scegli la base della tua canzone; poi resta salvata.'}</p></details>`;
   else if(M.step===1)main=`<div id="warm"></div><p class="note" style="text-align:center"><button class="sec" id="mskip">Salta il riscaldamento ›</button></p>`;
   else if(M.step===2)main=`<p class="info">Ora la lettura a impronta: un testo nuovo che scopri mentre leggi.</p><button class="go mgo" id="mnext">Vai alla lettura ›</button>`;
   else if(M.step===3)main=mornVoteHTML(M)+`<button class="go mgo" id="mnext">🎵 Ora la tua canzone ›</button>`;
   else if(M.step===4)main=mornVoteHTML(M)+`<button class="go mgo" id="mnext">🎵 Vai alla canzone ›</button>`;
   else main=`<div class="mdone"><b>Mattina completata 🎉</b><span>${M.song!=null?`Canzone: ${M.song}/100 · `:''}${(S.notif&&S.push)?'domani alle 9 ti chiamo io.':'a domani!'}</span></div>`+mornVoteHTML(M)+`<div class="row" style="justify-content:center"><button class="sec" id="mredo" data-s="2">Rifai la lettura</button><button class="sec" id="mredo4" data-s="4">Ricanta la canzone</button></div>`;
   el.innerHTML=`<div class="oggi"><small class="odate">${new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</small><h2>${greet()}!</h2>
-    <div class="ostreak"><b>${streak()}</b> ${streak()===1?'giorno':'giorni'} di fila</div>
+    <div class="ostreak"><b>${streak()}</b> ${streak()===1?'giorno':'giorni'} di fila</div>${profCard()}
     ${mornStepsHTML(M)}${main}</div>
     ${bkNeed()?`<p class="note bknote">Non perdere i tuoi progressi: <button class="sec" id="bksave">Salva una copia</button> <span class="bkinfo">${bkInfo()}</span></p>`:''}
     <div class="olinks">${Object.entries(GOALS).map(([c,C])=>`<a class="olib" href="#${gHash(c)}"><span><b>${C.t}</b><small>${C.g.map(g=>esc(g.t)).join(' · ')}</small></span><b>›</b></a>`).join('')}</div>
@@ -3582,15 +3598,6 @@ function mornResult(ex,sc,ms){
 }
 function warmScore(){let n=0,ok=0;wSteps().forEach((w,i)=>{if(!w.v)return;n++;const m=WM.res[i];if(m&&m.vs>=2)ok++});return n?Math.round(ok/n*100):null}
 
-/* la tua base resta salvata */
-async function karKeep(f){try{const c=await caches.open('voce-in-onda-state');await c.put('./__base',new Response(f,{headers:{'Content-Type':f.type||'audio/mpeg'}}));S.kbase=f.name;save()}catch(e){}}
-async function karRestore(card){
-  if(karB){karReady(card);return}if(!S.kbase)return;
-  try{const c=await caches.open('voce-in-onda-state'),r=await c.match('./__base');if(!r)return;const st=$('#kst',card);if(st)st.textContent='Carico la tua base…';
-    karB={buf:await outCtx().decodeAudioData(await r.arrayBuffer()),name:S.kbase};karReady(card)}catch(e){}
-}
-function karReady(card){if(!card.isConnected||!$('#kst',card))return;$('#kst',card).textContent=karInfo()+' · salvata';$('#act',card).disabled=false;$('#klisten',card).disabled=false;const l=$('#kpick',card);if(l)l.firstChild.textContent='Cambia base'}
-
 /* obiettivi: Scuola, Lettura, Canto */
 const GOALS={
  scuola:{t:'Scuola',d:'Costruisci la tua voce, un obiettivo alla volta.',g:[
@@ -3625,7 +3632,7 @@ function levelsHTML(){const L=curLevel(),all=allEx();return LEVELS.map((lv,i)=>{
     return`<button data-go="${e.p}:${id}"${lock?' disabled':''}><span>${esc(e.t)}<br><small>${AREA_N[e.p]}</small></span><b class="${bs>=PASS?'up':''}">${bs==null?(lock?'':'Da fare'):bs}</b></button>`}).join('')}</div></details>`}).join('')}
 function backLink(p){const sec=$('#p-'+p);if(!sec)return;const a=$('.back',sec),id=sel[p],G=id?goalOf(id):null;
   if(G){const C=GOALS[G.c],g=C.g.find(x=>x.k===G.k);a.href='#'+gHash(G.c);a.innerHTML=`‹ ${C.t} · <b>${esc(g.t)}</b>`}else{a.href='#scuola';a.innerHTML=`‹ <b>${AREA_T[p]}</b>`}}
-const navOf=p=>{if(GPANES.includes(p))return p;if(['dizione','radio','doppiaggio','audiolibri','canto'].includes(p)){const G=sel[p]&&goalOf(sel[p]);return G?gHash(G.c):p==='canto'?'canti':p==='dizione'?'scuola':'lettura'}return p};
+const navOf=p=>{if(p==='scheda')return'corso';if(GPANES.includes(p))return p;if(['dizione','radio','doppiaggio','audiolibri','canto'].includes(p)){const G=sel[p]&&goalOf(sel[p]);return G?gHash(G.c):p==='canto'?'canti':p==='dizione'?'scuola':'lettura'}return p};
 
 /* lettura a piacere */
 let freeR=null;
@@ -3657,6 +3664,153 @@ function freeEnd(card,ex){
     sec>90&&r1&&r3?M('Tenuta nel tempo',drift>0?`acceleri del ${Math.round(drift)}% verso la fine`:`rallenti del ${Math.round(-drift)}% verso la fine`,band(Math.abs(drift),0,10,4),drift>0?'Verso la fine acceleri: è stanchezza o fretta. Ogni tanto controlla il passo.':'Verso la fine rallenti e ti spegni: tieni l\'energia fino all\'ultima riga.','Passo uguale dall\'inizio alla fine.'):null];
   renderRes(card,ex,ms2,`<p class="note">${fmt(sec/60,1)} minuti di lettura · voce media su ${noteName(med)}. Il testo non lo conosco, quindi non controllo le parole: ascolto come leggi.</p>`);
 }
+
+/* karaoke: le tue canzoni */
+// [artista, titolo, voce dell'interprete (m/f), tessitura tipica, difficoltà 1-3]
+const KS_RAW=[
+ ['Antonello Venditti','Notte prima degli esami','m','media',1],['Antonello Venditti','Roma capoccia','m','media',1],['Antonello Venditti','Ci vorrebbe un amico','m','media',2],['Antonello Venditti','Amici mai','m','media',2],['Antonello Venditti','Sotto il segno dei pesci','m','media',2],['Antonello Venditti','Unica','m','media',2],
+ ['Alex Britti','7000 caffè','m','media',2],['Alex Britti','Oggi sono io','m','media',2],['Alex Britti','La vasca','m','media',1],['Alex Britti','Solo una volta (o tutta la vita)','m','media',2],['Alex Britti','Mi piaci','m','media',1],
+ ['Lucio Dalla','Caruso','m','alta',3],['Lucio Dalla','L\'anno che verrà','m','media',1],['Lucio Dalla','Attenti al lupo','m','media',1],['Lucio Dalla','4/3/1943','m','media',2],['Lucio Dalla','Futura','m','media',2],['Lucio Dalla','Piazza Grande','m','media',1],
+ ['Luciano Pavarotti','Nessun dorma','m','lirica',3],['Luciano Pavarotti','\'O sole mio','m','lirica',3],['Luciano Pavarotti','La donna è mobile','m','lirica',3],['Luciano Pavarotti','Una furtiva lagrima','m','lirica',3],['Luciano Pavarotti','Funiculì funiculà','m','alta',2],['Luciano Pavarotti','Torna a Surriento','m','lirica',3],['Luciano Pavarotti','Mamma','m','alta',2],
+ ['Andrea Bocelli','Con te partirò','m','lirica',3],['Andrea Bocelli','Vivo per lei','m','alta',3],
+ ['Vasco Rossi','Albachiara','m','media',2],['Vasco Rossi','Vita spericolata','m','media',2],['Vasco Rossi','Sally','m','media',2],
+ ['Ligabue','Certe notti','m','media',2],['Ligabue','Balliamo sul mondo','m','media',1],['Ligabue','Urlando contro il cielo','m','media',2],
+ ['Eros Ramazzotti','Più bella cosa','m','alta',2],['Eros Ramazzotti','Adesso tu','m','alta',3],['Eros Ramazzotti','Se bastasse una canzone','m','alta',2],
+ ['Tiziano Ferro','Sere nere','m','alta',3],['Tiziano Ferro','Perdono','m','alta',2],['Tiziano Ferro','Non me lo so spiegare','m','alta',3],
+ ['Marco Mengoni','L\'essenziale','m','alta',3],['Marco Mengoni','Guerriero','m','alta',2],['Marco Mengoni','Due vite','m','alta',3],
+ ['Claudio Baglioni','Questo piccolo grande amore','m','alta',2],['Claudio Baglioni','Strada facendo','m','alta',2],
+ ['Lucio Battisti','Emozioni','m','media',2],['Lucio Battisti','La canzone del sole','m','media',1],['Lucio Battisti','Il mio canto libero','m','media',3],['Lucio Battisti','I giardini di marzo','m','media',2],
+ ['Domenico Modugno','Nel blu dipinto di blu','m','media',1],
+ ['Francesco De Gregori','La donna cannone','m','bassa',2],['Francesco De Gregori','Generale','m','bassa',1],['Francesco De Gregori','Rimmel','m','bassa',1],
+ ['Fabrizio De André','La canzone di Marinella','m','bassa',1],['Fabrizio De André','Bocca di rosa','m','bassa',1],['Fabrizio De André','Il pescatore','m','bassa',1],
+ ['Jovanotti','A te','m','media',1],['Jovanotti','Per te','m','media',1],['Jovanotti','L\'ombelico del mondo','m','media',2],
+ ['Cesare Cremonini','Marmellata #25','m','media',2],['Cesare Cremonini','Poetica','m','alta',3],
+ ['Zucchero','Diamante','m','media',2],['Zucchero','Senza una donna','m','media',2],
+ ['Laura Pausini','La solitudine','f','alta',2],['Laura Pausini','Strani amori','f','alta',2],['Laura Pausini','Incancellabile','f','alta',3],
+ ['Mina','Grande grande grande','f','media',3],['Mina','Se telefonando','f','media',3],['Mina','Il cielo in una stanza','f','media',2],
+ ['Giorgia','Come saprei','f','alta',3],['Giorgia','Di sole e d\'azzurro','f','alta',3],
+ ['Elisa','Luce (tramonti a nord est)','f','alta',3],
+ ['Gianna Nannini','Bello e impossibile','f','media',2],['Gianna Nannini','Meravigliosa creatura','f','media',2],
+ ['Fiorella Mannoia','Quello che le donne non dicono','f','bassa',2],['Fiorella Mannoia','Che sia benedetta','f','bassa',2],
+ ['Patty Pravo','La bambola','f','media',1]];
+const slug=t=>fold(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const KSONGS=KS_RAW.map(([a,t,sex,tess,dif])=>({id:slug(a+'-'+t),a,t,sex,tess,dif}));
+const DIF=['','facile','media','difficile'];
+const TESS={bassa:'grave',media:'media',alta:'acuta',lirica:'lirica'};
+const SONG_C={m:{bassa:50,media:55,alta:59,lirica:62},f:{bassa:60,media:64,alta:68,lirica:71}};
+function kMigrate(){if(S.kbase&&!S.kbases){S.kbases={mia:S.kbase};S.kmine=[{id:'mia',a:'',t:'La mia base'}].concat(S.kmine||[]);S.ksong=S.ksong||'mia';save()}}
+const allSongs=()=>(S.kmine||[]).concat(KSONGS);
+const curSong=()=>allSongs().find(s=>s.id===S.ksong)||null;
+const myVoiceSex=()=>S.voice||(S.range?(S.range.lo+S.range.hi)/2>=62?'f':'m':null);
+function songShift(s){const r=S.range;if(!r||!s||!s.sex||!s.tess)return null;const uc=r.lo+(r.hi-r.lo)*0.45;let k=Math.round(uc-SONG_C[s.sex][s.tess]);while(k>6)k-=12;while(k<-6)k+=12;return k}
+const shiftTxt=k=>k==null?'':Math.abs(k)<=1?'tonalità originale':k<0?`abbassa di ${-k} semitoni`:`alza di ${k} semitoni`;
+function songAdvice(s){const k=songShift(s);if(k==null)return S.range?'':'Fai il test di estensione e ti dico in che tonalità cantarla.';
+  const oct=myVoiceSex()==='m'&&s.sex==='f'?' (un\'ottava sotto)':myVoiceSex()==='f'&&s.sex==='m'?' (un\'ottava sopra)':'';
+  return`Per la tua voce${myType()?' da '+myType().toLowerCase():''}: <b>${shiftTxt(k)}</b>${oct}${s.tess==='lirica'?'. È un brano lirico: serve una voce impostata, prendilo come sfida':''}.`}
+const fitSongs=()=>{const sx=S.voice||myVoiceSex(),L=KSONGS.map(s=>({s,k:songShift(s)})).filter(x=>x.k!=null),same=L.filter(x=>!sx||x.s.sex===sx);return(same.length?same:L).sort((a,b)=>(Math.abs(a.k)>2)-(Math.abs(b.k)>2)||a.s.dif-b.s.dif||Math.abs(a.k)-Math.abs(b.k))};
+function ksongHTML(){
+  const s=curSong();S.ktr=S.ktr||{};S.klyr=S.klyr||{};
+  if(!s||S.kpick){const q=S.kq||'',f=S.kf||(S.range?'fit':'all'),ff=fold(q);
+    let L=f==='fit'&&S.range?fitSongs().map(x=>x.s):allSongs();
+    if(ff)L=allSongs().filter(x=>fold(x.a+' '+x.t).includes(ff));
+    return`<div class="kpick"><b>Scegli la canzone</b>${s?' <button class="sec sx" id="kclose">Chiudi</button>':''}
+    <input id="ksq" type="search" placeholder="🔍  Cerca: Venditti, Caruso, Pausini…" value="${esc(q)}" autocomplete="off" aria-label="Cerca una canzone">
+    <div class="dchips">${S.range?`<button data-kf="fit" class="${f==='fit'&&!ff?'cur':''}">Adatte alla tua voce</button>`:''}<button data-kf="all" class="${f==='all'||ff||!S.range?'cur':''}">Tutte</button></div>
+    <div class="plan klist">${L.slice(0,40).map(x=>{const k=songShift(x),has=(S.kbases||{})[x.id];return`<button data-ksong="${x.id}"><span>${esc(x.t)}<br><small>${esc(x.a||'la tua canzone')}${x.tess?' · voce '+TESS[x.tess]:''}${k!=null?' · '+shiftTxt(k):''}</small></span><b class="kdif">${has?'🎵 ':''}${DIF[x.dif]||''}</b></button>`}).join('')||'<p class="note">Nessuna canzone trovata: aggiungila qui sotto.</p>'}</div>
+    <details class="kadd"${ff&&!L.length?' open':''}><summary>Aggiungi una canzone che non c'è</summary><div class="row"><input id="kna" placeholder="Titolo" value="${ff&&!L.length?esc(q):''}"><input id="kar" placeholder="Artista"><label class="chk">Voce <select id="ksx"><option value="">non so</option><option value="m">maschile</option><option value="f">femminile</option></select></label><button class="go" id="kadd">Aggiungi</button></div></details>
+    <p class="note">🎵 = base già caricata. La base (un mp3 karaoke) la scegli tu dal telefono, una volta: poi resta salvata per quella canzone.</p></div>`}
+  const k=S.ktr[s.id]||0,adv=S.kadv&&S.kadv[s.id]!=null?S.kadv[s.id]:songShift(s);
+  return`<div class="ksong"><div><small>La tua canzone</small><b>${esc(s.t)}</b><span>${esc(s.a||'')}${s.tess?' · voce '+TESS[s.tess]:''}</span></div><button class="sec" id="kchange">Cambia</button></div>
+  ${s.tess||S.range?`<p class="ktip">${S.kadv&&S.kadv[s.id]!=null?`Dopo come l'hai cantata: <b>${shiftTxt(S.kadv[s.id])}</b>.`:songAdvice(s)}</p>`:''}
+  <div class="row" style="margin:6px 0"><label class="chk">Tonalità <select id="ktr">${[...Array(13)].map((_,i)=>i-6).map(v=>`<option value="${v}"${v===k?' selected':''}>${v>0?'+':''}${v===0?'originale':v+' semitoni'}${adv!=null&&v===Math.round(adv)&&v!==0?' ✓ consigliata':''}</option>`).join('')}</select></label></div>
+  <details class="klyrd"><summary>Il testo ${S.klyr[s.id]?'(salvato)':'(incollalo tu)'}</summary><textarea id="klyr" rows="6" placeholder="Incolla qui il testo della canzone: mentre canti scorre da solo.">${esc(S.klyr[s.id]||'')}</textarea></details>`;
+}
+function ksongRender(card){const k=$('#ksong',card);if(k)k.innerHTML=ksongHTML()}
+async function karSel(card,id){S.ksong=id;S.kpick=false;S.kq='';save();if(karB&&karB.song!==id)karB=null;ksongRender(card);
+  const st=$('#kst',card);if(st)st.textContent=karInfo();$('#act',card).disabled=!karB;$('#klisten',card).disabled=!karB;const l=$('#kpick',card);if(l)l.firstChild.textContent=(S.kbases||{})[id]?'Cambia base':'Scegli la base';
+  $('.res',card).innerHTML='';await karRestore(card)}
+function kAdd(card){const t=$('#kna',card).value.trim();if(!t)return;const a=$('#kar',card).value.trim(),sx=$('#ksx',card).value,id='mia-'+slug(a+'-'+t)+'-'+Date.now().toString(36);
+  S.kmine=[{id,a,t,sex:sx||null,tess:sx?'media':null}].concat(S.kmine||[]);save();karSel(card,id)}
+const kKey=id=>id==='mia'&&S.kbase&&!(S.kbases||{}).mia2?'./__base':'./__base/'+encodeURIComponent(id);
+async function karKeep(f){try{const id=S.ksong||'mia';const c=await caches.open('voce-in-onda-state');await c.put('./__base/'+encodeURIComponent(id),new Response(f,{headers:{'Content-Type':f.type||'audio/mpeg'}}));S.kbases=Object.assign(S.kbases||{},{[id]:f.name});if(id==='mia')S.kbases.mia2=1;save()}catch(e){}}
+async function karRestore(card){kMigrate();
+  const id=S.ksong;if(karB&&karB.song===id){karReady(card);return}if(!id||!(S.kbases||{})[id])return;
+  try{const c=await caches.open('voce-in-onda-state');let r=await c.match('./__base/'+encodeURIComponent(id));if(!r&&id==='mia')r=await c.match('./__base');if(!r)return;const st=$('#kst',card);if(st)st.textContent='Carico la tua base…';
+    const buf=await outCtx().decodeAudioData(await r.arrayBuffer());if(S.ksong!==id)return;karB={buf,name:S.kbases[id],song:id};karReady(card)}catch(e){}
+}
+function karReady(card){if(!card.isConnected||!$('#kst',card))return;$('#kst',card).textContent=karInfo()+' · salvata';$('#act',card).disabled=false;$('#klisten',card).disabled=false;const l=$('#kpick',card);if(l)l.firstChild.textContent='Cambia base';karPrep(card)}
+/* cambio di tonalità: allungo la base senza cambiare l'altezza (WSOLA), poi la suono più veloce */
+async function stretchBuf(buf,a,prog){
+  const ch=buf.numberOfChannels,n=buf.length,N=2048,Hs=1024,tol=480;
+  const out=outCtx().createBuffer(ch,Math.ceil(n*a)+N,buf.sampleRate),I=[],O=[];for(let c=0;c<ch;c++){I.push(buf.getChannelData(c));O.push(out.getChannelData(c))}
+  const mono=new Float32Array(n);for(let c=0;c<ch;c++){const x=I[c];for(let i=0;i<n;i++)mono[i]+=x[i]}
+  const w=new Float32Array(N);for(let j=0;j<N;j++)w[j]=0.5-0.5*Math.cos(2*Math.PI*j/N);
+  let prev=0;for(let k=0,op=0;;k++,op+=Hs){const nom=Math.round(op/a);let best=nom;
+    if(k>0){const nat=prev+Hs;let bc=-Infinity;if(nat+N<=n)for(let d=-tol;d<=tol;d+=4){const p=nom+d;if(p<0||p+N>n)continue;let cc=0;for(let j=0;j<N/2;j+=8)cc+=mono[nat+j]*mono[p+j];if(cc>bc){bc=cc;best=p}}}
+    if(best<0)best=0;if(best+N>n||op+N>out.length)break;
+    for(let c=0;c<ch;c++){const x=I[c],y=O[c];for(let j=0;j<N;j++)y[op+j]+=x[best+j]*w[j]}
+    prev=best;if(k%150===0){prog&&prog(op/out.length);await new Promise(r=>setTimeout(r,0))}}
+  return out;
+}
+let karPrepT=0;
+async function karPrep(card){if(!karB)return;const k=(S.ktr||{})[karB.song]||0;if(!k||(karB.sh&&karB.sh.k===k))return;
+  const my=++karPrepT,st=$('#kst',card),act=$('#act',card),li=$('#klisten',card);act.disabled=true;li.disabled=true;
+  const sh=await stretchBuf(karB.buf,2**(k/12),p=>{if(my===karPrepT&&st)st.textContent=`Cambio tonalità… ${Math.round(p*100)}%`});
+  if(my!==karPrepT||!karB)return;karB.sh={k,buf:sh};if(card.isConnected){st.textContent=karInfo()+` · tonalità ${k>0?'+':''}${k}`;act.disabled=false;li.disabled=false}}
+const karSrcBuf=()=>{const k=(S.ktr||{})[karB.song]||0;return k&&karB.sh&&karB.sh.k===k?karB.sh.buf:karB.buf};
+const karRate=()=>{const k=(S.ktr||{})[karB.song]||0;return k&&karB.sh&&karB.sh.k===k?2**(k/12):1};
+function klyrShow(card,on,dur){let v=$('#klyrv',card);const t=(S.klyr||{})[S.ksong];if(!on||!t){if(v)v.hidden=true;return}
+  if(!v){v=document.createElement('div');v.id='klyrv';v.className='klyrv';$('#act',card).closest('.row').before(v)}v.hidden=false;v.innerHTML=esc(t).replace(/\n/g,'<br>');v.scrollTop=0;const t0=performance.now(),run=()=>{if(v.hidden||!v.isConnected)return;klyrTick(card,(performance.now()-t0)/1000/dur);requestAnimationFrame(run)};requestAnimationFrame(run)}
+function klyrTick(card,p){const v=$('#klyrv',card);if(v&&!v.hidden)v.scrollTop=Math.max(0,(v.scrollHeight-v.clientHeight)*Math.min(1,p*1.05-0.05))}
+function karTon(ms){const r=S.range,s=curSong();if(!s)return'';if(!r)return`<div class="met"><div class="h">La tonalità per te</div><p>Fai il test di estensione: poi ti dico se questa canzone va abbassata o alzata.</p></div>`;
+  const hi=pct(ms,0.95),lo=pct(ms,0.05),cur=(S.ktr||{})[s.id]||0,top=r.hi-1,bot=r.lo+2;let n=0,t;
+  if(hi>top){n=-Math.ceil(hi-top);t=`Le note più alte (${noteName(hi)}) sono al limite della tua voce (arrivi a ${noteName(r.hi)}).`}
+  else if(lo<bot){n=Math.ceil(bot-lo);t=`Le note più basse (${noteName(lo)}) sono al limite della tua voce (scendi fino a ${noteName(r.lo)}).`}
+  const sug=Math.max(-6,Math.min(6,cur+n));S.kadv=S.kadv||{};S.kadv[s.id]=sug;save();
+  return`<div class="met"><div class="h">La tonalità per te<i>${n?(n<0?'abbassa':'alza')+' di '+Math.abs(n):'giusta'}</i></div>${n?`<p>${t} Prova con <b>${sug>0?'+':''}${sug===0?'la tonalità originale':sug+' semitoni'}</b>: canterai più comodo e più intonato.</p><div class="row"><button class="sec" data-ktrset="${sug}">Usa ${sug>0?'+':''}${sug===0?'originale':sug}</button></div>`:`<p class="good">Hai cantato tra ${noteName(lo)} e ${noteName(hi)}: tutto dentro la tua estensione. Questa tonalità ti sta bene.</p>`}</div>`}
+
+/* scheda personale e test iniziale */
+const ALLGOALS=()=>Object.entries(GOALS).flatMap(([c,C])=>C.g.map(g=>({key:c+':'+g.k,c,g,C})));
+const SPK={Basso:43,Baritono:47,Tenore:50,Contralto:54,Mezzosoprano:57,Soprano:60};
+function myType(){if(!S.range)return'';const sx=S.voice||myVoiceSex(),V=VT.filter((v,i)=>!sx||(sx==='m'?i<3:i>=3));return V.reduce((b,v)=>{const d=Math.abs(v[1]-S.range.lo)+Math.abs(v[2]-S.range.hi)+(S.base?Math.abs(S.base-SPK[v[0]])*0.6:0);return d<b[1]?[v[0],d]:b},['',1e9])[0]}
+const VT_TIP={
+ Basso:'Hai il registro più grave: è la voce da trailer e da notte. Cura la risonanza, perché le note basse restino piene e non raschiate, e apri gli acuti senza spingere.',
+ Baritono:'È la voce maschile più diffusa: calda, versatile, perfetta per radio e audiolibri. Per la voce profonda non scendere a forza, cerca la vibrazione nel petto. Nel canto, lavora sul passaggio verso Re4–Mi4 senza spingere.',
+ Tenore:'Voce chiara e luminosa che arriva lontano. Nel parlato tende a salire quando ti emozioni: allena la tua nota naturale e il respiro basso. Nel canto, cura il passaggio (Mi4–Sol4) e lascia gli acuti leggeri.',
+ Contralto:'La voce femminile più grave, scura e piena: rara e preziosa per narrazione e jazz. Allena l\'agilità e gli acuti senza perdere il colore caldo.',
+ Mezzosoprano:'Voce femminile centrale, morbida e versatile, adatta a quasi tutto il pop. Lavora sul passaggio di registro per avere un suono uguale dal grave all\'acuto.',
+ Soprano:'Voce femminile acuta e brillante. Nel parlato tieni la voce bassa e appoggiata, per non suonare tesa; nel canto allena il registro grave e la tenuta del fiato.'};
+function testAreas(){const r=S.range;return[
+ ['Parlato','r-nat',best('r-nat'),'Allena la voce parlata partendo da "Voce più profonda e seducente".','scuola:profonda'],
+ ['Fiato e stabilità','c-sust',best('c-sust'),'Lavora sul fiato: Nota tenuta e Respirazione guidata, qualche minuto al giorno.','scuola:pulita'],
+ ['Intonazione','c-note',best('c-note'),'Allena l\'orecchio con i Giochi: Prendi la nota e il Gioco dell\'intonazione.','canto:giochi'],
+ ['Estensione','c-range',r?Math.round(clamp((r.hi-r.lo)/24,0,1)*100):null,'Allarga l\'estensione con i Vocalizzi, senza mai forzare gli estremi.','canto:vocalizzi']]}
+function levelOf(){const v=testAreas().map(a=>a[2]).filter(x=>x!=null);if(!v.length)return null;const m=mean(v);return{m:Math.round(m),n:m<55?'Principiante':m<75?'Intermedio':'Avanzato'}}
+const goalBtn=key=>{const[c,k]=key.split(':'),g=GOALS[c]?.g.find(x=>x.k===k);if(!g)return'';const all=allEx(),L=g.ids.map(id=>all.find(e=>e.id===id)).filter(Boolean),nx=L.find(e=>(best(e.id)??0)<PASS)||L[0];
+  return`<button data-go="${nx.p}:${nx.id}" data-goal="${c}:${k}"><span>${g.i} ${esc(g.t)}<br><small>Prossimo: ${esc(nx.t)}</small></span><b>Vai</b></button>`};
+function renderScheda(){
+  const el=$('#scheda');S.myGoals=S.myGoals||[];
+  const goalsPick=`<div class="gpick">${ALLGOALS().map(x=>`<button data-pg="${x.key}" class="${S.myGoals.includes(x.key)?'cur':''}">${x.g.i} ${esc(x.g.t)}<small>${x.C.t}</small></button>`).join('')}</div>`;
+  if(!S.profT){el.innerHTML=`<h2>Il test iniziale</h2><p class="info">5 minuti per conoscerci: scopro che voce hai (tenore, baritono, soprano…), il tuo livello e preparo la tua scheda con consigli e obiettivi.</p>
+    <h3>1. La tua voce è</h3><div class="row"><button class="${S.voice==='m'?'go':'sec'}" data-pv="m">Maschile</button><button class="${S.voice==='f'?'go':'sec'}" data-pv="f">Femminile</button></div>
+    <h3>2. Su cosa vuoi lavorare?</h3><p class="note">Scegline quanti vuoi, li puoi cambiare quando vuoi.</p>${goalsPick}
+    <h3>3. Le 4 prove</h3><ol class="tlist"><li><b>Parla</b>: conti fino a dieci, misuro la tua voce naturale</li><li><b>Estensione</b>: canti dal grave all'acuto</li><li><b>Nota tenuta</b>: fiato e stabilità</li><li><b>Prendi la nota</b>: intonazione</li></ol>
+    <button class="go mgo" id="ptest">▶ Inizia il test<small>meglio con le cuffie, in una stanza silenziosa</small></button>`;return}
+  const r=S.range,vt=myType(),L=levelOf(),A=testAreas(),weak=A.filter(a=>a[2]!=null).sort((a,b)=>a[2]-b[2])[0],songs=fitSongs().slice(0,6);
+  const tips=[vt?VT_TIP[vt]:'',weak&&weak[2]<80?`Il tuo punto da migliorare è <b>${weak[0].toLowerCase()}</b>: ${weak[3]}`:'',S.base&&r&&vt&&(S.voice||myVoiceSex())==='m'&&S.base-r.lo<4?'Parli molto vicino al fondo della tua voce: per una voce profonda e sana, alza appena il tono e cerca la risonanza, non la spinta.':''].filter(Boolean);
+  el.innerHTML=`<h2>La tua scheda</h2><p class="note" style="margin-top:-6px">Test del ${new Date(S.profT).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}</p>
+  <div class="vtbox"><small>La tua voce</small><b>${vt||'da scoprire'}</b><span>${r?`${noteName(r.lo)}–${noteName(r.hi)} · ${r.hi-r.lo} semitoni`:'manca la prova di estensione'}${S.base?` · parli su ${noteName(S.base)}`:''}</span><em>stima dal test: per una classificazione sicura serve un insegnante</em></div>
+  ${L?`<h3>Il tuo livello: ${L.n}</h3><div class="lvbars">${A.map(([n,id,v])=>`<div><span>${n}</span><i><i style="width:${v??0}%"></i></i><b>${v??'–'}</b></div>`).join('')}</div>`:''}
+  <h3>I consigli per te</h3>${tips.map(t=>`<p class="mtip">${t}</p>`).join('')}
+  <h3>I tuoi obiettivi</h3>${S.myGoals.length?`<div class="plan">${S.myGoals.map(goalBtn).join('')}</div>`:'<p class="note">Scegli qui sotto su cosa vuoi lavorare.</p>'}
+  <details class="lsec"><summary><b>Cambia obiettivi</b><small>${S.myGoals.length} scelti</small></summary>${goalsPick}</details>
+  ${songs.length?`<h3>Canzoni adatte alla tua voce</h3><div class="plan">${songs.map(({s,k})=>`<button data-ksgo="${s.id}"><span>${esc(s.t)}<br><small>${esc(s.a)} · ${shiftTxt(k)}</small></span><b class="kdif">${DIF[s.dif]}</b></button>`).join('')}</div>`:''}
+  <div class="row" style="margin-top:14px"><button class="sec" id="ptest">Rifai il test</button><button class="sec" data-pv="${S.voice==='f'?'m':'f'}">Voce ${S.voice==='f'?'maschile':'femminile'}?</button></div>`;
+}
+function profCard(){if(!S.profT)return`<a class="pcard new" href="#scheda"><b>Prima volta? Fai il test iniziale ›</b><small>5 minuti: scopro che voce hai, il tuo livello e su cosa lavorare.</small></a>`;
+  const L=levelOf(),vt=myType(),g=(S.myGoals||[]).map(k=>{const[c,kk]=k.split(':');return GOALS[c]?.g.find(x=>x.k===kk)?.t}).filter(Boolean);
+  return`<a class="pcard" href="#scheda"><span><small>La tua scheda</small><b>${vt||'Voce da scoprire'}${L?' · '+L.n:''}</b><small>${g.length?'Lavori su: '+esc(g.slice(0,2).join(', '))+(g.length>2?' e altro':''):'Scegli i tuoi obiettivi'}</small></span><b>›</b></a>`}
+const TEST_IDS=['r-nat','c-range','c-sust','c-note'];
 
 /* corso */
 let WM=null,instEvt=null;
@@ -3816,13 +3970,13 @@ function renderProg(){
 
 /* ---------- navigazione ---------- */
 let pane='corso';
-const PANES=['corso','scuola','lettura','canti','dizione','radio','doppiaggio','audiolibri','canto','progressi'];
+const PANES=['corso','scheda','scuola','lettura','canti','dizione','radio','doppiaggio','audiolibri','canto','progressi'];
 function show(p){
   if(p==='esercizi')p='scuola';if(!PANES.includes(p))p='corso';
   pane=p;stopAll();freeUrls();if(p!=='corso')warmStop();
   if(p==='esercizi')p='scuola';const np=navOf(p);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.dataset.p===np));
   document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=='p-'+p);
-  if(p==='progressi')renderProg();else if(p==='corso')renderCorso();else if(GPANES.includes(p))renderGoals(p);else{renderCard(p);backLink(p)}
+  if(p==='progressi')renderProg();else if(p==='corso')renderCorso();else if(p==='scheda')renderScheda();else if(GPANES.includes(p))renderGoals(p);else{renderCard(p);backLink(p)}
   mornBar();
 }
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -3847,6 +4001,16 @@ document.addEventListener('click',e=>{
   if(b.id==='dgo'){diaryGo();return}
   if(b.id==='wkimg'){weekImage();return}
   if(b.id==='sessgo'){sessStart();return}
+  if(b.id==='ptest'){if(!S.voice){party0('Prima scegli se la tua voce è maschile o femminile.');return}sessStart(TEST_IDS,true);return}
+  if(b.dataset.pv){S.voice=b.dataset.pv;save();renderScheda();return}
+  if(b.dataset.pg){const k=b.dataset.pg;S.myGoals=S.myGoals||[];S.myGoals=S.myGoals.includes(k)?S.myGoals.filter(x=>x!==k):S.myGoals.concat(k);save();const y=scrollY;renderScheda();scrollTo(0,y);return}
+  if(b.dataset.ksgo){S.ksong=b.dataset.ksgo;S.kpick=false;save();goEx('canto','c-base');return}
+  if(b.dataset.ksong){const c=b.closest('.card');karSel(c,b.dataset.ksong);return}
+  if(b.dataset.kf){S.kf=b.dataset.kf;S.kq='';save();ksongRender(b.closest('.card'));return}
+  if(b.id==='kchange'){S.kpick=true;save();ksongRender(b.closest('.card'));return}
+  if(b.id==='kclose'){S.kpick=false;S.kq='';save();ksongRender(b.closest('.card'));return}
+  if(b.id==='kadd'){kAdd(b.closest('.card'));return}
+  if(b.dataset.ktrset!=null){const c=b.closest('.card'),s=curSong();if(!s)return;S.ktr=S.ktr||{};S.ktr[s.id]=+b.dataset.ktrset;save();ksongRender(c);karPrep(c);c.querySelector('#ksong').scrollIntoView({behavior:'smooth',block:'center'});return}
   if(b.id==='mstart'){const M=morn();M.step=1;save();renderCorso();warmStart();return}
   if(b.id==='mskip'){warmStop();mornNext();return}
   if(b.id==='mnext'){const M=morn();if(M.step===3)mornNext();else mornGo();return}
@@ -3992,6 +4156,7 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.id==='dtype'){S.dtype=t.value;save();const c=t.closest('.card');if(c){c._duel={i:0,res:[],first:0,seed:Math.floor(Math.random()*100)};$('.res',c).innerHTML='';duelView(c)}}
   else if(t.id==='vfile'){const c=t.closest('.card');if(c)vdLoad(c,t)}
   else if(t.id==='kfile'){const c=t.closest('.card');if(c)karLoad(c,t)}
+  else if(t.id==='ktr'){const s=curSong();if(s){S.ktr=S.ktr||{};S.ktr[s.id]=+t.value;save();karPrep(t.closest('.card'))}}
   else if(t.id==='kvol'){S.kvol=+t.value;save();if(kar)kar.gain.gain.value=S.kvol}
   else if(t.id==='etxt'){S.emot=+t.value;save();const c=t.closest('.card');if(c&&!emo){emoView(c,-1,null);$('.res',c).innerHTML=''}}
   else if(t.id==='wr'){S.wr=t.value;save();renderWarm()}
